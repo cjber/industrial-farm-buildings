@@ -6,3 +6,7 @@ dist/
 .vs/
 .idea/
 TestResults/
+.preview/
+.pr-body.md
+.run/
+.mods/
