@@ -90,7 +90,35 @@ public class CatalogTests
         foreach (Material m in BuildingCatalog.All.SelectMany(s => s.Materials))
         {
             Assert.Matches(@"^\(O\)\d+$", m.ItemId);
+            Assert.False(string.IsNullOrWhiteSpace(m.Name));
             Assert.True(m.Amount > 0);
         }
+    }
+
+    [Fact]
+    public void CatalogMatchesTheDocumentedBuildings()
+    {
+        var expected = new Dictionary<string, (int Width, int Height, int Cost, string Materials)>
+        {
+            ["Warehouse"] = (7, 4, 15000, "350 Wood, 150 Stone, 10 Iron Bar"),
+            ["Factory"] = (6, 4, 20000, "400 Stone, 50 Clay, 20 Iron Bar, 10 Refined Quartz"),
+            ["StorageTank"] = (3, 3, 6000, "15 Iron Bar, 100 Stone"),
+            ["Smokestack"] = (2, 2, 4000, "200 Stone, 40 Clay, 10 Hardwood"),
+        };
+
+        foreach (BuildingSpec spec in BuildingCatalog.All)
+        {
+            var want = expected[spec.Key];
+            Assert.Equal(want.Width, spec.TilesWide);
+            Assert.Equal(want.Height, spec.TilesHigh);
+            Assert.Equal(want.Cost, spec.BaseCost);
+            Assert.Equal(want.Materials, string.Join(", ", spec.Materials.Select(m => $"{m.Amount} {m.Name}")));
+        }
+    }
+
+    [Fact]
+    public void OnlyTheFactoryAndSmokestackHaveSmoke()
+    {
+        Assert.Equal(new[] { "Factory", "Smokestack" }, BuildingCatalog.All.Where(s => s.Smoke is not null).Select(s => s.Key));
     }
 }

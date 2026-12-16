@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The `industrial_buildings` console command now shows material names instead of item IDs.
+- Requires SMAPI 4.5.2, matching the documented requirement.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

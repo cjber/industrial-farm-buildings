@@ -1,0 +1,88 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions: {}
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check tag
+        env:
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag $TAG is not vX.Y.Z"
+            exit 1
+          fi
+          ref_json=$(gh api "repos/$REPO/git/ref/tags/$TAG")
+          object_type=$(printf '%s' "$ref_json" | jq -r '.object.type')
+          object_sha=$(printf '%s' "$ref_json" | jq -r '.object.sha')
+          if [ "$object_type" != "tag" ]; then
+            echo "Tag $TAG is not an annotated signed tag"
+            exit 1
+          fi
+          verified=$(gh api "repos/$REPO/git/tags/$object_sha" | jq -r '.verification.verified')
+          if [ "$verified" != "true" ]; then
+            echo "Tag $TAG is not signed and verified by GitHub"
+            exit 1
+          fi
+          git fetch --no-tags origin main
+          commit_sha=$(git rev-parse "${TAG}^{commit}")
+          if ! git merge-base --is-ancestor "$commit_sha" origin/main; then
+            echo "Tag $TAG is not on main"
+            exit 1
+          fi
+      - name: Check versions
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          manifest_version=$(python3 -c 'import json; print(json.load(open("IndustrialFarmBuildings/manifest.json", encoding="utf-8"))["Version"])')
+          csproj_version=$(python3 -c 'import pathlib, re; text = pathlib.Path("IndustrialFarmBuildings/IndustrialFarmBuildings.csproj").read_text(encoding="utf-8"); print(re.search(r"<Version>([^<]+)</Version>", text).group(1))')
+          if [ "$manifest_version" != "$version" ]; then
+            echo "manifest.json Version $manifest_version does not match tag $TAG"
+            exit 1
+          fi
+          if [ "$csproj_version" != "$version" ]; then
+            echo "csproj Version $csproj_version does not match tag $TAG"
+            exit 1
+          fi
+      - name: Create release
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          python3 - "$version" > notes.md <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          version = sys.argv[1]
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"^## \[{re.escape(version)}\](?: - [^\n]+)?\n(.*?)(?=^## \[|\Z)",
+              text,
+              re.MULTILINE | re.DOTALL,
+          )
+          if match is None:
+              raise SystemExit(f"CHANGELOG.md has no section for {version}")
+          body = match.group(1).strip()
+          if not body:
+              raise SystemExit(f"CHANGELOG.md section for {version} is empty")
+          print(body)
+          PY
+          gh release create "$TAG" --title "Industrial Farm Buildings $TAG" --notes-file notes.md

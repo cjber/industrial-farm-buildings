@@ -19,18 +19,14 @@ public sealed class ModEntry : Mod
         config = helper.ReadConfig<ModConfig>();
         plans = BuildingCatalog.Plan(config);
         helper.Events.Content.AssetRequested += OnAssetRequested;
-        helper.ConsoleCommands.Add("industrial_buildings", "Lists the industrial buildings, their builder and cost.", (_, _) => LogPlans());
+        helper.ConsoleCommands.Add("industrial_buildings", "Lists each industrial building with its builder, cost and materials.", (_, _) => LogPlans());
         LogPlans();
     }
 
     private void LogPlans()
     {
         foreach (BuildingPlan plan in plans)
-        {
-            string materials = plan.Materials.Count == 0 ? "no materials" : string.Join(", ", plan.Materials.Select(m => $"{m.Amount}x {m.ItemId}"));
-            string state = plan.Buildable ? $"built by {plan.Builder}" : "switched off";
-            Monitor.Log($"{plan.Spec.DisplayName} ({plan.Spec.TilesWide}x{plan.Spec.TilesHigh}): {state}, {plan.Cost}g, {materials}.", LogLevel.Info);
-        }
+            Monitor.Log(BuildingCatalog.Describe(plan), LogLevel.Info);
     }
 
     private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
@@ -56,7 +52,6 @@ public sealed class ModEntry : Mod
         foreach (BuildingPlan plan in plans)
         {
             BuildingSpec spec = plan.Spec;
-            bool magical = plan.Builder == "Wizard";
             var building = new BuildingData
             {
                 Name = spec.DisplayName,
@@ -69,8 +64,8 @@ public sealed class ModEntry : Mod
                 FadeWhenBehind = true,
                 Builder = plan.Builder,
                 BuildCondition = plan.Buildable ? null : "FALSE",
-                BuildDays = magical ? 0 : plan.BuildDays,
-                MagicalConstruction = magical,
+                BuildDays = plan.BuildDays,
+                MagicalConstruction = plan.MagicalConstruction,
                 BuildCost = plan.Cost,
                 BuildMaterials = plan.Materials.Select(m => new BuildingMaterial { ItemId = m.ItemId, Amount = m.Amount }).ToList(),
             };

@@ -1,22 +1,33 @@
 # AGENTS.md
 
-SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) adding industrial farm buildings through `Data/Buildings`.
+SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) adding four industrial farm buildings through `Data/Buildings`.
 
 ## Commands
 
+- Setup: `dotnet restore tests/IndustrialFarmBuildings.Tests --locked-mode`
 - Gate (tests, mod build, package): `scripts/gate.sh`
 - Tests only (no game install needed): `SKIP_MOD_BUILD=1 scripts/gate.sh`
 - Redraw art: `python3 scripts/draw_assets.py` (Pillow), then commit `assets/` and `media/`
+- Release: update the version in `IndustrialFarmBuildings/manifest.json`, `IndustrialFarmBuildings/IndustrialFarmBuildings.csproj` and `CHANGELOG.md`, run `scripts/gate.sh`, commit, then push a signed `vX.Y.Z` tag. The release workflow publishes the GitHub release; attach `dist/industrial-farm-buildings.zip` with `gh release upload vX.Y.Z dist/industrial-farm-buildings.zip`.
 
 ## Conventions
 
-- `Core/` holds game-independent rules (catalog, config resolution) compiled into both the mod and the tests. Keep game types out of it.
+- `Core/` holds game-independent rules (catalog, config resolution, plan descriptions) compiled into both the mod and the tests. Keep game types out of it.
 - Sprite sheets hold four season columns; the game shifts draw layers by the season offset too, so each column has its own smoke frames underneath. Tests check sheet sizes against `BuildingSpec`.
 - Draw layer `DrawPosition` is in sprite pixels from the sprite's top-left corner.
 - Switched-off buildings stay in `Data/Buildings` with `BuildCondition: FALSE` so built ones keep working.
+- Wizard construction ignores `BuildDays` and builds instantly with magical construction.
 - The mod project needs a local Stardew Valley install; CI runs tests only.
 - No em or en dashes in any text.
 
 ## Standards
 
 - `repo-standards`
+- `game-mod`
+- `stardew-mod`
+
+## Waivers
+
+- MOD-11: no capture script is checked in; the screenshots are real in-game captures and a scripted capture needs a prepared save and a full game session.
+- MOD-13: SMAPI has no headless mode; unit tests cover the Core rules and the local gate builds against the game install.
+- MOD-15: the game DLLs cannot be fetched in CI; `scripts/gate.sh` builds and packages locally.

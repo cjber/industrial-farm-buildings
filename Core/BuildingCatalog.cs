@@ -5,7 +5,7 @@ using System.Linq;
 namespace IndustrialFarmBuildings.Core;
 
 /// <summary>One item needed to build, with a qualified item ID like <c>(O)388</c>.</summary>
-public sealed record Material(string ItemId, int Amount);
+public sealed record Material(string ItemId, string Name, int Amount);
 
 /// <summary>An animated smoke plume drawn from a smokestack top.</summary>
 /// <param name="X">Sprite pixel X of the plume frame's left edge, relative to the sprite's top-left corner.</param>
@@ -55,7 +55,10 @@ public sealed record BuildingPlan(
     int Cost,
     IReadOnlyList<Material> Materials,
     int SeasonOffsetX,
-    bool AnimatedSmoke);
+    bool AnimatedSmoke)
+{
+    public bool MagicalConstruction => Builder == "Wizard";
+}
 
 public static class BuildingCatalog
 {
@@ -74,24 +77,24 @@ public static class BuildingCatalog
             "Warehouse", "Industrial Warehouse",
             "A corrugated steel warehouse with a roller door. Step inside for a roomy shed interior.",
             TilesWide: 7, TilesHigh: 4, SpriteHeight: 96, BaseCost: 15000,
-            Materials: new[] { new Material(Wood, 350), new Material(Stone, 150), new Material(IronBar, 10) },
+            Materials: new[] { new Material(Wood, "Wood", 350), new Material(Stone, "Stone", 150), new Material(IronBar, "Iron Bar", 10) },
             DoorTile: (3, 3)),
         new BuildingSpec(
             "Factory", "Brick Factory",
             "A red brick factory with a sawtooth roof and a smoking chimney. Purely decorative.",
             TilesWide: 6, TilesHigh: 4, SpriteHeight: 128, BaseCost: 20000,
-            Materials: new[] { new Material(Stone, 400), new Material(Clay, 50), new Material(IronBar, 20), new Material(RefinedQuartz, 10) },
+            Materials: new[] { new Material(Stone, "Stone", 400), new Material(Clay, "Clay", 50), new Material(IronBar, "Iron Bar", 20), new Material(RefinedQuartz, "Refined Quartz", 10) },
             Smoke: new SmokeSpec(X: 71, Y: -29)),
         new BuildingSpec(
             "StorageTank", "Storage Tank",
             "A steel storage tank on legs with a domed top and a service ladder. Purely decorative.",
             TilesWide: 3, TilesHigh: 3, SpriteHeight: 64, BaseCost: 6000,
-            Materials: new[] { new Material(IronBar, 15), new Material(Stone, 100) }),
+            Materials: new[] { new Material(IronBar, "Iron Bar", 15), new Material(Stone, "Stone", 100) }),
         new BuildingSpec(
             "Smokestack", "Smokestack",
             "A tall brick smokestack with a glowing furnace door. Purely decorative.",
             TilesWide: 2, TilesHigh: 2, SpriteHeight: 96, BaseCost: 4000,
-            Materials: new[] { new Material(Stone, 200), new Material(Clay, 40), new Material(Hardwood, 10) },
+            Materials: new[] { new Material(Stone, "Stone", 200), new Material(Clay, "Clay", 40), new Material(Hardwood, "Hardwood", 10) },
             Smoke: new SmokeSpec(X: 8, Y: -28)),
     };
 
@@ -109,7 +112,7 @@ public static class BuildingCatalog
     public static IReadOnlyList<BuildingPlan> Plan(ModConfig config)
     {
         string builder = Builders.FirstOrDefault(b => string.Equals(b, config.Builder?.Trim(), StringComparison.OrdinalIgnoreCase)) ?? "Robin";
-        int days = Math.Clamp(config.BuildDays, 0, 28);
+        int days = builder == "Wizard" ? 0 : Math.Clamp(config.BuildDays, 0, 28);
         double multiplier = double.IsFinite(config.PriceMultiplier) ? Math.Clamp(config.PriceMultiplier, 0, 100) : 1;
 
         return All
@@ -125,6 +128,16 @@ public static class BuildingCatalog
                 SeasonOffsetX: config.WinterSnow ? spec.SpriteWidth : 0,
                 AnimatedSmoke: config.AnimatedSmoke && spec.Smoke is not null))
             .ToList();
+    }
+
+    /// <summary>One line for the console command listing builder, cost and materials.</summary>
+    public static string Describe(BuildingPlan plan)
+    {
+        string materials = plan.Materials.Count == 0
+            ? "no materials"
+            : string.Join(", ", plan.Materials.Select(m => $"{m.Amount} {m.Name}"));
+        string state = plan.Buildable ? $"built by {plan.Builder}" : "switched off";
+        return $"{plan.Spec.DisplayName} ({plan.Spec.TilesWide}x{plan.Spec.TilesHigh}): {state}, {plan.Cost}g, {materials}.";
     }
 
     /// <summary>Scale a gold cost, rounded to the nearest 10g like vanilla prices.</summary>

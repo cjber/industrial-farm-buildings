@@ -17,12 +17,27 @@ public class PlanTests
             Assert.True(p.Buildable);
             Assert.Equal("Robin", p.Builder);
             Assert.Equal(2, p.BuildDays);
+            Assert.False(p.MagicalConstruction);
             Assert.Equal(p.Spec.BaseCost, p.Cost);
             Assert.Same(p.Spec.Materials, p.Materials);
             Assert.Equal(p.Spec.SpriteWidth, p.SeasonOffsetX);
             Assert.Equal($"Mods/cjber.IndustrialFarmBuildings/{p.Spec.Key}", p.TextureAsset);
         });
         Assert.Equal(new[] { "Factory", "Smokestack" }, plans.Where(p => p.AnimatedSmoke).Select(p => p.Spec.Key));
+    }
+
+    [Fact]
+    public void DefaultsMatchTheDocumentedConfigTable()
+    {
+        var config = new ModConfig();
+        Assert.Equal("Robin", config.Builder);
+        Assert.Equal(2, config.BuildDays);
+        Assert.Equal(1.0, config.PriceMultiplier);
+        Assert.True(config.RequireMaterials);
+        Assert.True(config.WinterSnow);
+        Assert.True(config.AnimatedSmoke);
+        Assert.Equal(new[] { "Warehouse", "Factory", "StorageTank", "Smokestack" }, config.Buildings.Keys);
+        Assert.All(config.Buildings.Values, Assert.True);
     }
 
     [Theory]
@@ -45,6 +60,21 @@ public class PlanTests
     public void BuildDaysAreClamped(int input, int expected)
     {
         Assert.All(BuildingCatalog.Plan(new ModConfig { BuildDays = input }), p => Assert.Equal(expected, p.BuildDays));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(5)]
+    [InlineData(28)]
+    public void WizardBuildsInstantlyWithMagicalConstruction(int buildDays)
+    {
+        var plans = BuildingCatalog.Plan(new ModConfig { Builder = "Wizard", BuildDays = buildDays });
+        Assert.All(plans, p =>
+        {
+            Assert.Equal("Wizard", p.Builder);
+            Assert.Equal(0, p.BuildDays);
+            Assert.True(p.MagicalConstruction);
+        });
     }
 
     [Theory]
@@ -101,5 +131,32 @@ public class PlanTests
     public void MissingBuildingsMapMeansAllOn()
     {
         Assert.All(BuildingCatalog.Plan(new ModConfig { Buildings = null! }), p => Assert.True(p.Buildable));
+    }
+
+    [Fact]
+    public void ConsoleDescriptionListsBuilderCostAndMaterials()
+    {
+        var plans = BuildingCatalog.Plan(new ModConfig());
+        BuildingPlan warehouse = plans.Single(p => p.Spec.Key == "Warehouse");
+        Assert.Equal(
+            "Industrial Warehouse (7x4): built by Robin, 15000g, 350 Wood, 150 Stone, 10 Iron Bar.",
+            BuildingCatalog.Describe(warehouse));
+
+        BuildingPlan factory = plans.Single(p => p.Spec.Key == "Factory");
+        Assert.Equal(
+            "Brick Factory (6x4): built by Robin, 20000g, 400 Stone, 50 Clay, 20 Iron Bar, 10 Refined Quartz.",
+            BuildingCatalog.Describe(factory));
+    }
+
+    [Fact]
+    public void ConsoleDescriptionShowsSwitchedOffBuildingsWithoutMaterials()
+    {
+        var config = new ModConfig
+        {
+            RequireMaterials = false,
+            Buildings = new Dictionary<string, bool> { ["Smokestack"] = false },
+        };
+        BuildingPlan smokestack = BuildingCatalog.Plan(config).Single(p => p.Spec.Key == "Smokestack");
+        Assert.Equal("Smokestack (2x2): switched off, 4000g, no materials.", BuildingCatalog.Describe(smokestack));
     }
 }

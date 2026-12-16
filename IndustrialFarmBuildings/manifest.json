@@ -2,9 +2,9 @@
   "Name": "Industrial Farm Buildings",
   "Author": "cjber",
   "Version": "1.0.0",
-  "Description": "Adds industrial-style farm buildings built by Robin: a warehouse with a shed interior, a brick factory, a storage tank and a smokestack.",
+  "Description": "Adds four industrial farm buildings to the construction menu: a warehouse with a shed interior, a brick factory, a storage tank and a smokestack.",
   "UniqueID": "cjber.IndustrialFarmBuildings",
   "EntryDll": "IndustrialFarmBuildings.dll",
-  "MinimumApiVersion": "4.0.0",
+  "MinimumApiVersion": "4.5.2",
   "UpdateKeys": []
 }
