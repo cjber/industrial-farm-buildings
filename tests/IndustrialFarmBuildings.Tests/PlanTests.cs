@@ -36,6 +36,8 @@ public class PlanTests
         Assert.True(config.RequireMaterials);
         Assert.True(config.WinterSnow);
         Assert.True(config.AnimatedSmoke);
+        Assert.Equal(480, config.TankHayCapacity);
+        Assert.Equal(25, config.FactoryDailyLimit);
         Assert.Equal(new[] { "Warehouse", "Factory", "StorageTank", "Smokestack" }, config.Buildings.Keys);
         Assert.All(config.Buildings.Values, Assert.True);
     }

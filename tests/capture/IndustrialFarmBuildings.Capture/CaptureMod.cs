@@ -9,6 +9,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Buildings;
+using StardewValley.Objects;
 using StardewValley.Menus;
 
 namespace IndustrialFarmBuildings.Capture;
@@ -111,33 +112,46 @@ public sealed class CaptureMod : Mod
             case 5:
                 this.TakeScreenshot("robin-build-menu-smokestack");
                 Game1.exitActiveMenu();
-                this.EnterWarehouse();
+                this.StageFactoryRefusal();
                 this.step = 6;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 6:
-                this.FrameInterior();
+                this.RefineOvernight();
                 this.step = 7;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 7:
-                this.TakeScreenshot("warehouse-interior");
-                this.ReturnToFarmForConfig();
+                this.TakeScreenshot("factory-output");
+                CloseOverlays();
+                this.CheckTankHay();
+                this.EnterWarehouse();
                 this.step = 8;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
                 break;
             case 8:
-                this.OpenConfigMenu();
+                this.FrameInterior();
                 this.step = 9;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
                 break;
             case 9:
-                this.TakeScreenshot("gmcm-settings");
-                this.Monitor.Log("capture complete", LogLevel.Info);
+                this.TakeScreenshot("warehouse-interior");
+                this.ReturnToFarmForConfig();
                 this.step = 10;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
                 break;
             case 10:
+                this.OpenConfigMenu();
+                this.step = 11;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                break;
+            case 11:
+                this.TakeScreenshot("gmcm-settings");
+                this.Monitor.Log("capture complete", LogLevel.Info);
+                this.step = 12;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                break;
+            case 12:
                 Environment.Exit(0);
                 break;
         }
@@ -283,6 +297,77 @@ public sealed class CaptureMod : Mod
         Game1.viewportFreeze = true;
         Game1.viewport.Location = new xTile.Dimensions.Location(left, top);
         this.Monitor.Log($"framed farm viewport {left},{top} player={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} location={Game1.currentLocation?.NameOrUniqueName}", LogLevel.Info);
+    }
+
+    private Building Factory => Game1.getFarm().getBuildingByType(FactoryId) ?? throw new InvalidOperationException("factory missing");
+
+    private Building StorageTank => Game1.getFarm().getBuildingByType(StorageTankId) ?? throw new InvalidOperationException("tank missing");
+
+    private void HoldItem(string itemId, int count)
+    {
+        Item item = ItemRegistry.Create(itemId, count);
+        Game1.player.addItemToInventory(item);
+        Game1.player.CurrentToolIndex = Game1.player.Items.ToList().FindIndex(i => ReferenceEquals(i, item));
+        if (Game1.player.CurrentItem?.QualifiedItemId != item.QualifiedItemId)
+            throw new InvalidOperationException($"could not hold {itemId}");
+    }
+
+    /// <summary>Click a building tile the way the player does.</summary>
+    private bool ClickBuildingTile(Building building, int dx, int dy)
+    {
+        Game1.player.currentLocation = Game1.getFarm();
+        Game1.player.setTileLocation(new Vector2(building.tileX.Value + dx, building.tileY.Value + building.tilesHigh.Value + 1));
+        return building.doAction(new Vector2(building.tileX.Value + dx, building.tileY.Value + dy), Game1.player);
+    }
+
+    private void StageFactoryRefusal()
+    {
+        Building factory = this.Factory;
+        Game1.viewportFreeze = false;
+        this.HoldItem("(O)388", 12);
+        bool handled = this.ClickBuildingTile(factory, 2, 3);
+        Chest input = factory.GetBuildingChest("Input") ?? throw new InvalidOperationException("factory has no Input chest");
+        this.Monitor.Log($"wood on input door: handled={handled} chestItems={input.Items.Count(i => i is not null)} dialogue={Game1.dialogueUp} menu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
+        if (input.Items.Count(i => i is not null) != 0)
+            throw new InvalidOperationException("factory accepted wood");
+    }
+
+    private void RefineOvernight()
+    {
+        CloseOverlays();
+        Building factory = this.Factory;
+        Chest input = factory.GetBuildingChest("Input")!;
+        foreach ((string id, int count) in new[] { ("(O)378", 40), ("(O)380", 30), ("(O)384", 20), ("(O)386", 10), ("(O)378", 3) })
+        {
+            this.HoldItem(id, count);
+            bool handled = this.ClickBuildingTile(factory, 2, 3);
+            this.Monitor.Log($"loaded {id}x{count}: handled={handled} chestItems={string.Join(",", input.Items.Where(i => i is not null).Select(i => $"{i.QualifiedItemId}x{i.Stack}"))}", LogLevel.Info);
+            CloseOverlays();
+        }
+
+        factory.dayUpdate(Game1.dayOfMonth);
+        Chest output = factory.GetBuildingChest("Output") ?? throw new InvalidOperationException("factory has no Output chest");
+        string made = string.Join(",", output.Items.Where(i => i is not null).Select(i => $"{i.QualifiedItemId}x{i.Stack}"));
+        string left = string.Join(",", input.Items.Where(i => i is not null).Select(i => $"{i.QualifiedItemId}x{i.Stack}"));
+        this.Monitor.Log($"overnight: output=[{made}] input left=[{left}]", LogLevel.Info);
+        if (made != "(O)334x8,(O)335x6,(O)336x4,(O)337x2")
+            throw new InvalidOperationException($"unexpected factory output {made}");
+        Game1.viewportFreeze = false;
+        bool opened = this.ClickBuildingTile(factory, 3, 3);
+        this.Monitor.Log($"output door: handled={opened} menu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
+    }
+
+    /// <summary>Grass cut by the scythe reaches the farm's silos through Farm.tryToAddHay, so the tank must raise that cap.</summary>
+    private void CheckTankHay()
+    {
+        Farm farm = Game1.getFarm();
+        farm.piecesOfHay.Value = 0;
+        int capacity = farm.GetHayCapacity();
+        int overflow = farm.tryToAddHay(1000);
+        this.Monitor.Log($"hay: capacity={capacity} overflow={overflow} piecesOfHay={farm.piecesOfHay.Value}", LogLevel.Info);
+        if (capacity != 480 || farm.piecesOfHay.Value != 480 || overflow != 520)
+            throw new InvalidOperationException("storage tank did not raise the hay capacity to 480");
+        farm.piecesOfHay.Value = 0;
     }
 
     private void SetWinter()

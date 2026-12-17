@@ -22,6 +22,12 @@ public sealed class ModConfig
     /// <summary>Animated smoke from the factory chimney and smokestack.</summary>
     public bool AnimatedSmoke { get; set; } = true;
 
+    /// <summary>Hay the storage tank holds, like a silo. 0 makes the tank decorative.</summary>
+    public int TankHayCapacity { get; set; } = 480;
+
+    /// <summary>How many bars of each metal the factory refines per night.</summary>
+    public int FactoryDailyLimit { get; set; } = 25;
+
     /// <summary>Which buildings appear in the construction menu. Switching one off hides it from the menu; any already built stay on the farm.</summary>
     public Dictionary<string, bool> Buildings { get; set; } = new()
     {

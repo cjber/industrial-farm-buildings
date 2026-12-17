@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The Brick Factory refines ore: put copper, iron, gold or iridium ore in the input chest at its left door and collect bars from the output chest at its right door the next morning. Five ore make one bar, with no coal, up to 25 bars of each metal per night.
+- The Storage Tank holds 480 hay, twice what a silo holds.
+- `FactoryDailyLimit` and `TankHayCapacity` settings, in the config menu and in `config.json`, synced to farmhands in multiplayer.
+
+### Changed
+
+- The store icon is now hand-placed pixel art of the factory.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

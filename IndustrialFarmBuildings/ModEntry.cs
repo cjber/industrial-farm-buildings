@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewValley.GameData;
 using StardewValley.GameData.Buildings;
 
 namespace IndustrialFarmBuildings;
@@ -14,6 +15,9 @@ namespace IndustrialFarmBuildings;
 public sealed class ModEntry : Mod
 {
     private const string GmcmModId = "spacechase0.GenericModConfigMenu";
+    private const string StringsAsset = "Mods/" + BuildingCatalog.ModId + "/Strings";
+    private const string InputChest = "Input";
+    private const string OutputChest = "Output";
 
     private ModConfig config = new();
     private IReadOnlyList<BuildingPlan> plans = new List<BuildingPlan>();
@@ -23,7 +27,11 @@ public sealed class ModEntry : Mod
         config = LoadConfig();
         plans = BuildingCatalog.Plan(config);
         helper.Events.Content.AssetRequested += OnAssetRequested;
-        helper.Events.Content.LocaleChanged += (_, _) => helper.GameContent.InvalidateCache("Data/Buildings");
+        helper.Events.Content.LocaleChanged += (_, _) =>
+        {
+            helper.GameContent.InvalidateCache("Data/Buildings");
+            helper.GameContent.InvalidateCache(StringsAsset);
+        };
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.Multiplayer.ModMessageReceived += OnModMessageReceived;
@@ -202,6 +210,28 @@ public sealed class ModEntry : Mod
             value => config.AnimatedSmoke = value,
             nameof(ModConfig.AnimatedSmoke));
 
+        api.AddSectionTitle(ModManifest, () => GetText("gmcm.section.function"));
+        api.AddNumberOption(
+            mod: ModManifest,
+            getValue: () => config.TankHayCapacity,
+            setValue: value => config.TankHayCapacity = value,
+            name: () => GetText("gmcm.tank_hay.name"),
+            tooltip: () => GetText("gmcm.tank_hay.tooltip"),
+            min: ConfigRules.MinTankHayCapacity,
+            max: ConfigRules.MaxTankHayCapacity,
+            interval: 40,
+            fieldId: nameof(ModConfig.TankHayCapacity));
+        api.AddNumberOption(
+            mod: ModManifest,
+            getValue: () => config.FactoryDailyLimit,
+            setValue: value => config.FactoryDailyLimit = value,
+            name: () => GetText("gmcm.factory_limit.name"),
+            tooltip: () => GetText("gmcm.factory_limit.tooltip"),
+            min: ConfigRules.MinFactoryDailyLimit,
+            max: ConfigRules.MaxFactoryDailyLimit,
+            interval: 5,
+            fieldId: nameof(ModConfig.FactoryDailyLimit));
+
         api.AddSectionTitle(ModManifest, () => GetText("gmcm.section.buildings"));
         foreach (BuildingSpec spec in BuildingCatalog.All)
         {
@@ -230,6 +260,19 @@ public sealed class ModEntry : Mod
                 e.LoadFromModFile<Texture2D>($"assets/{plan.Spec.Key}.png", AssetLoadPriority.Low);
                 return;
             }
+        }
+
+        if (e.NameWithoutLocale.IsEquivalentTo(StringsAsset))
+        {
+            e.LoadFrom(
+                () => new Dictionary<string, string>
+                {
+                    ["FactoryInvalidItem"] = GetText("factory.invalid_item"),
+                    ["FactoryInvalidCount"] = GetText("factory.invalid_count"),
+                    ["FactoryFull"] = GetText("factory.full"),
+                },
+                AssetLoadPriority.Exclusive);
+            return;
         }
 
         if (e.NameWithoutLocale.IsEquivalentTo("Data/Buildings"))
@@ -270,6 +313,10 @@ public sealed class ModEntry : Mod
                 building.IndoorMapType = interior.IndoorMapType;
             }
 
+            building.HayCapacity = plan.HayCapacity;
+            if (spec.Key == BuildingCatalog.FactoryKey)
+                AddFactoryFunction(building, plan);
+
             if (plan.AnimatedSmoke && spec.Smoke is { } smoke)
             {
                 building.DrawLayers = new List<BuildingDrawLayer>
@@ -289,5 +336,48 @@ public sealed class ModEntry : Mod
 
             data[plan.Id] = building;
         }
+    }
+
+    /// <summary>Give the factory an input chest and an output chest at its two door tiles, and one rule per ore.</summary>
+    private static void AddFactoryFunction(BuildingData building, BuildingPlan plan)
+    {
+        building.Chests = new List<BuildingChest>
+        {
+            new()
+            {
+                Id = InputChest,
+                Type = BuildingChestType.Load,
+                Sound = "doorCreak",
+                InvalidItemMessage = $"{StringsAsset}:FactoryInvalidItem",
+                InvalidCountMessage = $"{StringsAsset}:FactoryInvalidCount",
+                ChestFullMessage = $"{StringsAsset}:FactoryFull",
+            },
+            new()
+            {
+                Id = OutputChest,
+                Type = BuildingChestType.Collect,
+                Sound = "doorCreak",
+            },
+        };
+        building.ActionTiles = new List<BuildingActionTile>
+        {
+            new() { Id = "Default_Input", Tile = new Point(2, 3), Action = $"BuildingChest {InputChest}" },
+            new() { Id = "Default_Output", Tile = new Point(3, 3), Action = $"BuildingChest {OutputChest}" },
+        };
+        building.ItemConversions = FactoryRecipes.All
+            .Select(recipe => new BuildingItemConversion
+            {
+                Id = $"{plan.Id}_{recipe.InputItemId}",
+                RequiredTags = new List<string> { recipe.InputTag },
+                RequiredCount = recipe.InputCount,
+                MaxDailyConversions = plan.DailyConversions,
+                SourceChest = InputChest,
+                DestinationChest = OutputChest,
+                ProducedItems = new List<GenericSpawnItemDataWithCondition>
+                {
+                    new() { Id = "Bar", ItemId = recipe.OutputItemId },
+                },
+            })
+            .ToList();
     }
 }

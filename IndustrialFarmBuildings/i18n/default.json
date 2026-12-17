@@ -2,9 +2,9 @@
   "building.warehouse.name": "Industrial Warehouse",
   "building.warehouse.description": "A corrugated steel warehouse with a roller door. Step inside for a roomy shed interior.",
   "building.factory.name": "Brick Factory",
-  "building.factory.description": "A red brick factory with a sawtooth roof and a smoking chimney. Purely decorative.",
+  "building.factory.description": "A red brick factory with a sawtooth roof and a smoking chimney. Load ore into the left door and collect bars from the right door the next morning, with no coal needed.",
   "building.storagetank.name": "Storage Tank",
-  "building.storagetank.description": "A steel storage tank on legs with a domed top and a service ladder. Purely decorative.",
+  "building.storagetank.description": "A steel storage tank on legs with a domed top and a service ladder. Holds hay like a silo, for your animals' feed hoppers.",
   "building.smokestack.name": "Smokestack",
   "building.smokestack.description": "A tall brick smokestack with a glowing furnace door. Purely decorative.",
 
@@ -38,7 +38,16 @@
   "gmcm.winter_snow.tooltip": "Show snow on the roofs in winter.",
   "gmcm.animated_smoke.name": "Animated smoke",
   "gmcm.animated_smoke.tooltip": "Show smoke from the factory chimney and smokestack.",
+  "gmcm.section.function": "Factory and tank",
+  "gmcm.tank_hay.name": "Tank hay capacity",
+  "gmcm.tank_hay.tooltip": "Hay the storage tank holds, like a silo. 0 makes the tank decorative.",
+  "gmcm.factory_limit.name": "Factory bars per night",
+  "gmcm.factory_limit.tooltip": "How many bars of each metal the factory refines per night.",
   "gmcm.building.tooltip": "Offer {{name}} in the construction menu.",
+
+  "factory.invalid_item": "The factory only takes copper, iron, gold and iridium ore.",
+  "factory.invalid_count": "The factory needs 5 ore of one kind for each bar.",
+  "factory.full": "The factory's input chest is full.",
 
   "multiplayer.config_synced": "Applied the host's Industrial Farm Buildings config."
 }

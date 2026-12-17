@@ -14,6 +14,10 @@ public static class ConfigRules
 {
     public const int MinBuildDays = 0;
     public const int MaxBuildDays = 28;
+    public const int MinTankHayCapacity = 0;
+    public const int MaxTankHayCapacity = 9999;
+    public const int MinFactoryDailyLimit = 1;
+    public const int MaxFactoryDailyLimit = 999;
     public const double MinPriceMultiplier = 0;
     public const double MaxPriceMultiplier = 100;
 
@@ -22,6 +26,10 @@ public static class ConfigRules
         ?? "Robin";
 
     public static int NormalizeBuildDays(int value) => Math.Clamp(value, MinBuildDays, MaxBuildDays);
+
+    public static int NormalizeTankHayCapacity(int value) => Math.Clamp(value, MinTankHayCapacity, MaxTankHayCapacity);
+
+    public static int NormalizeFactoryDailyLimit(int value) => Math.Clamp(value, MinFactoryDailyLimit, MaxFactoryDailyLimit);
 
     public static double NormalizePriceMultiplier(double value)
     {
@@ -57,6 +65,8 @@ public static class ConfigRules
             RequireMaterials = config.RequireMaterials,
             WinterSnow = config.WinterSnow,
             AnimatedSmoke = config.AnimatedSmoke,
+            TankHayCapacity = NormalizeTankHayCapacity(config.TankHayCapacity),
+            FactoryDailyLimit = NormalizeFactoryDailyLimit(config.FactoryDailyLimit),
             Buildings = buildings,
         };
     }
@@ -83,6 +93,16 @@ public static class ConfigRules
             warnings.Add(new ConfigWarning(
                 nameof(ModConfig.PriceMultiplier),
                 $"{config.PriceMultiplier} is outside {MinPriceMultiplier} to {MaxPriceMultiplier}; using {NormalizePriceMultiplier(config.PriceMultiplier)}."));
+
+        if (config.TankHayCapacity != NormalizeTankHayCapacity(config.TankHayCapacity))
+            warnings.Add(new ConfigWarning(
+                nameof(ModConfig.TankHayCapacity),
+                $"{config.TankHayCapacity} is outside {MinTankHayCapacity} to {MaxTankHayCapacity}; using {NormalizeTankHayCapacity(config.TankHayCapacity)}."));
+
+        if (config.FactoryDailyLimit != NormalizeFactoryDailyLimit(config.FactoryDailyLimit))
+            warnings.Add(new ConfigWarning(
+                nameof(ModConfig.FactoryDailyLimit),
+                $"{config.FactoryDailyLimit} is outside {MinFactoryDailyLimit} to {MaxFactoryDailyLimit}; using {NormalizeFactoryDailyLimit(config.FactoryDailyLimit)}."));
 
         if (config.Buildings is not null)
         {

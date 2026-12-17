@@ -53,7 +53,9 @@ public sealed record BuildingPlan(
     int Cost,
     IReadOnlyList<Material> Materials,
     int SeasonOffsetX,
-    bool AnimatedSmoke)
+    bool AnimatedSmoke,
+    int HayCapacity,
+    int DailyConversions)
 {
     public bool MagicalConstruction => Builder == "Wizard";
 }
@@ -61,6 +63,8 @@ public sealed record BuildingPlan(
 public static class BuildingCatalog
 {
     public const string ModId = "cjber.IndustrialFarmBuildings";
+    public const string FactoryKey = "Factory";
+    public const string StorageTankKey = "StorageTank";
 
     private const string Wood = "(O)388";
     private const string Stone = "(O)390";
@@ -77,12 +81,12 @@ public static class BuildingCatalog
             Materials: new[] { new Material(Wood, 350), new Material(Stone, 150), new Material(IronBar, 10) },
             DoorTile: (3, 3)),
         new BuildingSpec(
-            "Factory",
+            FactoryKey,
             TilesWide: 6, TilesHigh: 4, SpriteHeight: 128, BaseCost: 20000,
             Materials: new[] { new Material(Stone, 400), new Material(Clay, 50), new Material(IronBar, 20), new Material(RefinedQuartz, 10) },
             Smoke: new SmokeSpec(X: 71, Y: -29)),
         new BuildingSpec(
-            "StorageTank",
+            StorageTankKey,
             TilesWide: 3, TilesHigh: 3, SpriteHeight: 64, BaseCost: 6000,
             Materials: new[] { new Material(IronBar, 15), new Material(Stone, 100) }),
         new BuildingSpec(
@@ -130,7 +134,9 @@ public static class BuildingCatalog
                 Cost: ScaleCost(spec.BaseCost, normalized.PriceMultiplier),
                 Materials: normalized.RequireMaterials ? spec.Materials : Array.Empty<Material>(),
                 SeasonOffsetX: normalized.WinterSnow ? spec.SpriteWidth : 0,
-                AnimatedSmoke: normalized.AnimatedSmoke && spec.Smoke is not null))
+                AnimatedSmoke: normalized.AnimatedSmoke && spec.Smoke is not null,
+                HayCapacity: spec.Key == StorageTankKey ? normalized.TankHayCapacity : 0,
+                DailyConversions: spec.Key == FactoryKey ? normalized.FactoryDailyLimit : 0))
             .ToList();
     }
 

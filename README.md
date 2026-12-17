@@ -1,6 +1,6 @@
 # Industrial Farm Buildings
 
-Industrial Farm Buildings adds four industrial buildings to the Stardew Valley construction menu: a corrugated steel warehouse you can walk into, a red brick factory with a smoking chimney, a steel storage tank and a brick smokestack. Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings** to build them, or set `Builder` to `Wizard` to have the Wizard construct them instantly.
+Industrial Farm Buildings adds four industrial buildings to the Stardew Valley construction menu: a corrugated steel warehouse you can walk into, a red brick factory that refines ore into bars, a steel storage tank that holds hay and a brick smokestack. Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings** to build them, or set `Builder` to `Wizard` to have the Wizard construct them instantly.
 
 [![CI](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/industrial-farm-buildings)](https://github.com/cjber/industrial-farm-buildings/releases)
@@ -39,7 +39,19 @@ Visit Robin at the Carpenter's Shop, choose **Construct Farm Buildings** and scr
 | Storage Tank | 3x3 | 6,000g | 15 Iron Bar, 100 Stone |
 | Smokestack | 2x2 | 4,000g | 200 Stone, 40 Clay, 10 Hardwood |
 
-The warehouse's roller door opens into a Big Shed interior, so you can use it for chests and machines. The factory, storage tank and smokestack are decorative; the factory chimney and smokestack puff animated smoke. The sprites are original pixel art, with snow on the roofs in winter.
+The warehouse's roller door opens into a Big Shed interior, so you can use it for chests and machines. The smokestack is decorative; the factory chimney and smokestack puff animated smoke. The sprites are original pixel art, with snow on the roofs in winter.
+
+### Brick Factory
+
+The factory has two doors. Click the left door to open its input chest and the right door to open its output chest. Put copper, iron, gold or iridium ore in the input chest: every five ore of one kind become one bar of that metal overnight, with no coal. The factory makes up to 25 bars of each metal per night (`FactoryDailyLimit`), and leftover ore waits for the next night. Anything that is not one of those four ores is refused.
+
+![The factory's output chest after one night, holding 8 copper bars, 6 iron bars, 4 gold bars and 2 iridium bars](docs/screenshots/factory-output.png)
+
+*The factory's output chest the morning after 40 copper ore, 30 iron ore, 20 gold ore and 10 iridium ore went in: 8 copper, 6 iron, 4 gold and 2 iridium bars.*
+
+### Storage Tank
+
+The storage tank holds 480 hay, twice what a silo holds, and adds to the hay your silos already hold. Grass you cut fills it, and the hay is shared with your silos for filling animal feed hoppers. Set `TankHayCapacity` to `0` to make it decorative.
 
 ![Inside the Industrial Warehouse](docs/screenshots/warehouse-interior.png)
 
@@ -57,7 +69,7 @@ With Generic Mod Config Menu installed, you can change these settings in game fr
 
 ![The Industrial Farm Buildings page in Generic Mod Config Menu](docs/screenshots/gmcm-settings.png)
 
-*The top of the Industrial Farm Buildings page in Generic Mod Config Menu, showing Builder set to Robin, Build days 2, Price multiplier 1, Require materials, Winter snow and Animated smoke on, and the Industrial Warehouse toggle.*
+*The top of the Industrial Farm Buildings page in Generic Mod Config Menu, showing Builder set to Robin, Build days 2, Price multiplier 1, Require materials, Winter snow and Animated smoke on, then the Factory and tank section with Tank hay capacity at 480.*
 
 Out of range values in `config.json` are corrected on load and logged to the SMAPI console.
 
@@ -69,6 +81,8 @@ Out of range values in `config.json` are corrected on load and logged to the SMA
 | `RequireMaterials` | `true` | Set `false` to build with gold only. |
 | `WinterSnow` | `true` | Snow on the roofs in winter. |
 | `AnimatedSmoke` | `true` | Smoke from the factory chimney and smokestack. |
+| `TankHayCapacity` | `480` | Hay the storage tank holds, 0 to 9999. `0` makes it decorative. |
+| `FactoryDailyLimit` | `25` | Bars of each metal the factory refines per night, 1 to 999. |
 | `Buildings` | all `true` | Set a building to `false` to hide it from the menu. Buildings already on the farm stay. |
 
 ## Compatibility
@@ -86,7 +100,7 @@ scripts/gate.sh                    # tests, mod build, dist/industrial-farm-buil
 SKIP_MOD_BUILD=1 scripts/gate.sh   # tests only, no game install needed
 scripts/capture.sh                 # rebuild docs/screenshots on Xvfb
 python3 scripts/draw_assets.py     # redraw assets/*.png (needs Pillow)
-python3 scripts/build-icon.py      # rebuild media/icon-400.png from assets/Factory.png
+python3 scripts/icon.py            # draw media/icon-400.png from a hand-placed 40x40 grid
 ```
 
 ## Contributing

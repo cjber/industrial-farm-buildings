@@ -1,6 +1,6 @@
 # Third party
 
-No third-party code, art or ideas are included in this mod. The building sprites are drawn for this mod by `scripts/draw_assets.py`. The store icon is composed from the mod's own factory sprite sheet in `assets/Factory.png` on a plain background by `scripts/build-icon.py`.
+No third-party code, art or ideas are included in this mod. The building sprites are drawn for this mod by `scripts/draw_assets.py`. The store icon is a 40x40 pixel grid of the factory placed by hand in `scripts/icon.py` and scaled up with nearest-neighbour.
 
 Build and runtime dependencies (not redistributed):
 

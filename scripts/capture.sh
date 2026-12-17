@@ -136,6 +136,7 @@ names = [
     "winter",
     "robin-build-menu-warehouse",
     "robin-build-menu-smokestack",
+    "factory-output",
     "warehouse-interior",
     "gmcm-settings",
 ]
@@ -165,6 +166,6 @@ PY
 mkdir -p docs/screenshots
 cp "$SHOTS/farm-buildings.png" "$SHOTS/winter.png" \
   "$SHOTS/robin-build-menu-warehouse.png" "$SHOTS/robin-build-menu-smokestack.png" \
-  "$SHOTS/warehouse-interior.png" "$SHOTS/gmcm-settings.png" docs/screenshots/
+  "$SHOTS/factory-output.png" "$SHOTS/warehouse-interior.png" "$SHOTS/gmcm-settings.png" docs/screenshots/
 rm -rf "$SHOTS"
 echo "Captured docs/screenshots"

@@ -1,6 +1,6 @@
 # Industrial Farm Buildings
 
-Industrial Farm Buildings adds four industrial buildings to the Stardew Valley construction menu: a corrugated steel warehouse you can walk into, a red brick factory with a smoking chimney, a steel storage tank and a brick smokestack. Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings** to build them.
+Industrial Farm Buildings adds four industrial buildings to the Stardew Valley construction menu: a corrugated steel warehouse you can walk into, a red brick factory that refines ore into bars, a steel storage tank that holds hay and a brick smokestack. Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings** to build them.
 
 Requires Stardew Valley 1.6.15 and SMAPI 4.5.2 or later.
 
@@ -17,7 +17,17 @@ Requires Stardew Valley 1.6.15 and SMAPI 4.5.2 or later.
 | Storage Tank | 3x3 | 6,000g | 15 Iron Bar, 100 Stone |
 | Smokestack | 2x2 | 4,000g | 200 Stone, 40 Clay, 10 Hardwood |
 
-The warehouse's roller door opens into a Big Shed interior for chests and machines. The factory, storage tank and smokestack are decorative; the factory chimney and smokestack puff animated smoke. The sprites are original pixel art, with snow on the roofs in winter.
+The warehouse's roller door opens into a Big Shed interior for chests and machines. The smokestack is decorative; the factory chimney and smokestack puff animated smoke. The sprites are original pixel art, with snow on the roofs in winter.
+
+## Factory and storage tank
+
+The factory has two doors. Click the left door to open its input chest and the right door to open its output chest. Put copper, iron, gold or iridium ore in the input chest: every five ore of one kind become one bar of that metal overnight, with no coal. The factory makes up to 25 bars of each metal per night, and leftover ore waits for the next night. Anything that is not one of those four ores is refused.
+
+![The factory's output chest after one night, holding 8 copper bars, 6 iron bars, 4 gold bars and 2 iridium bars](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/factory-output.png)
+
+*The factory's output chest the morning after 40 copper ore, 30 iron ore, 20 gold ore and 10 iridium ore went in: 8 copper, 6 iron, 4 gold and 2 iridium bars.*
+
+The storage tank holds 480 hay, twice what a silo holds, and adds to the hay your silos already hold. Grass you cut fills it, and the hay is shared with your silos for filling animal feed hoppers. Set `TankHayCapacity` to `0` to make it decorative.
 
 ![Inside the Industrial Warehouse](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/warehouse-interior.png)
 
@@ -49,7 +59,7 @@ Change these settings in game with Generic Mod Config Menu, or edit `Mods/Indust
 
 ![The Industrial Farm Buildings page in Generic Mod Config Menu](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/gmcm-settings.png)
 
-*The top of the Industrial Farm Buildings page in Generic Mod Config Menu, showing Builder set to Robin, Build days 2, Price multiplier 1, Require materials, Winter snow and Animated smoke on, and the Industrial Warehouse toggle.*
+*The top of the Industrial Farm Buildings page in Generic Mod Config Menu, showing Builder set to Robin, Build days 2, Price multiplier 1, Require materials, Winter snow and Animated smoke on, then the Factory and tank section with Tank hay capacity at 480.*
 
 - `Builder`: `Robin` (default), or `Wizard` for instant magical construction from the Wizard's tower.
 - `BuildDays`: days of construction, 0 to 28 (default 2). Ignored when `Builder` is `Wizard`.
@@ -57,6 +67,8 @@ Change these settings in game with Generic Mod Config Menu, or edit `Mods/Indust
 - `RequireMaterials`: set `false` to build with gold only (default on).
 - `WinterSnow`: snow on the roofs in winter (default on).
 - `AnimatedSmoke`: smoke from the factory chimney and smokestack (default on).
+- `TankHayCapacity`: hay the storage tank holds, 0 to 9999 (default 480). `0` makes it decorative.
+- `FactoryDailyLimit`: bars of each metal the factory refines per night, 1 to 999 (default 25).
 - `Buildings`: set a building to `false` to hide it from the menu. Buildings already on the farm stay.
 
 ## Console command
