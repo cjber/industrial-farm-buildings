@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - Scripted screenshot pipeline (`scripts/capture.sh` and a test-only capture mod) that rebuilds real in-game screenshots of the farm buildings in spring and winter, Robin's construction menu, the warehouse interior and the config menu.
