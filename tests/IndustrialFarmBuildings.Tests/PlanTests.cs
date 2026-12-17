@@ -140,12 +140,12 @@ public class PlanTests
         BuildingPlan warehouse = plans.Single(p => p.Spec.Key == "Warehouse");
         Assert.Equal(
             "Industrial Warehouse (7x4): built by Robin, 15000g, 350 Wood, 150 Stone, 10 Iron Bar.",
-            BuildingCatalog.Describe(warehouse));
+            ModText.Describe(warehouse, TestTranslations.Default.Get));
 
         BuildingPlan factory = plans.Single(p => p.Spec.Key == "Factory");
         Assert.Equal(
             "Brick Factory (6x4): built by Robin, 20000g, 400 Stone, 50 Clay, 20 Iron Bar, 10 Refined Quartz.",
-            BuildingCatalog.Describe(factory));
+            ModText.Describe(factory, TestTranslations.Default.Get));
     }
 
     [Fact]
@@ -157,6 +157,6 @@ public class PlanTests
             Buildings = new Dictionary<string, bool> { ["Smokestack"] = false },
         };
         BuildingPlan smokestack = BuildingCatalog.Plan(config).Single(p => p.Spec.Key == "Smokestack");
-        Assert.Equal("Smokestack (2x2): switched off, 4000g, no materials.", BuildingCatalog.Describe(smokestack));
+        Assert.Equal("Smokestack (2x2): switched off, 4000g, no materials.", ModText.Describe(smokestack, TestTranslations.Default.Get));
     }
 }

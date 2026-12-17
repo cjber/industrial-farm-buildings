@@ -6,10 +6,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Scripted screenshot pipeline (`scripts/capture.sh` and a test-only capture mod) that rebuilds real in-game screenshots of the farm buildings in spring and winter, Robin's construction menu, the warehouse interior and the config menu.
+- Generic Mod Config Menu support, so settings and building toggles can be changed in game and apply without restarting.
+- `industrial_buildings reload` in the SMAPI console reloads `config.json` without restarting the game.
+- In multiplayer, the host's config is sent to farmhands when they join and whenever the host changes it.
+- Building names, descriptions, console output and config labels use translation keys, so other languages can be added.
+- SMAPI checks GitHub releases for updates.
+
 ### Changed
 
+- The store icon is composed from the mod's own factory sprite on a plain background.
 - The `industrial_buildings` console command now shows material names instead of item IDs.
 - Requires SMAPI 4.5.2, matching the documented requirement.
+- Out of range values in `config.json` are corrected on load and logged as warnings.
+- The warehouse falls back to the vanilla Shed interior if Big Shed data is missing.
+- Reskin mods can replace the building textures.
+
+### Fixed
+
+- The mod registers its settings page in Generic Mod Config Menu.
 
 ## [1.0.0] - 2026-12-16
 

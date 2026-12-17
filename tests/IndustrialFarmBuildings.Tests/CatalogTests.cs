@@ -87,11 +87,14 @@ public class CatalogTests
     [Fact]
     public void MaterialsUseQualifiedObjectIdsAndPositiveAmounts()
     {
+        TestTranslations translations = TestTranslations.Default;
         foreach (Material m in BuildingCatalog.All.SelectMany(s => s.Materials))
         {
             Assert.Matches(@"^\(O\)\d+$", m.ItemId);
-            Assert.False(string.IsNullOrWhiteSpace(m.Name));
             Assert.True(m.Amount > 0);
+            string name = translations.Get(ModText.MaterialNameKey(m.ItemId));
+            Assert.False(string.IsNullOrWhiteSpace(name));
+            Assert.NotEqual(ModText.MaterialNameKey(m.ItemId), name);
         }
     }
 
@@ -112,7 +115,8 @@ public class CatalogTests
             Assert.Equal(want.Width, spec.TilesWide);
             Assert.Equal(want.Height, spec.TilesHigh);
             Assert.Equal(want.Cost, spec.BaseCost);
-            Assert.Equal(want.Materials, string.Join(", ", spec.Materials.Select(m => $"{m.Amount} {m.Name}")));
+            Assert.Equal(want.Materials, string.Join(", ", spec.Materials.Select(m =>
+                $"{m.Amount} {TestTranslations.Default.Get(ModText.MaterialNameKey(m.ItemId))}")));
         }
     }
 

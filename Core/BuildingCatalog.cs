@@ -5,7 +5,7 @@ using System.Linq;
 namespace IndustrialFarmBuildings.Core;
 
 /// <summary>One item needed to build, with a qualified item ID like <c>(O)388</c>.</summary>
-public sealed record Material(string ItemId, string Name, int Amount);
+public sealed record Material(string ItemId, int Amount);
 
 /// <summary>An animated smoke plume drawn from a smokestack top.</summary>
 /// <param name="X">Sprite pixel X of the plume frame's left edge, relative to the sprite's top-left corner.</param>
@@ -20,8 +20,6 @@ public sealed record SmokeSpec(int X, int Y);
 /// <param name="DoorTile">Clickable door tile into a shed interior, relative to the footprint, or null for a purely decorative building.</param>
 public sealed record BuildingSpec(
     string Key,
-    string DisplayName,
-    string Description,
     int TilesWide,
     int TilesHigh,
     int SpriteHeight,
@@ -74,27 +72,23 @@ public static class BuildingCatalog
     public static readonly IReadOnlyList<BuildingSpec> All = new[]
     {
         new BuildingSpec(
-            "Warehouse", "Industrial Warehouse",
-            "A corrugated steel warehouse with a roller door. Step inside for a roomy shed interior.",
+            "Warehouse",
             TilesWide: 7, TilesHigh: 4, SpriteHeight: 96, BaseCost: 15000,
-            Materials: new[] { new Material(Wood, "Wood", 350), new Material(Stone, "Stone", 150), new Material(IronBar, "Iron Bar", 10) },
+            Materials: new[] { new Material(Wood, 350), new Material(Stone, 150), new Material(IronBar, 10) },
             DoorTile: (3, 3)),
         new BuildingSpec(
-            "Factory", "Brick Factory",
-            "A red brick factory with a sawtooth roof and a smoking chimney. Purely decorative.",
+            "Factory",
             TilesWide: 6, TilesHigh: 4, SpriteHeight: 128, BaseCost: 20000,
-            Materials: new[] { new Material(Stone, "Stone", 400), new Material(Clay, "Clay", 50), new Material(IronBar, "Iron Bar", 20), new Material(RefinedQuartz, "Refined Quartz", 10) },
+            Materials: new[] { new Material(Stone, 400), new Material(Clay, 50), new Material(IronBar, 20), new Material(RefinedQuartz, 10) },
             Smoke: new SmokeSpec(X: 71, Y: -29)),
         new BuildingSpec(
-            "StorageTank", "Storage Tank",
-            "A steel storage tank on legs with a domed top and a service ladder. Purely decorative.",
+            "StorageTank",
             TilesWide: 3, TilesHigh: 3, SpriteHeight: 64, BaseCost: 6000,
-            Materials: new[] { new Material(IronBar, "Iron Bar", 15), new Material(Stone, "Stone", 100) }),
+            Materials: new[] { new Material(IronBar, 15), new Material(Stone, 100) }),
         new BuildingSpec(
-            "Smokestack", "Smokestack",
-            "A tall brick smokestack with a glowing furnace door. Purely decorative.",
+            "Smokestack",
             TilesWide: 2, TilesHigh: 2, SpriteHeight: 96, BaseCost: 4000,
-            Materials: new[] { new Material(Stone, "Stone", 200), new Material(Clay, "Clay", 40), new Material(Hardwood, "Hardwood", 10) },
+            Materials: new[] { new Material(Stone, 200), new Material(Clay, 40), new Material(Hardwood, 10) },
             Smoke: new SmokeSpec(X: 8, Y: -28)),
     };
 
@@ -105,39 +99,39 @@ public static class BuildingCatalog
     public static string TextureFor(BuildingSpec spec) => $"Mods/{ModId}/{spec.Key}";
 
     /// <summary>Whether a building is switched on in the config; unknown keys default to on.</summary>
-    public static bool IsEnabled(ModConfig config, BuildingSpec spec) =>
-        config.Buildings is null || !config.Buildings.TryGetValue(spec.Key, out bool on) || on;
+    public static bool IsEnabled(ModConfig config, BuildingSpec spec)
+    {
+        if (config.Buildings is null)
+            return true;
+
+        bool enabled = true;
+        foreach ((string key, bool on) in config.Buildings)
+        {
+            if (string.Equals(key?.Trim(), spec.Key, StringComparison.OrdinalIgnoreCase))
+                enabled = on;
+        }
+        return enabled;
+    }
 
     /// <summary>Resolve every building against the config. Switched-off buildings stay in the plan, unbuildable, so ones already on the farm keep their data.</summary>
     public static IReadOnlyList<BuildingPlan> Plan(ModConfig config)
     {
-        string builder = Builders.FirstOrDefault(b => string.Equals(b, config.Builder?.Trim(), StringComparison.OrdinalIgnoreCase)) ?? "Robin";
-        int days = builder == "Wizard" ? 0 : Math.Clamp(config.BuildDays, 0, 28);
-        double multiplier = double.IsFinite(config.PriceMultiplier) ? Math.Clamp(config.PriceMultiplier, 0, 100) : 1;
+        ModConfig normalized = ConfigRules.Normalize(config);
+        int days = normalized.Builder == "Wizard" ? 0 : normalized.BuildDays;
 
         return All
             .Select(spec => new BuildingPlan(
                 Id: IdFor(spec),
                 TextureAsset: TextureFor(spec),
                 Spec: spec,
-                Buildable: IsEnabled(config, spec),
-                Builder: builder,
+                Buildable: IsEnabled(normalized, spec),
+                Builder: normalized.Builder,
                 BuildDays: days,
-                Cost: ScaleCost(spec.BaseCost, multiplier),
-                Materials: config.RequireMaterials ? spec.Materials : Array.Empty<Material>(),
-                SeasonOffsetX: config.WinterSnow ? spec.SpriteWidth : 0,
-                AnimatedSmoke: config.AnimatedSmoke && spec.Smoke is not null))
+                Cost: ScaleCost(spec.BaseCost, normalized.PriceMultiplier),
+                Materials: normalized.RequireMaterials ? spec.Materials : Array.Empty<Material>(),
+                SeasonOffsetX: normalized.WinterSnow ? spec.SpriteWidth : 0,
+                AnimatedSmoke: normalized.AnimatedSmoke && spec.Smoke is not null))
             .ToList();
-    }
-
-    /// <summary>One line for the console command listing builder, cost and materials.</summary>
-    public static string Describe(BuildingPlan plan)
-    {
-        string materials = plan.Materials.Count == 0
-            ? "no materials"
-            : string.Join(", ", plan.Materials.Select(m => $"{m.Amount} {m.Name}"));
-        string state = plan.Buildable ? $"built by {plan.Builder}" : "switched off";
-        return $"{plan.Spec.DisplayName} ({plan.Spec.TilesWide}x{plan.Spec.TilesHigh}): {state}, {plan.Cost}g, {materials}.";
     }
 
     /// <summary>Scale a gold cost, rounded to the nearest 10g like vanilla prices.</summary>

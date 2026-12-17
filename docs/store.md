@@ -19,9 +19,23 @@ Requires Stardew Valley 1.6.15 and SMAPI 4.5.2 or later.
 
 The warehouse's roller door opens into a Big Shed interior for chests and machines. The factory, storage tank and smokestack are decorative; the factory chimney and smokestack puff animated smoke. The sprites are original pixel art, with snow on the roofs in winter.
 
-![The same buildings in winter, with snow on the roofs](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/winter.png)
+![Inside the Industrial Warehouse](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/warehouse-interior.png)
 
-*The same buildings in winter, with snow on the roofs.*
+*Inside the Industrial Warehouse, with the player standing on the Big Shed interior floor.*
+
+Robin's construction menu shows each building's cost and materials.
+
+![Robin's construction menu showing the Industrial Warehouse](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/robin-build-menu-warehouse.png)
+
+*Robin's construction menu showing the Industrial Warehouse at 15,000g, built in 2 days from 350 Wood, 150 Stone and 10 Iron Bar.*
+
+![Robin's construction menu showing the Smokestack](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/robin-build-menu-smokestack.png)
+
+*Robin's construction menu showing the Smokestack at 4,000g, built in 2 days from 200 Stone, 40 Clay and 10 Hardwood.*
+
+![The warehouse, factory, storage tank and smokestack on a farm in winter, with snow on the roofs](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/winter.png)
+
+*The warehouse, factory, storage tank and smokestack on a farm in winter, with snow on the roofs.*
 
 ## Install
 
@@ -31,7 +45,11 @@ The warehouse's roller door opens into a Big Shed interior for chests and machin
 
 ## Configuration
 
-Edit `Mods/IndustrialFarmBuildings/config.json` after the first launch:
+Change these settings in game with Generic Mod Config Menu, or edit `Mods/IndustrialFarmBuildings/config.json` after the first launch and run `industrial_buildings reload` in the SMAPI console. Changes apply without restarting the game. Out of range values are corrected on load.
+
+![The Industrial Farm Buildings page in Generic Mod Config Menu](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/gmcm-settings.png)
+
+*The top of the Industrial Farm Buildings page in Generic Mod Config Menu, showing Builder set to Robin, Build days 2, Price multiplier 1, Require materials, Winter snow and Animated smoke on, and the Industrial Warehouse toggle.*
 
 - `Builder`: `Robin` (default), or `Wizard` for instant magical construction from the Wizard's tower.
 - `BuildDays`: days of construction, 0 to 28 (default 2). Ignored when `Builder` is `Wizard`.
@@ -43,10 +61,10 @@ Edit `Mods/IndustrialFarmBuildings/config.json` after the first launch:
 
 ## Console command
 
-Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials.
+Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials. Run `industrial_buildings reload` to reload `config.json`.
 
 ## Compatibility
 
-Works in single-player and multiplayer; install it on every player's game in multiplayer. Adds new buildings and does not replace vanilla ones, so it works alongside building reskins and other building mods. Safe to add to an existing save. Demolish industrial buildings before uninstalling so the game does not keep missing buildings.
+Works in single-player and multiplayer; install it on every player's game in multiplayer. In multiplayer the host's config applies to everyone, and farmhands receive it when they join and when the host changes it. Adds new buildings and does not replace vanilla ones, so it works alongside building reskins and other building mods; reskin mods can replace the building textures. The warehouse falls back to the vanilla Shed interior if Big Shed data is missing. Safe to add to an existing save. Demolish industrial buildings before uninstalling so the game does not keep missing buildings. SMAPI checks GitHub releases for updates. Only English text is included; translation files are ready for other languages.
 
 Source and issues: https://github.com/cjber/industrial-farm-buildings

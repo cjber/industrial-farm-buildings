@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the building sprite sheets in assets/ and the store icon in media/.
+"""Draw the building sprite sheets in assets/.
 
 Each sheet holds four season columns (spring, summer, fall, winter) of one
 sprite; only winter differs, with snow on the roofs. Buildings with smoke get a
@@ -15,7 +15,6 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-MEDIA = ROOT / "media"
 
 OUTLINE = (44, 33, 38, 255)
 SNOW = (238, 244, 250, 255)
@@ -379,35 +378,10 @@ def sheet(draw, smoky):
     return out
 
 
-def icon(factory_sprite):
-    size = 400
-    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    bg = Image.new("RGBA", (size, size))
-    bd = ImageDraw.Draw(bg)
-    for y in range(size):
-        t = y / size
-        c = (int(84 + 90 * t), int(150 + 50 * t), int(196 - 20 * t), 255)
-        bd.line([(0, y), (size, y)], fill=c)
-    bd.rectangle([0, 300, size, size], fill=(98, 152, 72, 255))
-    bd.rectangle([0, 300, size, 306], fill=(76, 124, 58, 255))
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=64, fill=255)
-    im.paste(bg, (0, 0), mask)
-    scale = 2
-    sp = factory_sprite.resize((factory_sprite.width * scale, factory_sprite.height * scale), Image.NEAREST)
-    left, top = (size - sp.width) // 2, 340 - sp.height
-    im.alpha_composite(sp, (left, top))
-    smoke = smoke_frames().crop((0, 0, 16, 32)).resize((32 * scale, 64 * scale), Image.NEAREST)
-    im.alpha_composite(smoke, (left + 79 * scale - 16 * scale, top - 60 * scale))
-    return im
-
-
 def main():
     ASSETS.mkdir(exist_ok=True)
-    MEDIA.mkdir(exist_ok=True)
     for name, (draw, smoky) in SHEETS.items():
         sheet(draw, smoky).save(ASSETS / f"{name}.png")
-    icon(factory(False)).save(MEDIA / "icon-400.png")
 
 
 if __name__ == "__main__":

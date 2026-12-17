@@ -11,3 +11,4 @@ TestResults/
 .run/
 .mods/
 .sdv-data/
+.cache/

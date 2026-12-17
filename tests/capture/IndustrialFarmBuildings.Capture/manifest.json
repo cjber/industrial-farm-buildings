@@ -1,0 +1,10 @@
+{
+  "Name": "Industrial Farm Buildings Capture",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "Test-only harness for Industrial Farm Buildings screenshots.",
+  "UniqueID": "cjber.IndustrialFarmBuildings.Capture",
+  "EntryDll": "IndustrialFarmBuildingsCapture.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": []
+}

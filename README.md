@@ -24,6 +24,14 @@ Industrial Farm Buildings adds four industrial buildings to the Stardew Valley c
 
 Visit Robin at the Carpenter's Shop, choose **Construct Farm Buildings** and scroll to the new buildings:
 
+![Robin's construction menu showing the Industrial Warehouse](docs/screenshots/robin-build-menu-warehouse.png)
+
+*Robin's construction menu showing the Industrial Warehouse at 15,000g, built in 2 days from 350 Wood, 150 Stone and 10 Iron Bar.*
+
+![Robin's construction menu showing the Smokestack](docs/screenshots/robin-build-menu-smokestack.png)
+
+*Robin's construction menu showing the Smokestack at 4,000g, built in 2 days from 200 Stone, 40 Clay and 10 Hardwood.*
+
 | Building | Footprint | Cost | Materials |
 | --- | --- | --- | --- |
 | Industrial Warehouse | 7x4 | 15,000g | 350 Wood, 150 Stone, 10 Iron Bar |
@@ -33,15 +41,25 @@ Visit Robin at the Carpenter's Shop, choose **Construct Farm Buildings** and scr
 
 The warehouse's roller door opens into a Big Shed interior, so you can use it for chests and machines. The factory, storage tank and smokestack are decorative; the factory chimney and smokestack puff animated smoke. The sprites are original pixel art, with snow on the roofs in winter.
 
-![The same buildings in winter, with snow on the roofs](docs/screenshots/winter.png)
+![Inside the Industrial Warehouse](docs/screenshots/warehouse-interior.png)
 
-*The same buildings in winter, with snow on the roofs.*
+*Inside the Industrial Warehouse, with the player standing on the Big Shed interior floor.*
 
-Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials.
+![The warehouse, factory, storage tank and smokestack on a farm in winter, with snow on the roofs](docs/screenshots/winter.png)
+
+*The warehouse, factory, storage tank and smokestack on a farm in winter, with snow on the roofs.*
+
+Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials. Run `industrial_buildings reload` to reload `config.json` without restarting the game.
 
 ## Configuration
 
-Run the game once to create `Mods/IndustrialFarmBuildings/config.json`:
+With Generic Mod Config Menu installed, you can change these settings in game from the mod's config menu. Changes apply when you save the menu. Without that mod, edit `Mods/IndustrialFarmBuildings/config.json` after the first launch and run `industrial_buildings reload`.
+
+![The Industrial Farm Buildings page in Generic Mod Config Menu](docs/screenshots/gmcm-settings.png)
+
+*The top of the Industrial Farm Buildings page in Generic Mod Config Menu, showing Builder set to Robin, Build days 2, Price multiplier 1, Require materials, Winter snow and Animated smoke on, and the Industrial Warehouse toggle.*
+
+Out of range values in `config.json` are corrected on load and logged to the SMAPI console.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
@@ -55,16 +73,20 @@ Run the game once to create `Mods/IndustrialFarmBuildings/config.json`:
 
 ## Compatibility
 
-Works in single-player and multiplayer; install it on every player's game in multiplayer. Adds new buildings and does not replace vanilla ones, so it works alongside building reskins and other building mods. Safe to add to an existing save. Demolish industrial buildings before uninstalling so the game does not keep missing buildings.
+Works in single-player and multiplayer; install it on every player's game in multiplayer. In multiplayer the host's config applies to everyone, and farmhands receive it when they join and when the host changes it. Adds new buildings and does not replace vanilla ones, so it works alongside building reskins and other building mods; reskin mods can replace the building textures. The warehouse falls back to the vanilla Shed interior if Big Shed data is missing. Safe to add to an existing save. Demolish industrial buildings before uninstalling so the game does not keep missing buildings. SMAPI checks GitHub releases for updates.
 
 ## Development
+
+Building names, descriptions, console output and config labels live in `IndustrialFarmBuildings/i18n/default.json`.
 
 Requires the .NET 6 and .NET 8 SDKs and a local Stardew Valley install with SMAPI to build the mod.
 
 ```sh
 scripts/gate.sh                    # tests, mod build, dist/industrial-farm-buildings.zip
 SKIP_MOD_BUILD=1 scripts/gate.sh   # tests only, no game install needed
-python3 scripts/draw_assets.py     # redraw assets/*.png and media/icon-400.png (needs Pillow)
+scripts/capture.sh                 # rebuild docs/screenshots on Xvfb
+python3 scripts/draw_assets.py     # redraw assets/*.png (needs Pillow)
+python3 scripts/build-icon.py      # rebuild media/icon-400.png from assets/Factory.png
 ```
 
 ## Contributing

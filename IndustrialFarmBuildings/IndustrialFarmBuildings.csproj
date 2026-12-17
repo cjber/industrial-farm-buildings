@@ -15,5 +15,6 @@
   <ItemGroup>
     <Compile Include="../Core/*.cs" Link="Core/%(Filename)%(Extension)" />
     <None Include="../assets/*.png" Link="assets/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="i18n/**/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

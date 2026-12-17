@@ -6,5 +6,5 @@
   "UniqueID": "cjber.IndustrialFarmBuildings",
   "EntryDll": "IndustrialFarmBuildings.dll",
   "MinimumApiVersion": "4.5.2",
-  "UpdateKeys": []
+  "UpdateKeys": ["GitHub:cjber/industrial-farm-buildings"]
 }
