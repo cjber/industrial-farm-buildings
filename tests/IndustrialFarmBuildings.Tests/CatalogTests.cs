@@ -136,4 +136,25 @@ public class CatalogTests
     {
         Assert.Equal(new[] { "Factory", "Smokestack" }, BuildingCatalog.All.Where(s => s.Smoke is not null).Select(s => s.Key));
     }
+
+    [Fact]
+    public void FactoryLayersSitInsideTheSheetAndTheSprite()
+    {
+        BuildingSpec factory = BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.FactoryKey);
+        foreach (ChestLayerSpec layer in new[] { BuildingCatalog.FactoryGlow, BuildingCatalog.FactoryCrate })
+        {
+            Assert.InRange(layer.SourceX + layer.Width, 1, factory.SpriteWidth);
+            Assert.InRange(layer.SourceY + layer.Height, 1, factory.LayerHeight);
+            Assert.InRange(layer.DrawX + layer.Width, 1, factory.SpriteWidth);
+            Assert.InRange(layer.DrawY + layer.Height, 1, factory.SpriteHeight);
+        }
+        Assert.Equal(BuildingCatalog.InputChest, BuildingCatalog.FactoryGlow.Chest);
+        Assert.Equal(BuildingCatalog.OutputChest, BuildingCatalog.FactoryCrate.Chest);
+    }
+
+    [Fact]
+    public void ItemSheetHoldsOneSixteenPixelSprite()
+    {
+        Assert.Equal((16, 16), PngSize(Path.Combine(RepoRoot(), "assets", "Items.png")));
+    }
 }

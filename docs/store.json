@@ -1,18 +1,33 @@
 {
   "name": "Industrial Farm Buildings",
-  "summary": "Adds four industrial buildings to the Stardew Valley construction menu, including a warehouse with a shed interior, a brick factory, a storage tank and a smokestack.",
-  "categories": ["Buildings", "Gameplay"],
-  "game_versions": ["1.6.15"],
+  "summary": "Four industrial farm buildings: a brick factory that refines ore and makes steel, a smokestack that powers it, a storage tank for hay and a warehouse you can walk into.",
+  "categories": [
+    "Buildings",
+    "Gameplay"
+  ],
+  "game_versions": [
+    "1.6.15"
+  ],
   "gallery": [
     {
-      "file": "docs/screenshots/farm-buildings.png",
-      "title": "The four buildings on a working farm",
-      "description": "The Industrial Warehouse, Brick Factory, Storage Tank and Smokestack standing on a spring farm among crops, trees and a stone road."
+      "file": "docs/screenshots/factory-dusk.png",
+      "title": "The factory at work after dark",
+      "description": "The Brick Factory at dusk with its windows lit and its chimney smoking while ore waits inside, a smokestack beside it and a crate of finished bars by the output door."
     },
     {
       "file": "docs/screenshots/factory-output.png",
       "title": "Factory output chest",
-      "description": "The factory's output chest the morning after 40 copper, 30 iron, 20 gold and 10 iridium ore went in: 8 copper, 6 iron, 4 gold and 2 iridium bars."
+      "description": "The output chest the morning after: 30 copper, 6 iron, 4 gold and 2 iridium bars, and 10 Steel Bars made from iron bars and coal."
+    },
+    {
+      "file": "docs/screenshots/factory-info.png",
+      "title": "Factory status",
+      "description": "Click the factory wall to see its nightly limit, doubled by the smokestack beside it, and what waits in the input chest."
+    },
+    {
+      "file": "docs/screenshots/farm-buildings.png",
+      "title": "The four buildings on a working farm",
+      "description": "The Industrial Warehouse, Brick Factory, Smokestack and Storage Tank on a spring farm in the early evening, among crops, trees and a stone road."
     },
     {
       "file": "docs/screenshots/storage-tank.png",
@@ -25,19 +40,14 @@
       "description": "Inside the Industrial Warehouse: kegs, furnaces, preserves jars and chests on the Big Shed floor."
     },
     {
-      "file": "docs/screenshots/robin-build-menu-factory.png",
-      "title": "Build the Brick Factory",
-      "description": "Robin's construction menu showing the Brick Factory at 20,000g, built in 2 days from 400 Stone, 50 Clay and 20 Iron Bar."
-    },
-    {
-      "file": "docs/screenshots/robin-build-menu-smokestack.png",
-      "title": "Build the Smokestack",
-      "description": "Robin's construction menu showing the Smokestack at 4,000g, built in 2 days from 200 Stone, 40 Clay and 10 Hardwood."
-    },
-    {
       "file": "docs/screenshots/winter.png",
       "title": "Winter snow",
       "description": "The same farm in winter, with snow on the roofs."
+    },
+    {
+      "file": "docs/screenshots/robin-build-menu-factory.png",
+      "title": "Build the Brick Factory",
+      "description": "Robin's construction menu showing the Brick Factory at 20,000g, built in 2 days from 400 Stone, 50 Clay and 20 Iron Bar."
     },
     {
       "file": "docs/screenshots/gmcm-settings.png",

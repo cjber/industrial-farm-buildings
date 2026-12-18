@@ -2,19 +2,17 @@
   "building.warehouse.name": "Industrial Warehouse",
   "building.warehouse.description": "A corrugated steel warehouse with a roller door. Step inside for a roomy shed interior.",
   "building.factory.name": "Brick Factory",
-  "building.factory.description": "Load ore at the left door and collect bars at the right door next morning.",
+  "building.factory.description": "Load ore, or iron bars and coal, at the left door. Collect bars at the right door.",
   "building.storagetank.name": "Storage Tank",
   "building.storagetank.description": "A steel tank that holds hay like a silo, for your animals' feed hoppers.",
   "building.smokestack.name": "Smokestack",
-  "building.smokestack.description": "A tall brick smokestack with a glowing furnace door. Purely decorative.",
-
+  "building.smokestack.description": "Built within 2 tiles of a Brick Factory, it doubles what the factory makes each night.",
   "material.wood": "Wood",
   "material.stone": "Stone",
   "material.clay": "Clay",
   "material.iron_bar": "Iron Bar",
   "material.hardwood": "Hardwood",
   "material.unknown": "Unknown material",
-
   "command.building": "{{name}} ({{size}}): {{state}}, {{cost}}g, {{materials}}.",
   "command.state.built_by": "built by {{builder}}",
   "command.state.switched_off": "switched off",
@@ -22,7 +20,6 @@
   "command.material": "{{amount}} {{name}}",
   "command.reloaded": "Reloaded config.json: {{count}} buildings ready.",
   "command.usage": "Usage: industrial_buildings [list|reload]",
-
   "gmcm.section.construction": "Construction",
   "gmcm.section.buildings": "Buildings",
   "gmcm.builder.name": "Builder",
@@ -40,13 +37,20 @@
   "gmcm.section.function": "Factory and tank",
   "gmcm.tank_hay.name": "Tank hay capacity",
   "gmcm.tank_hay.tooltip": "Hay the storage tank holds, like a silo. 0 makes the tank decorative.",
-  "gmcm.factory_limit.name": "Factory bars per night",
-  "gmcm.factory_limit.tooltip": "How many bars of each metal the factory refines per night.",
+  "gmcm.factory_limit.name": "Factory output per night",
+  "gmcm.factory_limit.tooltip": "How many bars of each kind the factory makes per night. A smokestack within 2 tiles doubles it.",
   "gmcm.building.tooltip": "Offer {{name}} in the construction menu.",
-
-  "factory.invalid_item": "The factory only takes copper, iron, gold and iridium ore.",
-  "factory.invalid_count": "The factory needs 5 ore of one kind for each bar.",
+  "factory.invalid_item": "The factory only takes copper, iron, gold and iridium ore, iron bars and coal.",
+  "factory.invalid_count": "The factory needs 5 ore of one kind for each bar, or 2 iron bars for each steel bar.",
   "factory.full": "The factory's input chest is full.",
-
-  "multiplayer.config_synced": "Applied the host's Industrial Farm Buildings config."
+  "multiplayer.config_synced": "Applied the host's Industrial Farm Buildings config.",
+  "factory.info.powered": "A smokestack beside this factory draws its furnaces hard: it makes up to {{limit}} of each bar a night.",
+  "factory.info.unpowered": "This factory makes up to {{limit}} of each bar a night. Build a smokestack within 2 tiles to double that.",
+  "factory.info.waiting": "In the input chest: {{items}}.",
+  "factory.info.item": "{{count}} {{name}}",
+  "factory.info.empty": "The input chest is empty.",
+  "smokestack.info.powering": "This smokestack draws the Brick Factory's furnaces, doubling what it makes each night.",
+  "smokestack.info.idle": "No Brick Factory within 2 tiles. Build this smokestack beside a factory to double what it makes each night.",
+  "item.steel_bar.name": "Steel Bar",
+  "item.steel_bar.description": "Iron refined with coal at the Brick Factory. Hard, bright and worth a good price."
 }

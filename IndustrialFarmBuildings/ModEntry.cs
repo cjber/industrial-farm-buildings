@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -7,8 +8,12 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewValley;
+using StardewValley.Buildings;
 using StardewValley.GameData;
 using StardewValley.GameData.Buildings;
+using StardewValley.GameData.Objects;
+using StardewValley.Objects;
 
 namespace IndustrialFarmBuildings;
 
@@ -16,11 +21,18 @@ public sealed class ModEntry : Mod
 {
     private const string GmcmModId = "spacechase0.GenericModConfigMenu";
     private const string StringsAsset = "Mods/" + BuildingCatalog.ModId + "/Strings";
-    private const string InputChest = "Input";
-    private const string OutputChest = "Output";
+    private const string ItemsAsset = "Mods/" + BuildingCatalog.ModId + "/Items";
+    private const string FactoryInfoAction = BuildingCatalog.ModId + "_FactoryInfo";
+    private const string SmokestackInfoAction = BuildingCatalog.ModId + "_SmokestackInfo";
+    private const int MaxStack = 999;
+
+    private static readonly BuildingSpec FactorySpec = BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.FactoryKey);
+    private static readonly string FactoryId = BuildingCatalog.IdFor(FactorySpec);
+    private static readonly string SmokestackId = BuildingCatalog.IdFor(BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.SmokestackKey));
 
     private ModConfig config = new();
     private IReadOnlyList<BuildingPlan> plans = new List<BuildingPlan>();
+    private readonly List<string> litWindows = new();
 
     public override void Entry(IModHelper helper)
     {
@@ -31,9 +43,24 @@ public sealed class ModEntry : Mod
         {
             helper.GameContent.InvalidateCache("Data/Buildings");
             helper.GameContent.InvalidateCache(StringsAsset);
+            helper.GameContent.InvalidateCache("Data/Objects");
         };
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
+        helper.Events.GameLoop.DayStarted += OnDayStarted;
+        helper.Events.GameLoop.TimeChanged += (_, _) => RefreshFactoryLights();
+        helper.Events.Display.MenuChanged += (_, e) =>
+        {
+            if (e.NewMenu is null)
+                RefreshFactoryLights();
+        };
+        helper.Events.Player.Warped += (_, e) =>
+        {
+            if (e.IsLocalPlayer)
+                RefreshFactoryLights();
+        };
+        GameLocation.RegisterTileAction(FactoryInfoAction, OnFactoryInfo);
+        GameLocation.RegisterTileAction(SmokestackInfoAction, OnSmokestackInfo);
         helper.Events.Multiplayer.ModMessageReceived += OnModMessageReceived;
         helper.ConsoleCommands.Add("industrial_buildings", "Lists each industrial building, or use 'reload' to reload config.json.", OnCommand);
         LogPlans();
@@ -270,8 +297,51 @@ public sealed class ModEntry : Mod
                     ["FactoryInvalidItem"] = GetText("factory.invalid_item"),
                     ["FactoryInvalidCount"] = GetText("factory.invalid_count"),
                     ["FactoryFull"] = GetText("factory.full"),
+                    ["SteelBarName"] = GetText("item.steel_bar.name"),
+                    ["SteelBarDescription"] = GetText("item.steel_bar.description"),
                 },
                 AssetLoadPriority.Exclusive);
+            return;
+        }
+
+        if (e.NameWithoutLocale.IsEquivalentTo(ItemsAsset))
+        {
+            e.LoadFromModFile<Texture2D>("assets/Items.png", AssetLoadPriority.Low);
+            return;
+        }
+
+        if (e.NameWithoutLocale.IsEquivalentTo("Data/Objects"))
+        {
+            e.Edit(asset => asset.AsDictionary<string, ObjectData>().Data[FactoryRecipes.SteelBarLocalId] = new ObjectData
+            {
+                Name = "Steel Bar",
+                DisplayName = $"[LocalizedText {StringsAsset}:SteelBarName]",
+                Description = $"[LocalizedText {StringsAsset}:SteelBarDescription]",
+                Type = "Basic",
+                Category = StardewValley.Object.metalResources,
+                Price = 400,
+                Texture = ItemsAsset,
+                SpriteIndex = 0,
+                Edibility = -300,
+            });
+            return;
+        }
+
+        if (e.NameWithoutLocale.IsEquivalentTo("Data/NPCGiftTastes"))
+        {
+            // Clint loves steel: append it to the loved item list, the second field of his entry.
+            e.Edit(asset =>
+            {
+                var tastes = asset.AsDictionary<string, string>().Data;
+                if (!tastes.TryGetValue("Clint", out string? entry))
+                    return;
+                string[] fields = entry.Split('/');
+                if (fields.Length > 1)
+                {
+                    fields[1] = $"{fields[1]} {FactoryRecipes.SteelBarLocalId}".Trim();
+                    tastes["Clint"] = string.Join("/", fields);
+                }
+            });
             return;
         }
 
@@ -319,38 +389,40 @@ public sealed class ModEntry : Mod
                 // Like a vanilla silo: click any tile to read the farm's hay, or hold hay to add it.
                 building.DefaultAction = "BuildingSilo";
             }
-            if (spec.Key == BuildingCatalog.FactoryKey)
-                AddFactoryFunction(building, plan);
+            if (spec.Key == BuildingCatalog.SmokestackKey)
+                building.DefaultAction = SmokestackInfoAction;
 
+            building.DrawLayers = new List<BuildingDrawLayer>();
             if (plan.AnimatedSmoke && spec.Smoke is { } smoke)
             {
-                building.DrawLayers = new List<BuildingDrawLayer>
+                building.DrawLayers.Add(new BuildingDrawLayer
                 {
-                    new()
-                    {
-                        Id = $"{plan.Id}_Smoke",
-                        SourceRect = new Rectangle(0, spec.SpriteHeight, BuildingSpec.SmokeFrameWidth, BuildingSpec.SmokeFrameHeight),
-                        DrawPosition = new Vector2(smoke.X, smoke.Y),
-                        FrameCount = BuildingSpec.SmokeFrames,
-                        FramesPerRow = 1,
-                        FrameDuration = 180,
-                        SortTileOffset = 0.1f,
-                    },
-                };
+                    Id = $"{plan.Id}_Smoke",
+                    SourceRect = new Rectangle(0, spec.SpriteHeight, BuildingSpec.SmokeFrameWidth, BuildingSpec.SmokeFrameHeight),
+                    DrawPosition = new Vector2(smoke.X, smoke.Y),
+                    FrameCount = BuildingSpec.SmokeFrames,
+                    FramesPerRow = 1,
+                    FrameDuration = 180,
+                    SortTileOffset = 0.1f,
+                    // The factory chimney smokes only while its input chest holds anything; the smokestack always smokes.
+                    OnlyDrawIfChestHasContents = spec.Key == BuildingCatalog.FactoryKey ? BuildingCatalog.InputChest : null,
+                });
             }
+            if (spec.Key == BuildingCatalog.FactoryKey)
+                AddFactoryFunction(building, plan);
 
             data[plan.Id] = building;
         }
     }
 
-    /// <summary>Give the factory an input chest and an output chest at its two door tiles, and one rule per ore.</summary>
+    /// <summary>Give the factory an input chest and an output chest at its two door tiles, and the layers that show it working.</summary>
     private static void AddFactoryFunction(BuildingData building, BuildingPlan plan)
     {
         building.Chests = new List<BuildingChest>
         {
             new()
             {
-                Id = InputChest,
+                Id = BuildingCatalog.InputChest,
                 Type = BuildingChestType.Load,
                 Sound = "doorCreak",
                 InvalidItemMessage = $"[LocalizedText {StringsAsset}:FactoryInvalidItem]",
@@ -359,30 +431,173 @@ public sealed class ModEntry : Mod
             },
             new()
             {
-                Id = OutputChest,
+                Id = BuildingCatalog.OutputChest,
                 Type = BuildingChestType.Collect,
                 Sound = "doorCreak",
             },
         };
         building.ActionTiles = new List<BuildingActionTile>
         {
-            new() { Id = "Default_Input", Tile = new Point(2, 3), Action = $"BuildingChest {InputChest}" },
-            new() { Id = "Default_Output", Tile = new Point(3, 3), Action = $"BuildingChest {OutputChest}" },
+            new() { Id = "Default_Input", Tile = new Point(2, 3), Action = $"BuildingChest {BuildingCatalog.InputChest}" },
+            new() { Id = "Default_Output", Tile = new Point(3, 3), Action = $"BuildingChest {BuildingCatalog.OutputChest}" },
         };
-        building.ItemConversions = FactoryRecipes.All
-            .Select(recipe => new BuildingItemConversion
+        building.DefaultAction = FactoryInfoAction;
+
+        // The game checks the input chest's items against these rules. MaxDailyConversions 0 stops the game converting
+        // anything itself: the mod runs the night (OnDayStarted) because a game rule takes one input and a fixed limit,
+        // while steel takes two inputs and a smokestack doubles the limit.
+        building.ItemConversions = FactoryRecipes.Ingredients
+            .Select(input => new BuildingItemConversion
             {
-                Id = $"{plan.Id}_{recipe.InputItemId}",
-                RequiredTags = new List<string> { recipe.InputTag },
-                RequiredCount = recipe.InputCount,
-                MaxDailyConversions = plan.DailyConversions,
-                SourceChest = InputChest,
-                DestinationChest = OutputChest,
-                ProducedItems = new List<GenericSpawnItemDataWithCondition>
-                {
-                    new() { Id = "Bar", ItemId = recipe.OutputItemId },
-                },
+                Id = $"{plan.Id}_{input.ItemId}",
+                RequiredTags = new List<string> { input.Tag },
+                RequiredCount = input.Count,
+                MaxDailyConversions = 0,
+                SourceChest = BuildingCatalog.InputChest,
+                DestinationChest = BuildingCatalog.OutputChest,
+                ProducedItems = new List<GenericSpawnItemDataWithCondition>(),
             })
             .ToList();
+
+        foreach (ChestLayerSpec layer in new[] { BuildingCatalog.FactoryGlow, BuildingCatalog.FactoryCrate })
+        {
+            building.DrawLayers.Add(new BuildingDrawLayer
+            {
+                Id = $"{plan.Id}_{layer.Id}",
+                SourceRect = new Rectangle(layer.SourceX, plan.Spec.LayerTop + layer.SourceY, layer.Width, layer.Height),
+                DrawPosition = new Vector2(layer.DrawX, layer.DrawY),
+                OnlyDrawIfChestHasContents = layer.Chest,
+            });
+        }
+    }
+
+    private BuildingPlan FactoryPlan => plans.Single(p => p.Spec.Key == BuildingCatalog.FactoryKey);
+
+    private static bool IsBuilt(Building building, string id) =>
+        building.buildingType.Value == id && building.daysOfConstructionLeft.Value <= 0;
+
+    private static TileRect Footprint(Building building) =>
+        new(building.tileX.Value, building.tileY.Value, building.tilesWide.Value, building.tilesHigh.Value);
+
+    private static bool IsPowered(Building factory)
+    {
+        GameLocation? location = factory.GetParentLocation();
+        if (location is null)
+            return false;
+        return FactoryPower.IsPowered(
+            Footprint(factory),
+            location.buildings.Where(b => IsBuilt(b, SmokestackId)).Select(Footprint));
+    }
+
+    private int NightlyLimit(Building factory) => FactoryPower.NightlyLimit(FactoryPlan.DailyConversions, IsPowered(factory));
+
+    private static Dictionary<string, int> Stock(Chest chest) =>
+        chest.Items
+            .Where(item => item is not null)
+            .GroupBy(item => item.QualifiedItemId)
+            .ToDictionary(group => group.Key, group => group.Sum(item => item.Stack));
+
+    /// <summary>The host runs every factory's night: inputs in, bars out, up to each factory's limit.</summary>
+    private void OnDayStarted(object? sender, DayStartedEventArgs e)
+    {
+        if (Context.IsMainPlayer)
+        {
+            Utility.ForEachBuilding(building =>
+            {
+                if (IsBuilt(building, FactoryId))
+                    RunFactoryNight(building);
+                return true;
+            });
+        }
+        RefreshFactoryLights();
+    }
+
+    private void RunFactoryNight(Building factory)
+    {
+        Chest? input = factory.GetBuildingChest(BuildingCatalog.InputChest);
+        Chest? output = factory.GetBuildingChest(BuildingCatalog.OutputChest);
+        if (input is null || output is null)
+            return;
+
+        foreach (FactoryRun run in FactoryRecipes.Plan(Stock(input), NightlyLimit(factory)))
+        {
+            int made = 0;
+            for (int left = run.Count; left > 0;)
+            {
+                int batch = Math.Min(left, MaxStack);
+                Item? rest = output.addItem(ItemRegistry.Create(run.Recipe.OutputItemId, batch));
+                int stored = batch - (rest?.Stack ?? 0);
+                made += stored;
+                left -= batch;
+                if (stored < batch)
+                    break;
+            }
+            foreach (Ingredient ingredient in run.Recipe.Inputs)
+                input.Items.ReduceId(ingredient.ItemId, ingredient.Count * made);
+        }
+        input.clearNulls();
+    }
+
+    private bool OnFactoryInfo(GameLocation location, string[] args, Farmer who, Point tile)
+    {
+        if (location.getBuildingAt(new Vector2(tile.X, tile.Y)) is not { } factory || !IsBuilt(factory, FactoryId))
+            return false;
+
+        int limit = NightlyLimit(factory);
+        string text = GetText(IsPowered(factory) ? "factory.info.powered" : "factory.info.unpowered", new { limit });
+        Chest? input = factory.GetBuildingChest(BuildingCatalog.InputChest);
+        var waiting = input is null ? new List<string>() : Stock(input)
+            .Select(pair => GetText("factory.info.item", new { count = pair.Value, name = ItemRegistry.GetDataOrErrorItem(pair.Key).DisplayName }))
+            .ToList();
+        text += " " + (waiting.Count == 0 ? GetText("factory.info.empty") : GetText("factory.info.waiting", new { items = string.Join(", ", waiting) }));
+        Game1.drawObjectDialogue(text);
+        return true;
+    }
+
+    private bool OnSmokestackInfo(GameLocation location, string[] args, Farmer who, Point tile)
+    {
+        if (location.getBuildingAt(new Vector2(tile.X, tile.Y)) is not { } stack || !IsBuilt(stack, SmokestackId))
+            return false;
+
+        TileRect footprint = Footprint(stack);
+        bool powering = location.buildings.Any(b => IsBuilt(b, FactoryId) && FactoryPower.IsPowered(Footprint(b), new[] { footprint }));
+        Game1.drawObjectDialogue(GetText(powering ? "smokestack.info.powering" : "smokestack.info.idle"));
+        return true;
+    }
+
+    /// <summary>After dark, a working factory's windows light the ground around it. Lights are local to each player's screen.</summary>
+    private void RefreshFactoryLights()
+    {
+        foreach (string id in litWindows)
+            Game1.currentLightSources?.Remove(id);
+        litWindows.Clear();
+
+        if (!Context.IsWorldReady || Game1.currentLocation is not { } location || Game1.currentLightSources is null)
+            return;
+        if (Game1.timeOfDay < Game1.getStartingToGetDarkTime(location))
+            return;
+
+        foreach (Building factory in location.buildings.Where(b => IsBuilt(b, FactoryId)))
+        {
+            if (factory.GetBuildingChest(BuildingCatalog.InputChest) is not { } input || input.isEmpty())
+                continue;
+
+            // The sprite's bottom edge sits on the footprint's bottom edge; sprite pixels are 4 world pixels.
+            float top = (factory.tileY.Value + factory.tilesHigh.Value) * 64f - FactorySpec.SpriteHeight * 4f;
+            foreach ((int x, int y) in BuildingCatalog.FactoryWindowCentres)
+            {
+                string id = $"{FactoryId}_{factory.tileX.Value}_{factory.tileY.Value}_{x}";
+                Game1.currentLightSources[id] = new LightSource(
+                    id,
+                    LightSource.sconceLight,
+                    new Vector2(factory.tileX.Value * 64f + x * 4f, top + y * 4f),
+                    1.2f,
+                    new Color(0, 80, 160),
+                    LightSource.LightContext.None,
+                    0L,
+                    location.NameOrUniqueName);
+                litWindows.Add(id);
+            }
+        }
     }
 }
