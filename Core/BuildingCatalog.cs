@@ -12,12 +12,20 @@ public sealed record Material(string ItemId, int Amount);
 /// <param name="Y">Sprite pixel Y of the plume frame's top edge, relative to the sprite's top-left corner (negative is above the sprite).</param>
 public sealed record SmokeSpec(int X, int Y);
 
+/// <summary>A draw layer shown only while one of the building's chests holds something.</summary>
+/// <param name="Chest">Building chest ID the layer follows.</param>
+/// <param name="SourceY">Top of the layer art, in pixels below the sheet's smoke frames.</param>
+/// <param name="DrawX">Sprite pixel X where the layer is drawn, from the sprite's top-left corner.</param>
+/// <param name="DrawY">Sprite pixel Y where the layer is drawn, from the sprite's top-left corner.</param>
+public sealed record ChestLayerSpec(string Id, string Chest, int SourceX, int SourceY, int Width, int Height, int DrawX, int DrawY);
+
 /// <summary>A building's fixed art and footprint.</summary>
 /// <param name="Key">Short key, also the texture file name in <c>assets/</c>.</param>
 /// <param name="TilesWide">Footprint width in tiles.</param>
 /// <param name="TilesHigh">Footprint height in tiles.</param>
 /// <param name="SpriteHeight">Sprite height in pixels; the sprite is <c>TilesWide * 16</c> pixels wide.</param>
-/// <param name="DoorTile">Clickable door tile into a shed interior, relative to the footprint, or null for a purely decorative building.</param>
+/// <param name="DoorTile">Clickable door tile into a shed interior, relative to the footprint, or null when the building has no interior.</param>
+/// <param name="LayerHeight">Pixels of extra draw layer art under the smoke frames in each season column.</param>
 public sealed record BuildingSpec(
     string Key,
     int TilesWide,
@@ -26,7 +34,8 @@ public sealed record BuildingSpec(
     int BaseCost,
     IReadOnlyList<Material> Materials,
     SmokeSpec? Smoke = null,
-    (int X, int Y)? DoorTile = null)
+    (int X, int Y)? DoorTile = null,
+    int LayerHeight = 0)
 {
     public const int TileSize = 16;
     public const int SmokeFrameWidth = 16;
@@ -35,11 +44,14 @@ public sealed record BuildingSpec(
 
     public int SpriteWidth => TilesWide * TileSize;
 
+    /// <summary>Sheet pixel Y where the extra draw layer art starts, under the sprite and its smoke frames.</summary>
+    public int LayerTop => SpriteHeight + (Smoke is null ? 0 : SmokeFrames * SmokeFrameHeight);
+
     /// <summary>
-    /// Texture sheet size: four season columns, each with a column of smoke frames underneath when the building smokes.
-    /// The game applies the season offset to draw layers too, so each season needs its own smoke frames.
+    /// Texture sheet size: four season columns, each with smoke frames and then any extra layer art underneath.
+    /// The game applies the season offset to draw layers too, so each season needs its own copy.
     /// </summary>
-    public (int Width, int Height) SheetSize => (SpriteWidth * 4, SpriteHeight + (Smoke is null ? 0 : SmokeFrames * SmokeFrameHeight));
+    public (int Width, int Height) SheetSize => (SpriteWidth * 4, LayerTop + LayerHeight);
 }
 
 /// <summary>A building resolved against the player's config, ready to become game data.</summary>
@@ -65,6 +77,18 @@ public static class BuildingCatalog
     public const string ModId = "cjber.IndustrialFarmBuildings";
     public const string FactoryKey = "Factory";
     public const string StorageTankKey = "StorageTank";
+    public const string SmokestackKey = "Smokestack";
+    public const string InputChest = "Input";
+    public const string OutputChest = "Output";
+
+    /// <summary>Lit glass over the factory's four arched windows while the input chest holds anything.</summary>
+    public static readonly ChestLayerSpec FactoryGlow = new("Glow", InputChest, SourceX: 0, SourceY: 0, Width: 96, Height: 33, DrawX: 0, DrawY: 69);
+
+    /// <summary>Centres of the factory's four arched windows in sprite pixels, where night light shines from.</summary>
+    public static readonly IReadOnlyList<(int X, int Y)> FactoryWindowCentres = new[] { (12, 86), (28, 86), (68, 86), (84, 86) };
+
+    /// <summary>A crate of bars beside the output door while the output chest holds anything.</summary>
+    public static readonly ChestLayerSpec FactoryCrate = new("Crate", OutputChest, SourceX: 0, SourceY: 33, Width: 16, Height: 16, DrawX: 58, DrawY: 108);
 
     private const string Wood = "(O)388";
     private const string Stone = "(O)390";
@@ -83,13 +107,14 @@ public static class BuildingCatalog
             FactoryKey,
             TilesWide: 6, TilesHigh: 4, SpriteHeight: 128, BaseCost: 20000,
             Materials: new[] { new Material(Stone, 400), new Material(Clay, 50), new Material(IronBar, 20) },
-            Smoke: new SmokeSpec(X: 71, Y: -29)),
+            Smoke: new SmokeSpec(X: 71, Y: -29),
+            LayerHeight: 49),
         new BuildingSpec(
             StorageTankKey,
             TilesWide: 3, TilesHigh: 3, SpriteHeight: 64, BaseCost: 6000,
             Materials: new[] { new Material(IronBar, 15), new Material(Stone, 100) }),
         new BuildingSpec(
-            "Smokestack",
+            SmokestackKey,
             TilesWide: 2, TilesHigh: 2, SpriteHeight: 96, BaseCost: 4000,
             Materials: new[] { new Material(Stone, 200), new Material(Clay, 40), new Material(Hardwood, 10) },
             Smoke: new SmokeSpec(X: 8, Y: -28)),

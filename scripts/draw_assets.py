@@ -4,7 +4,9 @@
 Each sheet holds four season columns (spring, summer, fall, winter) of one
 sprite; only winter differs, with snow on the roofs. Buildings with smoke get a
 column of four 16x32 smoke frames under each season column, because the game
-shifts draw layers by the season offset too.
+shifts draw layers by the season offset too. The factory adds its working
+layers under the smoke: lit window glass, then a crate of bars. Items.png
+holds the Steel Bar.
 
 Run: python3 scripts/draw_assets.py
 """
@@ -357,6 +359,103 @@ def smoke_frames():
     return im
 
 
+# Factory layer art, under the smoke frames of each season column. Offsets match
+# BuildingCatalog.FactoryGlow and FactoryCrate in Core/BuildingCatalog.cs.
+FACTORY_SPRITE_H = 128
+GLOW_TOP = 69
+GLOW_H = 33
+ARCH_X = (6, 22, 62, 78)
+GLOW = [(255, 236, 170, 255), (252, 210, 120, 255), (244, 176, 84, 255), (226, 138, 60, 255)]
+
+
+def factory_glow():
+    """Lit glass for the four arched windows: every glass pixel of the sprite turns furnace-warm, hottest at the bottom."""
+    sprite = factory(False)
+    out = Image.new("RGBA", (96, GLOW_H), (0, 0, 0, 0))
+    glass = {GLASS, GLASS_LIGHT, GLASS_DARK}
+    for x0 in ARCH_X:
+        for y in range(GLOW_TOP, GLOW_TOP + GLOW_H):
+            for x in range(x0, x0 + 12):
+                if sprite.getpixel((x, y)) not in glass:
+                    continue
+                band = (y - GLOW_TOP) * len(GLOW) // GLOW_H
+                # the top pane row stays pale where the old highlight was, the rest steps warmer towards the furnace floor
+                c = GLOW[0] if sprite.getpixel((x, y)) == GLASS_LIGHT else GLOW[min(len(GLOW) - 1, band)]
+                out.putpixel((x, y - GLOW_TOP), c)
+    return out
+
+
+ITEM_PALETTE = {
+    ".": (0, 0, 0, 0),
+    "K": OUTLINE,
+    # steel
+    "H": (246, 250, 252, 255),
+    "L": (204, 218, 230, 255),
+    "M": (142, 162, 182, 255),
+    "D": (92, 108, 128, 255),
+    "s": (112, 130, 150, 255),
+    # wood
+    "W": (204, 152, 92, 255),
+    "w": (170, 120, 70, 255),
+    "d": (124, 84, 48, 255),
+    # copper and gold ingots
+    "c": (204, 112, 64, 255),
+    "C": (244, 168, 112, 255),
+    "g": (222, 168, 40, 255),
+    "G": (255, 228, 128, 255),
+}
+
+# A rolled steel billet in three-quarter view: light top face, mid front face with a mill stamp, dark end face.
+# Its long squared silhouette reads apart from the game's trapezoid ingots.
+STEEL_BAR = [
+    "................",
+    "................",
+    "................",
+    "......KKKKKKKKK.",
+    ".....KLLHLLLLLKK",
+    "....KLLHLLLLLKDK",
+    "...KLLHLLLLLKDDK",
+    "..KLLLLLLLLKDDDK",
+    ".KKKKKKKKKKKDDDK",
+    ".KMMMMMMMMMKDDDK",
+    ".KMMsMMsMMMKDDK.",
+    ".KMMMssMMMMKDK..",
+    ".KMMMMMMMMMKK...",
+    ".KKKKKKKKKKK....",
+    "................",
+    "................",
+]
+
+# A slatted crate by the output door with a gold ingot and a steel billet on top.
+CRATE = [
+    "................",
+    "................",
+    "...KKKK.........",
+    "..KGGGGK..KKKKK.",
+    ".KggggggKKLLLLKK",
+    ".KKKKKKKKKMMMMKD",
+    "KKKKKKKKKKKKKKKK",
+    "KWWWWWWWWWWWWWWK",
+    "KdwwwwwwwwwwwwdK",
+    "KdddddddddddddK.",
+    "KdWWWWWWWWWWWdK.",
+    "KdwwwwwwwwwwwdK.",
+    "KdddddddddddddK.",
+    "KdwwwwwwwwwwwdK.",
+    "KdwwwwwwwwwwwdK.",
+    "KKKKKKKKKKKKKKK.",
+]
+
+
+def grid(rows):
+    assert all(len(r) == len(rows[0]) for r in rows), rows
+    im = Image.new("RGBA", (len(rows[0]), len(rows)), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            im.putpixel((x, y), ITEM_PALETTE[ch])
+    return im
+
+
 SHEETS = {
     "Warehouse": (warehouse, False),
     "Factory": (factory, True),
@@ -365,23 +464,34 @@ SHEETS = {
 }
 
 
-def sheet(draw, smoky):
+def sheet(draw, smoky, layers=None):
     base, winter = draw(False), draw(True)
     w, h = base.size
-    out = Image.new("RGBA", (w * 4, h + (128 if smoky else 0)), (0, 0, 0, 0))
+    extra = layers.size[1] if layers else 0
+    out = Image.new("RGBA", (w * 4, h + (128 if smoky else 0) + extra), (0, 0, 0, 0))
     for i in range(3):
         out.paste(base, (i * w, 0))
     out.paste(winter, (3 * w, 0))
-    if smoky:
-        for i in range(4):
+    for i in range(4):
+        if smoky:
             out.paste(smoke_frames(), (i * w, h))
+        if layers:
+            out.paste(layers, (i * w, h + (128 if smoky else 0)))
+    return out
+
+
+def factory_layers():
+    out = Image.new("RGBA", (96, GLOW_H + 16), (0, 0, 0, 0))
+    out.paste(factory_glow(), (0, 0))
+    out.paste(grid(CRATE), (0, GLOW_H))
     return out
 
 
 def main():
     ASSETS.mkdir(exist_ok=True)
     for name, (draw, smoky) in SHEETS.items():
-        sheet(draw, smoky).save(ASSETS / f"{name}.png")
+        sheet(draw, smoky, factory_layers() if name == "Factory" else None).save(ASSETS / f"{name}.png")
+    grid(STEEL_BAR).save(ASSETS / "Items.png")
 
 
 if __name__ == "__main__":
