@@ -130,69 +130,74 @@ public sealed class CaptureMod : Mod
             case 7:
                 this.TakeScreenshot("factory-dusk-wide");
                 Game1.displayFarmer = true;
+                // The game relights the scene only while no menu is open, so change the clock a step before the dialogue.
                 this.SetTime(1650);
-                this.ShowFactoryInfo();
                 this.Next(2);
                 break;
             case 8:
+                this.ShowFactoryInfo();
+                this.Next(2);
+                break;
+            case 9:
                 this.TakeScreenshot("factory-info");
                 CloseOverlays();
                 this.SetTime(1840);
                 this.FrameFarm();
                 this.Next(3);
                 break;
-            case 9:
+            case 10:
                 this.TakeScreenshot("farm-buildings");
                 this.SetTime(1300);
                 this.SetSeason("winter");
                 this.FrameFarm();
                 this.Next(2);
                 break;
-            case 10:
+            case 11:
                 this.TakeScreenshot("winter");
                 this.SetTime(1000);
                 this.SetSeason("spring");
+                GiveBuildMaterials();
                 this.OpenRobinMenu(FactoryId);
                 this.Next(2);
                 break;
-            case 11:
+            case 12:
                 this.TakeScreenshot("robin-build-menu-factory");
                 CloseOverlays();
                 this.CheckTankHay();
                 SetZoom(2f);
                 this.Next(3);
                 break;
-            case 12:
+            case 13:
                 this.ShowTankHay();
                 this.Next(2);
                 break;
-            case 13:
+            case 14:
                 this.TakeScreenshot("storage-tank");
                 CloseOverlays();
                 SetZoom(InteriorZoom);
                 this.EnterWarehouse();
                 this.Next(4);
                 break;
-            case 14:
+            case 15:
                 this.FrameInterior();
                 this.Next(2);
                 break;
-            case 15:
+            case 16:
                 this.TakeScreenshot("warehouse-interior");
                 SetZoom(1f);
                 this.ReturnToFarmForConfig();
                 this.Next(4);
                 break;
-            case 16:
+            case 17:
                 this.OpenConfigMenu();
                 this.Next(2);
                 break;
-            case 17:
+            case 18:
                 this.TakeScreenshot("gmcm-settings");
                 this.Monitor.Log("capture complete", LogLevel.Info);
                 this.Next(2);
                 break;
-            case 18:
+            case 19:
                 Environment.Exit(0);
                 break;
         }
@@ -236,8 +241,7 @@ public sealed class CaptureMod : Mod
         Game1.player.MaxItems = 36;
         while (Game1.player.Items.Count < Game1.player.MaxItems)
             Game1.player.Items.Add(null!);
-        foreach ((string id, int count) in new[] { ("(O)388", 350), ("(O)390", 400), ("(O)330", 50), ("(O)335", 20), ("(O)709", 10) })
-            Game1.player.addItemToInventory(ItemRegistry.Create(id, count));
+        GiveBuildMaterials();
         this.Monitor.Log($"inventory slots={Game1.player.Items.Count} wood={Game1.player.Items.ContainsId("(O)388", 350)} stone={Game1.player.Items.ContainsId("(O)390", 400)} iron={Game1.player.Items.ContainsId("(O)335", 20)}", LogLevel.Info);
 
         int mapW = farm.map.Layers[0].LayerWidth;
@@ -467,6 +471,13 @@ public sealed class CaptureMod : Mod
             throw new InvalidOperationException("factory refusal showed no translated message");
     }
 
+    /// <summary>Enough wood, stone, clay, iron and hardwood for every building, so Robin's menu shows them affordable.</summary>
+    private static void GiveBuildMaterials()
+    {
+        foreach ((string id, int count) in new[] { ("(O)388", 350), ("(O)390", 400), ("(O)330", 50), ("(O)335", 20), ("(O)709", 10) })
+            Game1.player.addItemToInventory(ItemRegistry.Create(id, count));
+    }
+
     /// <summary>Replace the test materials with the gear of a farmer a few days in: tools, seeds, some wood and stone.</summary>
     private static void StockBackpack()
     {
@@ -598,7 +609,9 @@ public sealed class CaptureMod : Mod
         bool handled = this.ClickBuildingTile(factory, 1, 2);
         Game1.player.Position = new Vector2((factory.tileX.Value + 1) * 64, (factory.tileY.Value + factory.tilesHigh.Value) * 64 - (Game1.player.Sprite.getHeight() - 32) + 16);
         Game1.player.faceDirection(0);
-        string text = (Game1.activeClickableMenu as DialogueBox)?.getCurrentString() ?? "";
+        var box = Game1.activeClickableMenu as DialogueBox;
+        box?.finishTyping();
+        string text = box?.getCurrentString() ?? "";
         this.Monitor.Log($"factory info: handled={handled} text={text}", LogLevel.Info);
         if (!text.Contains("50") || !text.Contains("Iron Ore"))
             throw new InvalidOperationException($"factory info dialogue wrong: '{text}'");
