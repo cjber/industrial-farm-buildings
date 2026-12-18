@@ -4,7 +4,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [ -z "${IFB_CAPTURE_XVFB:-}" ]; then
-  exec xvfb-run -a -s "-screen 0 ${IFB_CAPTURE_SCREEN:-1600x900x24}" env IFB_CAPTURE_XVFB=1 "$0" "$@"
+  # Run xvfb-run in its own process group so INT and TERM stop Xvfb and the game too.
+  setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 ${IFB_CAPTURE_SCREEN:-1600x900x24}" env IFB_CAPTURE_XVFB=1 SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null "$0" "$@" &
+  child=$!
+  trap 'kill -TERM -- "-$child" 2>/dev/null || true' INT TERM
+  status=0
+  wait "$child" || status=$?
+  if kill -0 "$child" 2>/dev/null; then wait "$child" || status=$?; fi
+  exit "$status"
 fi
 
 GAME_PATH="${GAME_PATH:-$HOME/.local/share/Steam/steamapps/common/Stardew Valley}"
@@ -26,7 +33,6 @@ GMCM="$CACHE/gmcm/GenericModConfigMenu"
 SHOTS="$CACHE/capture-shots"
 LOG="$CACHE/capture.log"
 FIFO="$CACHE/capture-stdin"
-SAVE_SLOT="CaptureFarm_424242"
 
 mkdir -p "$CACHE"
 
@@ -57,20 +63,18 @@ fi
 
 rm -rf "$MODS" "$DATA" "$SHOTS"
 mkdir -p "$MODS/IndustrialFarmBuildings" "$MODS/IndustrialFarmBuildingsCapture" "$MODS/GenericModConfigMenu" \
-  "$DATA/StardewValley/Saves" "$SHOTS"
+  "$DATA/StardewValley" "$SHOTS"
 out=IndustrialFarmBuildings/bin/Release/net6.0
 cp "$out/IndustrialFarmBuildings.dll" IndustrialFarmBuildings/manifest.json "$MODS/IndustrialFarmBuildings/"
 cp -a "$out/assets" "$out/i18n" "$MODS/IndustrialFarmBuildings/"
 cp tests/capture/IndustrialFarmBuildings.Capture/bin/Release/net6.0/IndustrialFarmBuildingsCapture.dll \
   tests/capture/IndustrialFarmBuildings.Capture/manifest.json "$MODS/IndustrialFarmBuildingsCapture/"
 cp -a "$GMCM/." "$MODS/GenericModConfigMenu/"
-cp -a "tests/fixtures/save/$SAVE_SLOT" "$DATA/StardewValley/Saves/"
 
 rm -f "$LOG" "$FIFO"
 mkfifo "$FIFO"
 
 export XDG_CONFIG_HOME="$DATA"
-export IFB_CAPTURE_SAVE="$SAVE_SLOT"
 export IFB_CAPTURE_OUT="$SHOTS"
 
 setsid "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$FIFO" > "$LOG" 2>&1 &
@@ -115,7 +119,13 @@ for _ in $(seq 1 300); do
   sleep 1
 done
 
-if grep -E '\[Industrial Farm Buildings\] (ERROR|FATAL)|\[Industrial Farm Buildings Capture\].*(failed|Exception|ERROR)' "$LOG"; then
+SMAPI_LOG="$DATA/StardewValley/ErrorLogs/SMAPI-latest.txt"
+if [ ! -f "$SMAPI_LOG" ]; then
+  echo "capture: SMAPI log missing at $SMAPI_LOG" >&2
+  exit 1
+fi
+# The game's own Steam and Galaxy sign-in errors are expected here, so only SMAPI and these mods count.
+if grep -E '^\[[0-9:]+ (ERROR|FATAL|ALERT) +(SMAPI|Industrial Farm Buildings( Capture)?)\]' "$SMAPI_LOG"; then
   echo "capture: SMAPI reported an error" >&2
   exit 1
 fi
@@ -134,9 +144,10 @@ shots = Path(sys.argv[1])
 names = [
     "farm-buildings",
     "winter",
-    "robin-build-menu-warehouse",
+    "robin-build-menu-factory",
     "robin-build-menu-smokestack",
     "factory-output",
+    "storage-tank",
     "warehouse-interior",
     "gmcm-settings",
 ]
@@ -165,7 +176,7 @@ PY
 
 mkdir -p docs/screenshots
 cp "$SHOTS/farm-buildings.png" "$SHOTS/winter.png" \
-  "$SHOTS/robin-build-menu-warehouse.png" "$SHOTS/robin-build-menu-smokestack.png" \
-  "$SHOTS/factory-output.png" "$SHOTS/warehouse-interior.png" "$SHOTS/gmcm-settings.png" docs/screenshots/
+  "$SHOTS/robin-build-menu-factory.png" "$SHOTS/robin-build-menu-smokestack.png" \
+  "$SHOTS/factory-output.png" "$SHOTS/storage-tank.png" "$SHOTS/warehouse-interior.png" "$SHOTS/gmcm-settings.png" docs/screenshots/
 rm -rf "$SHOTS"
 echo "Captured docs/screenshots"

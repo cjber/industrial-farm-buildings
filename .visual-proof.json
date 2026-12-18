@@ -1,0 +1,158 @@
+{
+  "schema": "mod-visual-proof/1",
+  "standard": "mod-look/1",
+  "input_digest": "1c103105be64317fb6ad1a7e52d0bf75b370ad357ef3bcce52dcbf4b2ff39460",
+  "source_commit": "b401b92439e5f80443dadf23b22c97b02b4e25a3",
+  "capture": {
+    "script": "scripts/capture.sh",
+    "where": "local",
+    "finished_at": "2026-12-18T00:39:32Z"
+  },
+  "review": {
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-18T00:39:49Z",
+    "coverage": {
+      "verdict": "pass",
+      "note": "Every building (warehouse, factory, tank, smokestack), the build menu, outputs, winter variant and settings are covered."
+    }
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/factory-output.png",
+      "kind": "capture",
+      "sha256": "94af246a36f6536ac21f3dffda97588717ff118c252011189308fe393d95b9ed",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Factory output chest open with copper, iron, gold and iridium bars (8/6/4/2) above the player inventory, factory beside it."
+    },
+    {
+      "path": "docs/screenshots/farm-buildings.png",
+      "kind": "capture",
+      "sha256": "cc99c5bafbf386043f28925da4c6f26fc263fceeb125b61d9e75e9281cdf309b",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Lead: warehouse, brick factory, storage tank and smokestack in a row on a summer farm, player in front, smoke rising; all four buildings whole and unobstructed."
+    },
+    {
+      "path": "docs/screenshots/gmcm-settings.png",
+      "kind": "capture",
+      "sha256": "5a907977806c86ef201341f05bc19f76c2017e8d519c5aaf4a7888b5d5e6583e",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Generic Mod Config Menu page with builder, build days, price, materials, snow, smoke and tank capacity, all readable."
+    },
+    {
+      "path": "docs/screenshots/robin-build-menu-factory.png",
+      "kind": "capture",
+      "sha256": "305ff033dfd884792989c4f7ecf404c98770afed0fd3e05352d8b33aed2735ab",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Robin build menu for the Brick Factory: art, description, 20,000g, Stone 400, Clay 50, Iron Bar 20, all readable and inside the panel."
+    },
+    {
+      "path": "docs/screenshots/robin-build-menu-smokestack.png",
+      "kind": "capture",
+      "sha256": "02e0820d9b487585ceb0656713b61832c93484fd2a539b53991606f861f64afe",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Robin build menu for the Smokestack with cost and readable description."
+    },
+    {
+      "path": "docs/screenshots/storage-tank.png",
+      "kind": "capture",
+      "sha256": "48172a14c2569144297fae740802966dc7c408a5372e8e45658154b01c6d4e3f",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Player at the storage tank with the hay readout 300/480, close framing, text readable."
+    },
+    {
+      "path": "docs/screenshots/warehouse-interior.png",
+      "kind": "capture",
+      "sha256": "d6ffa95e1e249ec7efa2696db6ff1f96b2a22afe606aeec9ac27aa90e00ec4b3",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Warehouse interior with kegs, preserves jars, furnaces and chests showing products ready; bright, player in frame."
+    },
+    {
+      "path": "docs/screenshots/winter.png",
+      "kind": "capture",
+      "sha256": "d1c43348cf148ee581892c1a74e6a3b359eac97b0a9cdd73c74cf5e29910e25f",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Same row in winter with snow on roofs; shows the winter snow variant, bright and clear."
+    },
+    {
+      "path": "media/icon-400.png",
+      "kind": "icon",
+      "sha256": "184876c0211d1b038d49e10ee25d00af06aa78cccdf1776101a42624ae5aa1fb",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "media/icon-400.png unchanged: the brick factory alone, pixel art, readable at 64 px."
+    }
+  ]
+}

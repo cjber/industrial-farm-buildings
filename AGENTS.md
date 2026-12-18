@@ -7,7 +7,7 @@ SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) adding four indust
 - Setup: `dotnet restore tests/IndustrialFarmBuildings.Tests --locked-mode`
 - Gate (tests, mod build, package): `scripts/gate.sh`
 - Tests only (no game install needed): `SKIP_MOD_BUILD=1 scripts/gate.sh`
-- Capture: `scripts/capture.sh` runs the game on Xvfb with a repo-local profile and test save, and rebuilds `docs/screenshots/`
+- Capture: `scripts/capture.sh` runs the game on Xvfb with a repo-local profile, creates a fresh farm at runtime (no save files in the repo), and rebuilds `docs/screenshots/`
 - Redraw art: `python3 scripts/draw_assets.py` (Pillow) rebuilds `assets/`, and `python3 scripts/icon.py` draws `media/icon-400.png` from a hand-placed 40x40 grid; commit both
 - Release: update the version in `IndustrialFarmBuildings/manifest.json`, `IndustrialFarmBuildings/IndustrialFarmBuildings.csproj` and `CHANGELOG.md`, run `scripts/gate.sh`, commit, then push a signed `vX.Y.Z` tag. The release workflow publishes the GitHub release; attach `dist/industrial-farm-buildings.zip` with `gh release upload vX.Y.Z dist/industrial-farm-buildings.zip`.
 

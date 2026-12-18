@@ -2,5 +2,47 @@
   "name": "Industrial Farm Buildings",
   "summary": "Adds four industrial buildings to the Stardew Valley construction menu, including a warehouse with a shed interior, a brick factory, a storage tank and a smokestack.",
   "categories": ["Buildings", "Gameplay"],
-  "game_versions": ["1.6.15"]
+  "game_versions": ["1.6.15"],
+  "gallery": [
+    {
+      "file": "docs/screenshots/farm-buildings.png",
+      "title": "The four buildings on a working farm",
+      "description": "The Industrial Warehouse, Brick Factory, Storage Tank and Smokestack standing on a spring farm among crops, trees and a stone road."
+    },
+    {
+      "file": "docs/screenshots/factory-output.png",
+      "title": "Factory output chest",
+      "description": "The factory's output chest the morning after 40 copper, 30 iron, 20 gold and 10 iridium ore went in: 8 copper, 6 iron, 4 gold and 2 iridium bars."
+    },
+    {
+      "file": "docs/screenshots/storage-tank.png",
+      "title": "Storage Tank",
+      "description": "Click the Storage Tank to see how much hay your farm has stored, here 300 of 480."
+    },
+    {
+      "file": "docs/screenshots/warehouse-interior.png",
+      "title": "Warehouse interior",
+      "description": "Inside the Industrial Warehouse: kegs, furnaces, preserves jars and chests on the Big Shed floor."
+    },
+    {
+      "file": "docs/screenshots/robin-build-menu-factory.png",
+      "title": "Build the Brick Factory",
+      "description": "Robin's construction menu showing the Brick Factory at 20,000g, built in 2 days from 400 Stone, 50 Clay and 20 Iron Bar."
+    },
+    {
+      "file": "docs/screenshots/robin-build-menu-smokestack.png",
+      "title": "Build the Smokestack",
+      "description": "Robin's construction menu showing the Smokestack at 4,000g, built in 2 days from 200 Stone, 40 Clay and 10 Hardwood."
+    },
+    {
+      "file": "docs/screenshots/winter.png",
+      "title": "Winter snow",
+      "description": "The same farm in winter, with snow on the roofs."
+    },
+    {
+      "file": "docs/screenshots/gmcm-settings.png",
+      "title": "In-game settings",
+      "description": "The mod's page in Generic Mod Config Menu: builder, build days, price multiplier, materials, winter snow, animated smoke and tank hay capacity."
+    }
+  ]
 }

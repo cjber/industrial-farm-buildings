@@ -104,7 +104,7 @@ public class CatalogTests
         var expected = new Dictionary<string, (int Width, int Height, int Cost, string Materials)>
         {
             ["Warehouse"] = (7, 4, 15000, "350 Wood, 150 Stone, 10 Iron Bar"),
-            ["Factory"] = (6, 4, 20000, "400 Stone, 50 Clay, 20 Iron Bar, 10 Refined Quartz"),
+            ["Factory"] = (6, 4, 20000, "400 Stone, 50 Clay, 20 Iron Bar"),
             ["StorageTank"] = (3, 3, 6000, "15 Iron Bar, 100 Stone"),
             ["Smokestack"] = (2, 2, 4000, "200 Stone, 40 Clay, 10 Hardwood"),
         };
@@ -117,6 +117,17 @@ public class CatalogTests
             Assert.Equal(want.Cost, spec.BaseCost);
             Assert.Equal(want.Materials, string.Join(", ", spec.Materials.Select(m =>
                 $"{m.Amount} {TestTranslations.Default.Get(ModText.MaterialNameKey(m.ItemId))}")));
+        }
+    }
+
+    /// <summary>The construction menu draws costs at a fixed height: four lines of text above, the price and three materials below.</summary>
+    [Fact]
+    public void EveryBuildingFitsTheConstructionMenu()
+    {
+        foreach (BuildingSpec spec in BuildingCatalog.All)
+        {
+            Assert.InRange(spec.Materials.Count, 1, 3);
+            Assert.InRange(TestTranslations.Default.Get(ModText.BuildingDescriptionKey(spec)).Length, 1, 90);
         }
     }
 

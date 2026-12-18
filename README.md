@@ -5,9 +5,9 @@ Industrial Farm Buildings adds four industrial buildings to the Stardew Valley c
 [![CI](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/industrial-farm-buildings)](https://github.com/cjber/industrial-farm-buildings/releases)
 
-![The warehouse, factory, storage tank and smokestack on a farm in spring](docs/screenshots/farm-buildings.png)
+![The four industrial buildings on a spring farm](docs/screenshots/farm-buildings.png)
 
-*The warehouse, factory, storage tank and smokestack on a farm in spring.*
+*The Industrial Warehouse, Brick Factory, Storage Tank and Smokestack standing on a spring farm among crops, trees and a stone road.*
 
 ## Prerequisites
 
@@ -24,9 +24,9 @@ Industrial Farm Buildings adds four industrial buildings to the Stardew Valley c
 
 Visit Robin at the Carpenter's Shop, choose **Construct Farm Buildings** and scroll to the new buildings:
 
-![Robin's construction menu showing the Industrial Warehouse](docs/screenshots/robin-build-menu-warehouse.png)
+![Robin's construction menu showing the Brick Factory](docs/screenshots/robin-build-menu-factory.png)
 
-*Robin's construction menu showing the Industrial Warehouse at 15,000g, built in 2 days from 350 Wood, 150 Stone and 10 Iron Bar.*
+*Robin's construction menu showing the Brick Factory at 20,000g, built in 2 days from 400 Stone, 50 Clay and 20 Iron Bar.*
 
 ![Robin's construction menu showing the Smokestack](docs/screenshots/robin-build-menu-smokestack.png)
 
@@ -35,7 +35,7 @@ Visit Robin at the Carpenter's Shop, choose **Construct Farm Buildings** and scr
 | Building | Footprint | Cost | Materials |
 | --- | --- | --- | --- |
 | Industrial Warehouse | 7x4 | 15,000g | 350 Wood, 150 Stone, 10 Iron Bar |
-| Brick Factory | 6x4 | 20,000g | 400 Stone, 50 Clay, 20 Iron Bar, 10 Refined Quartz |
+| Brick Factory | 6x4 | 20,000g | 400 Stone, 50 Clay, 20 Iron Bar |
 | Storage Tank | 3x3 | 6,000g | 15 Iron Bar, 100 Stone |
 | Smokestack | 2x2 | 4,000g | 200 Stone, 40 Clay, 10 Hardwood |
 
@@ -45,21 +45,27 @@ The warehouse's roller door opens into a Big Shed interior, so you can use it fo
 
 The factory has two doors. Click the left door to open its input chest and the right door to open its output chest. Put copper, iron, gold or iridium ore in the input chest: every five ore of one kind become one bar of that metal overnight, with no coal. The factory makes up to 25 bars of each metal per night (`FactoryDailyLimit`), and leftover ore waits for the next night. Anything that is not one of those four ores is refused.
 
-![The factory's output chest after one night, holding 8 copper bars, 6 iron bars, 4 gold bars and 2 iridium bars](docs/screenshots/factory-output.png)
+![The factory's output chest holding 8 copper, 6 iron, 4 gold and 2 iridium bars](docs/screenshots/factory-output.png)
 
-*The factory's output chest the morning after 40 copper ore, 30 iron ore, 20 gold ore and 10 iridium ore went in: 8 copper, 6 iron, 4 gold and 2 iridium bars.*
+*The factory's output chest the morning after 40 copper, 30 iron, 20 gold and 10 iridium ore went in: 8 copper, 6 iron, 4 gold and 2 iridium bars.*
 
 ### Storage Tank
 
-The storage tank holds 480 hay, twice what a silo holds, and adds to the hay your silos already hold. Grass you cut fills it, and the hay is shared with your silos for filling animal feed hoppers. Set `TankHayCapacity` to `0` to make it decorative.
+The storage tank holds 480 hay, twice what a silo holds, and adds to the hay your silos already hold. Grass you cut fills it, and the hay is shared with your silos for filling animal feed hoppers. Click the tank to see how much hay your farm has stored, or click it while holding hay to add it by hand. Set `TankHayCapacity` to `0` to make it decorative.
 
-![Inside the Industrial Warehouse](docs/screenshots/warehouse-interior.png)
+![The dialogue shown when clicking the Storage Tank: 300 of 480 pieces of hay](docs/screenshots/storage-tank.png)
 
-*Inside the Industrial Warehouse, with the player standing on the Big Shed interior floor.*
+*Click the Storage Tank to see how much hay your farm has stored, here 300 of 480.*
 
-![The warehouse, factory, storage tank and smokestack on a farm in winter, with snow on the roofs](docs/screenshots/winter.png)
+### Warehouse
 
-*The warehouse, factory, storage tank and smokestack on a farm in winter, with snow on the roofs.*
+![Inside the Industrial Warehouse with kegs, furnaces, preserves jars and chests](docs/screenshots/warehouse-interior.png)
+
+*Inside the Industrial Warehouse: kegs, furnaces, preserves jars and chests on the Big Shed floor.*
+
+![The same farm in winter, with snow on the roofs](docs/screenshots/winter.png)
+
+*The same farm in winter, with snow on the roofs.*
 
 Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials. Run `industrial_buildings reload` to reload `config.json` without restarting the game.
 

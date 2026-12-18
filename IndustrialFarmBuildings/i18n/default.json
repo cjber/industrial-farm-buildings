@@ -2,9 +2,9 @@
   "building.warehouse.name": "Industrial Warehouse",
   "building.warehouse.description": "A corrugated steel warehouse with a roller door. Step inside for a roomy shed interior.",
   "building.factory.name": "Brick Factory",
-  "building.factory.description": "A red brick factory with a sawtooth roof and a smoking chimney. Load ore into the left door and collect bars from the right door the next morning, with no coal needed.",
+  "building.factory.description": "Load ore at the left door and collect bars at the right door next morning.",
   "building.storagetank.name": "Storage Tank",
-  "building.storagetank.description": "A steel storage tank on legs with a domed top and a service ladder. Holds hay like a silo, for your animals' feed hoppers.",
+  "building.storagetank.description": "A steel tank that holds hay like a silo, for your animals' feed hoppers.",
   "building.smokestack.name": "Smokestack",
   "building.smokestack.description": "A tall brick smokestack with a glowing furnace door. Purely decorative.",
 
@@ -12,7 +12,6 @@
   "material.stone": "Stone",
   "material.clay": "Clay",
   "material.iron_bar": "Iron Bar",
-  "material.refined_quartz": "Refined Quartz",
   "material.hardwood": "Hardwood",
   "material.unknown": "Unknown material",
 

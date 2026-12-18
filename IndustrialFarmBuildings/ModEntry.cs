@@ -314,6 +314,11 @@ public sealed class ModEntry : Mod
             }
 
             building.HayCapacity = plan.HayCapacity;
+            if (spec.Key == BuildingCatalog.StorageTankKey && plan.HayCapacity > 0)
+            {
+                // Like a vanilla silo: click any tile to read the farm's hay, or hold hay to add it.
+                building.DefaultAction = "BuildingSilo";
+            }
             if (spec.Key == BuildingCatalog.FactoryKey)
                 AddFactoryFunction(building, plan);
 
@@ -348,9 +353,9 @@ public sealed class ModEntry : Mod
                 Id = InputChest,
                 Type = BuildingChestType.Load,
                 Sound = "doorCreak",
-                InvalidItemMessage = $"{StringsAsset}:FactoryInvalidItem",
-                InvalidCountMessage = $"{StringsAsset}:FactoryInvalidCount",
-                ChestFullMessage = $"{StringsAsset}:FactoryFull",
+                InvalidItemMessage = $"[LocalizedText {StringsAsset}:FactoryInvalidItem]",
+                InvalidCountMessage = $"[LocalizedText {StringsAsset}:FactoryInvalidCount]",
+                ChestFullMessage = $"[LocalizedText {StringsAsset}:FactoryFull]",
             },
             new()
             {

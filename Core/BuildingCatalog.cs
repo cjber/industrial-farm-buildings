@@ -70,7 +70,6 @@ public static class BuildingCatalog
     private const string Stone = "(O)390";
     private const string Clay = "(O)330";
     private const string IronBar = "(O)335";
-    private const string RefinedQuartz = "(O)338";
     private const string Hardwood = "(O)709";
 
     public static readonly IReadOnlyList<BuildingSpec> All = new[]
@@ -83,7 +82,7 @@ public static class BuildingCatalog
         new BuildingSpec(
             FactoryKey,
             TilesWide: 6, TilesHigh: 4, SpriteHeight: 128, BaseCost: 20000,
-            Materials: new[] { new Material(Stone, 400), new Material(Clay, 50), new Material(IronBar, 20), new Material(RefinedQuartz, 10) },
+            Materials: new[] { new Material(Stone, 400), new Material(Clay, 50), new Material(IronBar, 20) },
             Smoke: new SmokeSpec(X: 71, Y: -29)),
         new BuildingSpec(
             StorageTankKey,

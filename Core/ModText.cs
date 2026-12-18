@@ -16,7 +16,6 @@ public static class ModText
         "(O)390" => "material.stone",
         "(O)330" => "material.clay",
         "(O)335" => "material.iron_bar",
-        "(O)338" => "material.refined_quartz",
         "(O)709" => "material.hardwood",
         _ => "material.unknown",
     };

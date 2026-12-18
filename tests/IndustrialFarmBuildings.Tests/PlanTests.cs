@@ -146,7 +146,7 @@ public class PlanTests
 
         BuildingPlan factory = plans.Single(p => p.Spec.Key == "Factory");
         Assert.Equal(
-            "Brick Factory (6x4): built by Robin, 20000g, 400 Stone, 50 Clay, 20 Iron Bar, 10 Refined Quartz.",
+            "Brick Factory (6x4): built by Robin, 20000g, 400 Stone, 50 Clay, 20 Iron Bar.",
             ModText.Describe(factory, TestTranslations.Default.Get));
     }
 
