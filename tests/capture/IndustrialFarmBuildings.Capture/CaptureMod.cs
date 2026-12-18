@@ -489,9 +489,10 @@ public sealed class CaptureMod : Mod
         Chest input = factory.GetBuildingChest("Input")!;
         // 150 copper ore makes 30 bars, over the unpowered limit of 25, so the smokestack's boost shows in the count.
         // The 3 extra copper ore and the odd iron bar are not whole batches, so the door leaves them in the backpack.
+        // The coal joins the 12 the backpack already holds, so all 22 go in.
         this.Load(factory, ("(O)378", 150), ("(O)380", 30), ("(O)384", 20), ("(O)386", 10), ("(O)378", 3), ("(O)335", 21), ("(O)382", 10));
         string loaded = Contents(input);
-        if (loaded != "(O)378x150,(O)380x30,(O)384x20,(O)386x10,(O)335x20,(O)382x10")
+        if (loaded != "(O)378x150,(O)380x30,(O)384x20,(O)386x10,(O)335x20,(O)382x22")
             throw new InvalidOperationException($"unexpected factory input {loaded}");
 
         // Run the night the way the game does: the mod's DayStarted handler refines every built factory.
@@ -502,8 +503,9 @@ public sealed class CaptureMod : Mod
         this.Monitor.Log($"overnight: output=[{made}] input left=[{left}]", LogLevel.Info);
         if (made != $"(O)334x30,(O)335x6,(O)336x4,(O)337x2,{SteelBarId}x10")
             throw new InvalidOperationException($"unexpected factory output {made}");
-        if (left != "")
-            throw new InvalidOperationException($"factory left input behind: {left}");
+        // Steel is limited by the 20 iron bars, so 12 of the 22 coal wait for the next night.
+        if (left != "(O)382x12")
+            throw new InvalidOperationException($"unexpected factory leftovers {left}");
         Game1.viewportFreeze = true;
         bool opened = this.ClickBuildingTile(factory, 3, 3);
         Game1.viewportFreeze = true;
