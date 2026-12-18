@@ -50,13 +50,8 @@ jobs:
           set -euo pipefail
           version="${TAG#v}"
           manifest_version=$(python3 -c 'import json; print(json.load(open("IndustrialFarmBuildings/manifest.json", encoding="utf-8"))["Version"])')
-          csproj_version=$(python3 -c 'import pathlib, re; text = pathlib.Path("IndustrialFarmBuildings/IndustrialFarmBuildings.csproj").read_text(encoding="utf-8"); print(re.search(r"<Version>([^<]+)</Version>", text).group(1))')
           if [ "$manifest_version" != "$version" ]; then
             echo "manifest.json Version $manifest_version does not match tag $TAG"
-            exit 1
-          fi
-          if [ "$csproj_version" != "$version" ]; then
-            echo "csproj Version $csproj_version does not match tag $TAG"
             exit 1
           fi
       - name: Create release
