@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-18
+
 ### Added
 
 - The Brick Factory refines ore: put copper, iron, gold or iridium ore in the input chest at its left door and collect bars from the output chest at its right door the next morning. Five ore make one bar, with no coal, up to 25 bars of each metal per night.
