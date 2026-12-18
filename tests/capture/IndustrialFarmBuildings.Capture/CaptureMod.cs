@@ -21,6 +21,7 @@ public sealed class CaptureMod : Mod
     private const string FactoryId = "cjber.IndustrialFarmBuildings_Factory";
     private const string StorageTankId = "cjber.IndustrialFarmBuildings_StorageTank";
     private const string SmokestackId = "cjber.IndustrialFarmBuildings_Smokestack";
+    private const string SteelBarId = "(O)cjber.IndustrialFarmBuildings_SteelBar";
 
     private readonly string? outputDir = Environment.GetEnvironmentVariable("IFB_CAPTURE_OUT");
 
@@ -94,76 +95,104 @@ public sealed class CaptureMod : Mod
                 this.Next(4);
                 break;
             case 1:
-                this.FrameFarm();
-                this.Next(2);
-                break;
-            case 2:
-                this.TakeScreenshot("farm-buildings");
-                this.SetSeason("winter");
-                this.FrameFarm();
-                this.Next(2);
-                break;
-            case 3:
-                this.TakeScreenshot("winter");
-                this.SetSeason("spring");
-                this.OpenRobinMenu(FactoryId);
-                this.Next(2);
-                break;
-            case 4:
-                this.TakeScreenshot("robin-build-menu-factory");
-                this.OpenRobinMenu(SmokestackId);
-                this.Next(2);
-                break;
-            case 5:
-                this.TakeScreenshot("robin-build-menu-smokestack");
-                Game1.exitActiveMenu();
                 Game1.options.desiredUIScale = FactoryMenuScale;
                 this.StageFactoryRefusal();
                 this.Next(2);
                 break;
-            case 6:
+            case 2:
                 this.RefineOvernight();
                 this.Next(2);
                 break;
-            case 7:
+            case 3:
                 this.TakeScreenshot("factory-output");
                 Game1.options.desiredUIScale = 1f;
+                CloseOverlays();
+                this.LoadForTheNight();
+                this.SetTime(2010);
+                Game1.displayFarmer = false;
+                SetZoom(1.15f);
+                this.Next(2);
+                break;
+            case 4:
+                this.FrameFactory(towardsStack: true);
+                this.Next(3);
+                break;
+            case 5:
+                this.CheckWindowsLit();
+                this.TakeScreenshot("factory-dusk");
+                SetZoom(1f);
+                this.Next(2);
+                break;
+            case 6:
+                this.FrameFactory(towardsStack: false);
+                this.Next(3);
+                break;
+            case 7:
+                this.TakeScreenshot("factory-dusk-wide");
+                Game1.displayFarmer = true;
+                this.SetTime(1650);
+                this.ShowFactoryInfo();
+                this.Next(2);
+                break;
+            case 8:
+                this.TakeScreenshot("factory-info");
+                CloseOverlays();
+                this.SetTime(1840);
+                this.FrameFarm();
+                this.Next(3);
+                break;
+            case 9:
+                this.TakeScreenshot("farm-buildings");
+                this.SetTime(1300);
+                this.SetSeason("winter");
+                this.FrameFarm();
+                this.Next(2);
+                break;
+            case 10:
+                this.TakeScreenshot("winter");
+                this.SetTime(1000);
+                this.SetSeason("spring");
+                this.OpenRobinMenu(FactoryId);
+                this.Next(2);
+                break;
+            case 11:
+                this.TakeScreenshot("robin-build-menu-factory");
                 CloseOverlays();
                 this.CheckTankHay();
                 SetZoom(2f);
                 this.Next(3);
                 break;
-            case 8:
+            case 12:
                 this.ShowTankHay();
                 this.Next(2);
                 break;
-            case 9:
+            case 13:
                 this.TakeScreenshot("storage-tank");
                 CloseOverlays();
                 SetZoom(InteriorZoom);
                 this.EnterWarehouse();
                 this.Next(4);
                 break;
-            case 10:
+            case 14:
                 this.FrameInterior();
                 this.Next(2);
                 break;
-            case 11:
+            case 15:
                 this.TakeScreenshot("warehouse-interior");
                 SetZoom(1f);
                 this.ReturnToFarmForConfig();
                 this.Next(4);
                 break;
-            case 12:
+            case 16:
                 this.OpenConfigMenu();
                 this.Next(2);
                 break;
-            case 13:
+            case 17:
                 this.TakeScreenshot("gmcm-settings");
                 this.Monitor.Log("capture complete", LogLevel.Info);
                 this.Next(2);
                 break;
-            case 14:
+            case 18:
                 Environment.Exit(0);
                 break;
         }
@@ -224,8 +253,9 @@ public sealed class CaptureMod : Mod
         this.ClearRect(farm, this.areaX - 3, this.areaX + 21 + 3, this.areaY - 4, this.bottomY + 4);
         this.Place(farm, WarehouseId, this.areaX, this.bottomY - 3, out this.warehouse);
         this.Place(farm, FactoryId, this.areaX + 8, this.bottomY - 3, out _);
-        this.Place(farm, StorageTankId, this.areaX + 15, this.bottomY - 2, out _);
-        this.Place(farm, SmokestackId, this.areaX + 19, this.bottomY - 1, out _);
+        // The smokestack stands one tile from the factory, inside its reach, so the factory runs powered.
+        this.Place(farm, SmokestackId, this.areaX + 15, this.bottomY - 1, out _);
+        this.Place(farm, StorageTankId, this.areaX + 18, this.bottomY - 2, out _);
         this.Dress(farm, winter: false);
 
         Game1.viewportFreeze = false;
@@ -457,21 +487,23 @@ public sealed class CaptureMod : Mod
         StockBackpack();
         Building factory = this.Factory;
         Chest input = factory.GetBuildingChest("Input")!;
-        foreach ((string id, int count) in new[] { ("(O)378", 40), ("(O)380", 30), ("(O)384", 20), ("(O)386", 10), ("(O)378", 3) })
-        {
-            this.HoldItem(id, count);
-            bool handled = this.ClickBuildingTile(factory, 2, 3);
-            this.Monitor.Log($"loaded {id}x{count}: handled={handled} chestItems={string.Join(",", input.Items.Where(i => i is not null).Select(i => $"{i.QualifiedItemId}x{i.Stack}"))}", LogLevel.Info);
-            CloseOverlays();
-        }
+        // 150 copper ore makes 30 bars, over the unpowered limit of 25, so the smokestack's boost shows in the count.
+        // The 3 extra copper ore and the odd iron bar are not whole batches, so the door leaves them in the backpack.
+        this.Load(factory, ("(O)378", 150), ("(O)380", 30), ("(O)384", 20), ("(O)386", 10), ("(O)378", 3), ("(O)335", 21), ("(O)382", 10));
+        string loaded = Contents(input);
+        if (loaded != "(O)378x150,(O)380x30,(O)384x20,(O)386x10,(O)335x20,(O)382x10")
+            throw new InvalidOperationException($"unexpected factory input {loaded}");
 
-        factory.dayUpdate(Game1.dayOfMonth);
+        // Run the night the way the game does: the mod's DayStarted handler refines every built factory.
+        this.RunModDayStarted();
         Chest output = factory.GetBuildingChest("Output") ?? throw new InvalidOperationException("factory has no Output chest");
-        string made = string.Join(",", output.Items.Where(i => i is not null).Select(i => $"{i.QualifiedItemId}x{i.Stack}"));
-        string left = string.Join(",", input.Items.Where(i => i is not null).Select(i => $"{i.QualifiedItemId}x{i.Stack}"));
+        string made = Contents(output);
+        string left = Contents(input);
         this.Monitor.Log($"overnight: output=[{made}] input left=[{left}]", LogLevel.Info);
-        if (made != "(O)334x8,(O)335x6,(O)336x4,(O)337x2")
+        if (made != $"(O)334x30,(O)335x6,(O)336x4,(O)337x2,{SteelBarId}x10")
             throw new InvalidOperationException($"unexpected factory output {made}");
+        if (left != "")
+            throw new InvalidOperationException($"factory left input behind: {left}");
         Game1.viewportFreeze = true;
         bool opened = this.ClickBuildingTile(factory, 3, 3);
         Game1.viewportFreeze = true;
@@ -487,6 +519,87 @@ public sealed class CaptureMod : Mod
         if (Game1.activeClickableMenu is not ItemGrabMenu)
             throw new InvalidOperationException("factory output chest did not open");
         this.Monitor.Log($"output door: handled={opened} menu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
+    }
+
+    private static string Contents(Chest chest) =>
+        string.Join(",", chest.Items.Where(i => i is not null).Select(i => $"{i.QualifiedItemId}x{i.Stack}"));
+
+    /// <summary>Hold each stack and click the factory's input door with it, the way the player loads it.</summary>
+    private void Load(Building factory, params (string Id, int Count)[] stacks)
+    {
+        Chest input = factory.GetBuildingChest("Input")!;
+        foreach ((string id, int count) in stacks)
+        {
+            this.HoldItem(id, count);
+            bool handled = this.ClickBuildingTile(factory, 2, 3);
+            this.Monitor.Log($"loaded {id}x{count}: handled={handled} chestItems={Contents(input)}", LogLevel.Info);
+            CloseOverlays();
+        }
+    }
+
+    private void RunModDayStarted()
+    {
+        IModInfo info = this.Helper.ModRegistry.Get("cjber.IndustrialFarmBuildings") ?? throw new InvalidOperationException("mod not loaded");
+        object mod = info.GetType().GetProperty("Mod")?.GetValue(info) ?? throw new InvalidOperationException("mod instance missing");
+        MethodInfo handler = mod.GetType().GetMethod("OnDayStarted", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?? throw new InvalidOperationException("OnDayStarted missing");
+        handler.Invoke(mod, new object?[] { null, null });
+    }
+
+    /// <summary>Leave the next night's work in the input chest so the windows glow and the chimney smokes.</summary>
+    private void LoadForTheNight()
+    {
+        StockBackpack();
+        this.Load(this.Factory, ("(O)380", 25), ("(O)335", 8), ("(O)382", 4));
+        Game1.player.CurrentToolIndex = 0;
+        Game1.player.showNotCarrying();
+    }
+
+    /// <summary>Set the clock; the game recomputes the light every frame and the mod relights the windows on the change.</summary>
+    private void SetTime(int time)
+    {
+        Game1.timeOfDay = time;
+        Game1.gameTimeInterval = 0;
+    }
+
+    /// <summary>Frame the factory and smokestack from the road: close on both, or wider with the crop beds and trees.</summary>
+    private void FrameFactory(bool towardsStack)
+    {
+        CloseOverlays();
+        ClearHudMessages();
+        Building factory = this.Factory;
+        int baseY = (factory.tileY.Value + factory.tilesHigh.Value) * 64;
+        float centreTiles = towardsStack ? factory.tileX.Value + 4.5f : factory.tileX.Value + 2f;
+        int left = (int)(centreTiles * 64 - Game1.viewport.Width / 2.0);
+        int top = baseY + (towardsStack ? 150 : 250) - Game1.viewport.Height;
+        Game1.viewportFreeze = true;
+        Game1.viewport.Location = new xTile.Dimensions.Location(left, top);
+        this.Monitor.Log($"framed factory viewport {left},{top} size={Game1.viewport.Width}x{Game1.viewport.Height} time={Game1.timeOfDay}", LogLevel.Info);
+    }
+
+    private void CheckWindowsLit()
+    {
+        int lit = Game1.currentLightSources.Keys.Count(id => id.StartsWith(FactoryId + "_", StringComparison.Ordinal));
+        this.Monitor.Log($"factory window lights={lit}", LogLevel.Info);
+        if (lit != 4)
+            throw new InvalidOperationException($"expected 4 lit factory windows after dark, found {lit}");
+    }
+
+    /// <summary>Click the factory wall: the mod explains the smokestack's boost and what waits in the input chest.</summary>
+    private void ShowFactoryInfo()
+    {
+        Building factory = this.Factory;
+        Game1.viewportFreeze = true;
+        Game1.viewport.Location = new xTile.Dimensions.Location(
+            (int)((factory.tileX.Value + 4) * 64 - Game1.viewport.Width / 2.0),
+            (factory.tileY.Value + factory.tilesHigh.Value) * 64 + 300 - Game1.viewport.Height);
+        bool handled = this.ClickBuildingTile(factory, 1, 2);
+        Game1.player.Position = new Vector2((factory.tileX.Value + 1) * 64, (factory.tileY.Value + factory.tilesHigh.Value) * 64 - (Game1.player.Sprite.getHeight() - 32) + 16);
+        Game1.player.faceDirection(0);
+        string text = (Game1.activeClickableMenu as DialogueBox)?.getCurrentString() ?? "";
+        this.Monitor.Log($"factory info: handled={handled} text={text}", LogLevel.Info);
+        if (!text.Contains("50") || !text.Contains("Iron Ore"))
+            throw new InvalidOperationException($"factory info dialogue wrong: '{text}'");
     }
 
     /// <summary>Grass cut by the scythe reaches the farm's silos through Farm.tryToAddHay, so the tank must raise that cap.</summary>

@@ -142,11 +142,13 @@ from PIL import Image, ImageStat
 
 shots = Path(sys.argv[1])
 names = [
+    "factory-dusk",
+    "factory-dusk-wide",
+    "factory-output",
+    "factory-info",
     "farm-buildings",
     "winter",
     "robin-build-menu-factory",
-    "robin-build-menu-smokestack",
-    "factory-output",
     "storage-tank",
     "warehouse-interior",
     "gmcm-settings",
@@ -174,9 +176,14 @@ if failed:
     sys.exit(1)
 PY
 
+# Only gallery images ship; the other lead candidate stays in .cache/capture-shots for comparison.
 mkdir -p docs/screenshots
-cp "$SHOTS/farm-buildings.png" "$SHOTS/winter.png" \
-  "$SHOTS/robin-build-menu-factory.png" "$SHOTS/robin-build-menu-smokestack.png" \
-  "$SHOTS/factory-output.png" "$SHOTS/storage-tank.png" "$SHOTS/warehouse-interior.png" "$SHOTS/gmcm-settings.png" docs/screenshots/
-rm -rf "$SHOTS"
+python3 - "$SHOTS" <<'PY'
+import json, shutil, sys
+from pathlib import Path
+
+shots = Path(sys.argv[1])
+for entry in json.loads(Path("docs/store.json").read_text())["gallery"]:
+    shutil.copy(shots / Path(entry["file"]).name, entry["file"])
+PY
 echo "Captured docs/screenshots"
