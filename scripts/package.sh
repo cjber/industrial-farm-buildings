@@ -8,7 +8,7 @@ stage=dist/stage/IndustrialFarmBuildings
 rm -rf dist/stage
 mkdir -p "$stage/assets" "$stage/i18n"
 cp "$out/IndustrialFarmBuildings.dll" IndustrialFarmBuildings/manifest.json "$stage/"
-cp assets/Warehouse.png assets/Factory.png assets/StorageTank.png assets/Smokestack.png "$stage/assets/"
+cp assets/*.png "$stage/assets/"
 cp IndustrialFarmBuildings/i18n/*.json "$stage/i18n/"
 rm -f dist/industrial-farm-buildings.zip
 (cd dist/stage && zip -qr ../industrial-farm-buildings.zip IndustrialFarmBuildings)
