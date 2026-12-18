@@ -1,6 +1,6 @@
 # AGENTS.md
 
-SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) adding four industrial farm buildings through `Data/Buildings`. The factory refines ore through building chests and item conversions, and the storage tank holds hay through `HayCapacity`.
+SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) adding four industrial farm buildings through `Data/Buildings`. The factory's building chests take ore, iron bars and coal (item conversions with `MaxDailyConversions: 0` only validate the input door); the host refines them each `DayStarted` in `ModEntry.RunFactoryNight` from `Core/FactoryRecipes`, and a smokestack within reach doubles the limit. The storage tank holds hay through `HayCapacity`.
 
 ## Commands
 

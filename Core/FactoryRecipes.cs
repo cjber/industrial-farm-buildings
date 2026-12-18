@@ -52,7 +52,7 @@ public static class FactoryRecipes
 
     /// <summary>
     /// Plan one night: each recipe makes as many outputs as the stock covers, up to <paramref name="limit"/>.
-    /// No two recipes share an ingredient, so each line draws on its own stock.
+    /// No two recipes share an input (<c>NoTwoRecipesShareAnIngredient</c> holds this), so each line draws on its own stock.
     /// </summary>
     /// <param name="stock">Items in the input chest, by qualified item ID.</param>
     /// <param name="limit">Most outputs of each recipe tonight.</param>

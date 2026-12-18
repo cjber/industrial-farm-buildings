@@ -1,36 +1,37 @@
 # Industrial Farm Buildings
 
-Industrial Farm Buildings adds four industrial buildings to the Stardew Valley construction menu: a corrugated steel warehouse you can walk into, a red brick factory that refines ore into bars, a steel storage tank that holds hay and a brick smokestack. Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings** to build them, or set `Builder` to `Wizard` to have the Wizard construct them instantly.
+[![CI](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/cjber/industrial-farm-buildings)](https://github.com/cjber/industrial-farm-buildings/releases) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-[![CI](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/cjber/industrial-farm-buildings)](https://github.com/cjber/industrial-farm-buildings/releases)
+Four industrial buildings for your farm. The Brick Factory turns ore into bars and iron bars and coal into steel overnight, a smokestack beside it doubles its output, the Storage Tank holds hay and the Industrial Warehouse gives you a shed floor for machines.
 
-![The four industrial buildings on a spring farm](docs/screenshots/farm-buildings.png)
+![The Brick Factory at dusk with lit windows, chimney smoke and a smokestack beside it](docs/screenshots/factory-dusk.png)
 
-*The Industrial Warehouse, Brick Factory, Storage Tank and Smokestack standing on a spring farm among crops, trees and a stone road.*
+*The Brick Factory at dusk with its windows lit and its chimney smoking while ore waits inside, a smokestack beside it and a crate of finished bars by the output door.*
 
-## Prerequisites
+## Refine ore and make steel
 
-- Stardew Valley 1.6.15
-- [SMAPI](https://smapi.io) 4.5.2 or later
+The Brick Factory has two doors. Load the input chest at the left door and collect bars from the output chest at the right door the next morning:
 
-## Install
+- 5 copper, iron, gold or iridium ore make 1 bar of that metal, with no coal.
+- 2 Iron Bars and 1 Coal make 1 Steel Bar, a new bar that sells for 400g and that Clint loves as a gift.
 
-1. Download `industrial-farm-buildings.zip` from the releases page.
-2. Unzip it into your `Stardew Valley/Mods` folder, so you have `Mods/IndustrialFarmBuildings/manifest.json`.
-3. Launch the game through SMAPI.
+The factory makes up to 25 of each bar a night, and whatever it cannot use waits for the next night. It refuses anything else. While the input chest holds anything, the windows glow and the chimney smokes, and after dark the windows light the ground in front. When bars are waiting, a crate of them sits by the output door.
 
-## Usage
+![The factory's output chest holding copper, iron, gold, iridium and steel bars](docs/screenshots/factory-output.png)
 
-Visit Robin at the Carpenter's Shop, choose **Construct Farm Buildings** and scroll to the new buildings:
+*The output chest the morning after: 30 copper, 6 iron, 4 gold and 2 iridium bars, and 10 Steel Bars made from iron bars and coal.*
 
-![Robin's construction menu showing the Brick Factory](docs/screenshots/robin-build-menu-factory.png)
+## Power it with a smokestack
 
-*Robin's construction menu showing the Brick Factory at 20,000g, built in 2 days from 400 Stone, 50 Clay and 20 Iron Bar.*
+Build a Smokestack within 2 tiles of a Brick Factory and the factory makes twice as many bars each night. Click the factory wall to see its nightly limit and what waits in its input chest, and click a smokestack to see whether it is powering a factory.
 
-![Robin's construction menu showing the Smokestack](docs/screenshots/robin-build-menu-smokestack.png)
+![The factory's status dialogue explaining the smokestack's boost](docs/screenshots/factory-info.png)
 
-*Robin's construction menu showing the Smokestack at 4,000g, built in 2 days from 200 Stone, 40 Clay and 10 Hardwood.*
+*Click the factory wall to see its nightly limit, doubled by the smokestack beside it, and what waits in the input chest.*
+
+## Four industrial buildings
+
+Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings**, or set `Builder` to `Wizard` to have the Wizard build them instantly. The sprites are original pixel art.
 
 | Building | Footprint | Cost | Materials |
 | --- | --- | --- | --- |
@@ -39,45 +40,45 @@ Visit Robin at the Carpenter's Shop, choose **Construct Farm Buildings** and scr
 | Storage Tank | 3x3 | 6,000g | 15 Iron Bar, 100 Stone |
 | Smokestack | 2x2 | 4,000g | 200 Stone, 40 Clay, 10 Hardwood |
 
-The warehouse's roller door opens into a Big Shed interior, so you can use it for chests and machines. The smokestack is decorative; the factory chimney and smokestack puff animated smoke. The sprites are original pixel art, with snow on the roofs in winter.
+![The four industrial buildings on a spring farm in the early evening](docs/screenshots/farm-buildings.png)
 
-### Brick Factory
+*The Industrial Warehouse, Brick Factory, Smokestack and Storage Tank on a spring farm in the early evening, among crops, trees and a stone road.*
 
-The factory has two doors. Click the left door to open its input chest and the right door to open its output chest. Put copper, iron, gold or iridium ore in the input chest: every five ore of one kind become one bar of that metal overnight, with no coal. The factory makes up to 25 bars of each metal per night (`FactoryDailyLimit`), and leftover ore waits for the next night. Anything that is not one of those four ores is refused.
+![Robin's construction menu showing the Brick Factory](docs/screenshots/robin-build-menu-factory.png)
 
-![The factory's output chest holding 8 copper, 6 iron, 4 gold and 2 iridium bars](docs/screenshots/factory-output.png)
+*Robin's construction menu showing the Brick Factory at 20,000g, built in 2 days from 400 Stone, 50 Clay and 20 Iron Bar.*
 
-*The factory's output chest the morning after 40 copper, 30 iron, 20 gold and 10 iridium ore went in: 8 copper, 6 iron, 4 gold and 2 iridium bars.*
+## Store hay in the tank
 
-### Storage Tank
+The Storage Tank holds 480 hay, twice what a silo holds, on top of what your silos hold. Grass you cut fills it, and your feed hoppers draw from it like a silo. Click the tank to see how much hay your farm has stored, or click it while holding hay to add it by hand.
 
-The storage tank holds 480 hay, twice what a silo holds, and adds to the hay your silos already hold. Grass you cut fills it, and the hay is shared with your silos for filling animal feed hoppers. Click the tank to see how much hay your farm has stored, or click it while holding hay to add it by hand. Set `TankHayCapacity` to `0` to make it decorative.
-
-![The dialogue shown when clicking the Storage Tank: 300 of 480 pieces of hay](docs/screenshots/storage-tank.png)
+![The Storage Tank's hay dialogue showing 300 of 480](docs/screenshots/storage-tank.png)
 
 *Click the Storage Tank to see how much hay your farm has stored, here 300 of 480.*
 
-### Warehouse
+## Work inside the warehouse
+
+The warehouse's roller door opens into a Big Shed floor for chests, kegs, furnaces and other machines.
 
 ![Inside the Industrial Warehouse with kegs, furnaces, preserves jars and chests](docs/screenshots/warehouse-interior.png)
 
 *Inside the Industrial Warehouse: kegs, furnaces, preserves jars and chests on the Big Shed floor.*
 
-![The same farm in winter, with snow on the roofs](docs/screenshots/winter.png)
+## Snow in winter
+
+Every building has its own winter sprite with snow on the roofs.
+
+![The industrial buildings in winter with snow on the roofs](docs/screenshots/winter.png)
 
 *The same farm in winter, with snow on the roofs.*
 
-Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials. Run `industrial_buildings reload` to reload `config.json` without restarting the game.
+## Settings
 
-## Configuration
-
-With Generic Mod Config Menu installed, you can change these settings in game from the mod's config menu. Changes apply when you save the menu. Without that mod, edit `Mods/IndustrialFarmBuildings/config.json` after the first launch and run `industrial_buildings reload`.
+Change these in game with Generic Mod Config Menu, or edit `Mods/IndustrialFarmBuildings/config.json` after the first launch and run `industrial_buildings reload` in the SMAPI console. Changes apply without restarting, and out of range values are corrected on load.
 
 ![The Industrial Farm Buildings page in Generic Mod Config Menu](docs/screenshots/gmcm-settings.png)
 
-*The top of the Industrial Farm Buildings page in Generic Mod Config Menu, showing Builder set to Robin, Build days 2, Price multiplier 1, Require materials, Winter snow and Animated smoke on, then the Factory and tank section with Tank hay capacity at 480.*
-
-Out of range values in `config.json` are corrected on load and logged to the SMAPI console.
+*The mod's page in Generic Mod Config Menu: builder, build days, price multiplier, materials, winter snow, animated smoke and tank hay capacity.*
 
 | Setting | Default | Effect |
 | --- | --- | --- |
@@ -88,18 +89,24 @@ Out of range values in `config.json` are corrected on load and logged to the SMA
 | `WinterSnow` | `true` | Snow on the roofs in winter. |
 | `AnimatedSmoke` | `true` | Smoke from the factory chimney and smokestack. |
 | `TankHayCapacity` | `480` | Hay the storage tank holds, 0 to 9999. `0` makes it decorative. |
-| `FactoryDailyLimit` | `25` | Bars of each metal the factory refines per night, 1 to 999. |
+| `FactoryDailyLimit` | `25` | Bars of each kind the factory makes per night, 1 to 999. A smokestack within 2 tiles doubles it. |
 | `Buildings` | all `true` | Set a building to `false` to hide it from the menu. Buildings already on the farm stay. |
+
+Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials.
 
 ## Compatibility
 
-Works in single-player and multiplayer; install it on every player's game in multiplayer. In multiplayer the host's config applies to everyone, and farmhands receive it when they join and when the host changes it. Adds new buildings and does not replace vanilla ones, so it works alongside building reskins and other building mods; reskin mods can replace the building textures. The warehouse falls back to the vanilla Shed interior if Big Shed data is missing. Safe to add to an existing save. Demolish industrial buildings before uninstalling so the game does not keep missing buildings. SMAPI checks GitHub releases for updates.
+Requires Stardew Valley 1.6.15 and SMAPI 4.5.2 or later. Works in single-player and multiplayer; install it on every player's game. The host runs the factories each night, and the host's settings apply to everyone. It adds new buildings and replaces no vanilla ones, so it works alongside building reskins and other building mods. Safe to add to an existing save; demolish the industrial buildings before uninstalling.
+
+## Install
+
+1. Install [SMAPI](https://smapi.io).
+2. Download `industrial-farm-buildings.zip` from the releases page and unzip it into your `Stardew Valley/Mods` folder, so you have `Mods/IndustrialFarmBuildings/manifest.json`.
+3. Launch the game through SMAPI.
 
 ## Development
 
-Building names, descriptions, console output and config labels live in `IndustrialFarmBuildings/i18n/default.json`.
-
-Requires the .NET 6 and .NET 8 SDKs and a local Stardew Valley install with SMAPI to build the mod.
+Building names, descriptions, console output and config labels live in `IndustrialFarmBuildings/i18n/default.json`. Building the mod needs the .NET 6 and .NET 8 SDKs and a local Stardew Valley install with SMAPI.
 
 ```sh
 scripts/gate.sh                    # tests, mod build, dist/industrial-farm-buildings.zip
@@ -116,3 +123,11 @@ See [CONTRIBUTING](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) a
 ## License
 
 [MIT](LICENSE). Credits and build dependencies are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/industrial-farm-buildings/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)

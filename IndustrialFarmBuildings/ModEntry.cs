@@ -26,9 +26,9 @@ public sealed class ModEntry : Mod
     private const string SmokestackInfoAction = BuildingCatalog.ModId + "_SmokestackInfo";
     private const int MaxStack = 999;
 
-    private static readonly string FactoryId = BuildingCatalog.IdFor(BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.FactoryKey));
-    private static readonly string SmokestackId = BuildingCatalog.IdFor(BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.SmokestackKey));
     private static readonly BuildingSpec FactorySpec = BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.FactoryKey);
+    private static readonly string FactoryId = BuildingCatalog.IdFor(FactorySpec);
+    private static readonly string SmokestackId = BuildingCatalog.IdFor(BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.SmokestackKey));
 
     private ModConfig config = new();
     private IReadOnlyList<BuildingPlan> plans = new List<BuildingPlan>();
@@ -49,6 +49,11 @@ public sealed class ModEntry : Mod
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
         helper.Events.GameLoop.DayStarted += OnDayStarted;
         helper.Events.GameLoop.TimeChanged += (_, _) => RefreshFactoryLights();
+        helper.Events.Display.MenuChanged += (_, e) =>
+        {
+            if (e.NewMenu is null)
+                RefreshFactoryLights();
+        };
         helper.Events.Player.Warped += (_, e) =>
         {
             if (e.IsLocalPlayer)
@@ -399,7 +404,7 @@ public sealed class ModEntry : Mod
                     FramesPerRow = 1,
                     FrameDuration = 180,
                     SortTileOffset = 0.1f,
-                    // The factory chimney smokes only while it has work; the smokestack always smokes.
+                    // The factory chimney smokes only while its input chest holds anything; the smokestack always smokes.
                     OnlyDrawIfChestHasContents = spec.Key == BuildingCatalog.FactoryKey ? BuildingCatalog.InputChest : null,
                 });
             }
