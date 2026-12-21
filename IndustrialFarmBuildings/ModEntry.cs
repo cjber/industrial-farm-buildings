@@ -74,12 +74,10 @@ public sealed class ModEntry : Mod
     private ModConfig? LoadConfig()
     {
         // SMAPI ReadConfig rewrites every file, including valid and read-only settings.
-        JObject? file;
         ModConfig? raw;
         try
         {
-            file = Helper.Data.ReadJsonFile<JObject>("config.json");
-            raw = file?.ToObject<ModConfig>(new JsonSerializer { ObjectCreationHandling = ObjectCreationHandling.Replace });
+            raw = Helper.Data.ReadJsonFile<ModConfig>("config.json");
         }
         catch (Exception ex) when (ex is JsonException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
         {
@@ -96,10 +94,13 @@ public sealed class ModEntry : Mod
         var corrections = warnings.Where(w => w.Field != nameof(ModConfig.Buildings)).ToArray();
         try
         {
-            if (file is null)
+            if (raw is null)
                 Helper.WriteConfig(normalized);
             else if (corrections.Length > 0)
             {
+                var file = Helper.Data.ReadJsonFile<JObject>("config.json");
+                if (file is null)
+                    return normalized;
                 var values = JObject.FromObject(normalized);
                 foreach (var correction in corrections)
                 {
