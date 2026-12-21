@@ -18,6 +18,8 @@
   "command.state.switched_off": "switched off",
   "command.materials.none": "no materials",
   "command.material": "{{amount}} {{name}}",
+  "command.read_failed": "Could not read building settings. Keeping current values. {{error}}",
+  "command.write_failed": "Could not save building settings. {{error}}",
   "command.reloaded": "Reloaded config.json: {{count}} buildings ready.",
   "command.usage": "Usage: industrial_buildings [list|reload]",
   "gmcm.section.construction": "Construction",

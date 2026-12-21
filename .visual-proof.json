@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "7676f2bb67edde5ea8b0f08f0449a3dd4ae8ae0fbe2f96d4c3d4a095dc6d84b6",
+  "input_digest": "a225172e7008368b4a3d76618e18878ace996621d99d41da1b47029a2b7cac92",
   "digest_scheme": 3,
-  "source_commit": "7a4b7465d4d214b7598525da6e56ce801eba8ecc",
+  "source_commit": "912adaf9ca62ea6e9dda791d6020fa9f7857a512",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T19:57:17Z"
+    "finished_at": "2026-12-21T15:18:16Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T20:01:14Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-21T15:18:30Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every README section is shown: steel and bars in the output chest, smokestack power in the info dialogue and lead, the four buildings, hay tank, warehouse interior, winter, Robin's menu and settings."
+      "note": "The gallery shows the factory controls and output, warehouse, tank, smokestack, winter art and construction menu."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/factory-dusk.png",
       "kind": "capture",
-      "sha256": "8a7aa69f62f58f9fac814f51f2fae3cd2baabe37bec355e61334347676f09bbf",
+      "sha256": "52b5799dc6ec84b2fdf49708543edaf804a79b549ce4bd1f768576d45be202e3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lead, picked over the wider factory-dusk-wide candidate: the brick factory and its smokestack at dusk, arched windows glowing and lighting the path, chimney smoke, the bar crate by the output door; warehouse and tank frame the sides."
+      "note": "The lit furnace windows and smoke stand out at dusk"
     },
     {
       "path": "docs/screenshots/factory-info.png",
       "kind": "capture",
-      "sha256": "d48e11c30ef11c81bf2b236a8d87c44d12da909428bd44bdeb7d172972f5233c",
+      "sha256": "79fd4281c78684f2c2d16eda7f2a02678e754bb51623bbe5d0b01b096788cebb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Clicking the factory: the full dialogue says the smokestack doubles it to 50 a night and lists the input chest (28 Coal, 25 Iron Ore, 8 Iron Bar); the whole row of buildings in daylight behind."
+      "note": "The dialogue explains the linked chimney and input stock"
     },
     {
       "path": "docs/screenshots/factory-output.png",
       "kind": "capture",
-      "sha256": "cd61d38e152e81a46d53d6daa85a2b197f4a0146c4ec05be48bd60f381918b9d",
+      "sha256": "c4799eb024b17d142c1885fcdc6a708efed66495c62c1de5720620405a703eb0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The factory's output chest after a powered night: 30 copper, 6 iron, 4 gold, 2 iridium and 10 Steel Bars above the player inventory, the working factory beside it."
+      "note": "The open chest shows the finished metal bars"
     },
     {
       "path": "docs/screenshots/farm-buildings.png",
       "kind": "capture",
-      "sha256": "073b6deab60df054f971dc9940a1feeb92ecbc37f67f3ab23171d56ab83ed642",
+      "sha256": "38b6d32c0aaa0c4513ea64c4086eec2db1c62a59195914b44dd50c42bf41cc86",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All four buildings in a row on the farm in late afternoon light, factory windows glowing, both chimneys smoking."
+      "note": "The four buildings line up with the farmer for scale"
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "6036e44efe863ebde0bb00344a9dfea1dbc6bc4699701b4a8ebce0d8834e8326",
+      "sha256": "0fb21bceb410b7bfd23ba89e8cd5523c134fca30f23a747be5e94ca7fdef3314",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Generic Mod Config Menu page for the mod: construction options and the tank hay capacity."
+      "note": "The settings fit the panel and the sliders are legible"
     },
     {
       "path": "docs/screenshots/robin-build-menu-factory.png",
       "kind": "capture",
-      "sha256": "48aa75645d0555ebd2a923fdc71acf5ec82e87f87678b9af5e205818c0d3379b",
+      "sha256": "e86bfc75063c17de9affa96aced09474189173acc3111441222b9bfe85fbca6b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Robin's build menu for the Brick Factory with its new description, cost, materials all available and the 2 day build time."
+      "note": "The menu shows both doors, materials and cost"
     },
     {
       "path": "docs/screenshots/storage-tank.png",
       "kind": "capture",
-      "sha256": "f94b3c7a43f74ea94e777337ad7ebe98acc3d7e060ad344ca5b1123bcfdda1b9",
+      "sha256": "96b30ce7a0ada231cd2ab86c10f08fc05c820b1eb1268dddf8d378485a060465",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Close view of the storage tank with its hay readout, Pieces of Hay 300/480, the player beside it."
+      "note": "The hay count is clear beside the tank"
     },
     {
       "path": "docs/screenshots/warehouse-interior.png",
       "kind": "capture",
-      "sha256": "08b7f51d3729a0846e20fbc101c2539802bc6ddb666ea0878804c0336fa61146",
+      "sha256": "5277c7056c5a77e2de6cb38ad2f7aeafe5d79d13a2bc725b399eee90b27a543c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Inside the warehouse: kegs, furnaces, preserves jars and chests working, with ready products shown."
+      "note": "The shed floor shows working kegs and chests"
     },
     {
       "path": "docs/screenshots/winter.png",
       "kind": "capture",
-      "sha256": "125f02413361350f46c64f99e566e29e41ffdce02c24ad4f1830f2842ac11801",
+      "sha256": "159b87e26a02a88ca000bcb2f3196a8b151857ed0f54bc3a0dfd74940b7b66f9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,7 +160,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The same row in winter: snow on roofs and the tank, lit factory windows against the snow."
+      "note": "The seasonal roofs are visible against the snow"
     },
     {
       "path": "media/icon-400.png",
@@ -169,7 +169,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Hand-placed 40x40 pixel brick factory with sawtooth roof, chimney smoke and arched windows, drawn from the mod's own factory sprite, readable at small size on a flat green ground."
+      "note": "The pixel art silhouette reads clearly at thumbnail size"
     }
   ]
 }

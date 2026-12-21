@@ -6,6 +6,8 @@ using IndustrialFarmBuildings.Core;
 using IndustrialFarmBuildings.Integrations;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -36,7 +38,7 @@ public sealed class ModEntry : Mod
 
     public override void Entry(IModHelper helper)
     {
-        config = LoadConfig();
+        config = LoadConfig() ?? config;
         plans = BuildingCatalog.Plan(config);
         helper.Events.Content.AssetRequested += OnAssetRequested;
         helper.Events.Content.LocaleChanged += (_, _) =>
@@ -69,12 +71,52 @@ public sealed class ModEntry : Mod
     private string GetText(string key, object? tokens = null) =>
         tokens is null ? Helper.Translation.Get(key) : Helper.Translation.Get(key, tokens);
 
-    private ModConfig LoadConfig()
+    private ModConfig? LoadConfig()
     {
-        ModConfig raw = Helper.ReadConfig<ModConfig>();
-        foreach (ConfigWarning warning in ConfigRules.Warnings(raw))
+        // SMAPI ReadConfig rewrites every file, including valid and read-only settings.
+        ModConfig? raw;
+        try
+        {
+            raw = Helper.Data.ReadJsonFile<ModConfig>("config.json");
+        }
+        catch (Exception ex) when (ex is JsonException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            Monitor.Log(GetText("command.read_failed", new { error = ex.Message }), LogLevel.Warn);
+            return null;
+        }
+
+        ModConfig normalized = ConfigRules.Normalize(raw);
+        var warnings = ConfigRules.Warnings(raw);
+        foreach (ConfigWarning warning in warnings)
             Monitor.Log($"Config {warning.Field}: {warning.Problem}", LogLevel.Warn);
-        return ConfigRules.Normalize(raw);
+
+        // Unknown building keys may belong to another version. Only repair invalid scalar fields.
+        var corrections = warnings.Where(w => w.Field != nameof(ModConfig.Buildings)).ToArray();
+        try
+        {
+            if (raw is null)
+                Helper.WriteConfig(normalized);
+            else if (corrections.Length > 0)
+            {
+                var file = Helper.Data.ReadJsonFile<JObject>("config.json");
+                if (file is null)
+                    return normalized;
+                var values = JObject.FromObject(normalized);
+                foreach (var correction in corrections)
+                {
+                    // JSON settings bind case-insensitively, with the last occurrence taking effect.
+                    var field = file.Properties().LastOrDefault(p =>
+                        p.Name.Equals(correction.Field, StringComparison.OrdinalIgnoreCase));
+                    file[field?.Name ?? correction.Field] = values[correction.Field];
+                }
+                Helper.WriteConfig(file);
+            }
+        }
+        catch (Exception ex) when (ex is JsonException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            Monitor.Log(GetText("command.write_failed", new { error = ex.Message }), LogLevel.Warn);
+        }
+        return normalized;
     }
 
     private void ApplyConfig(ModConfig newConfig, bool write)
@@ -150,8 +192,9 @@ public sealed class ModEntry : Mod
                 LogPlans();
                 break;
             case "reload":
-                config = LoadConfig();
-                ApplyConfig(config, write: false);
+                if (LoadConfig() is not ModConfig loaded)
+                    break;
+                ApplyConfig(loaded, write: false);
                 Monitor.Log(GetText("command.reloaded", new { count = plans.Count }), LogLevel.Info);
                 break;
             default:

@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The game saves corrected prices, build times, builder names, storage capacities and factory limits when it loads your settings.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added
