@@ -6,6 +6,7 @@ using IndustrialFarmBuildings.Core;
 using IndustrialFarmBuildings.Integrations;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -71,21 +72,29 @@ public sealed class ModEntry : Mod
 
     private ModConfig LoadConfig()
     {
-        ModConfig raw = Helper.ReadConfig<ModConfig>();
+        // SMAPI ReadConfig rewrites every file, including valid and read-only settings.
+        JObject? file = Helper.Data.ReadJsonFile<JObject>("config.json");
+        ModConfig raw = file?.ToObject<ModConfig>() ?? new ModConfig();
         foreach (ConfigWarning warning in ConfigRules.Warnings(raw))
             Monitor.Log($"Config {warning.Field}: {warning.Problem}", LogLevel.Warn);
         ModConfig normalized = ConfigRules.Normalize(raw);
-        if (raw.PriceMultiplier != normalized.PriceMultiplier)
+        if (file is null || raw.PriceMultiplier != normalized.PriceMultiplier)
         {
-            // Persist only this correction. Normalisation also drops unknown building keys.
-            raw.PriceMultiplier = normalized.PriceMultiplier;
             try
             {
-                Helper.WriteConfig(raw);
+                if (file is null)
+                    Helper.WriteConfig(raw);
+                else
+                {
+                    // Leave unrelated keys intact, including fields from newer versions.
+                    file.Property(nameof(ModConfig.PriceMultiplier), StringComparison.OrdinalIgnoreCase)!.Value =
+                        normalized.PriceMultiplier;
+                    Helper.WriteConfig(file);
+                }
             }
             catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
             {
-                Monitor.Log($"Could not save the corrected PriceMultiplier: {ex.Message}", LogLevel.Warn);
+                Monitor.Log($"Could not save building settings: {ex.Message}", LogLevel.Warn);
             }
         }
         return normalized;
