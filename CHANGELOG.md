@@ -17,7 +17,7 @@ All notable changes to this project are documented here. The format follows
 - The Brick Factory refines ore: put copper, iron, gold or iridium ore in the input chest at its left door and collect bars from the output chest at its right door the next morning. Five ore make one bar, with no coal, up to 25 bars of each metal per night.
 - The Storage Tank holds 480 hay, twice what a silo holds. Click it to see how much hay your farm has stored, or click it while holding hay to add it by hand.
 - Steel Bar: load 2 Iron Bars and 1 Coal into the Brick Factory for each Steel Bar, a new 400g bar that Clint loves as a gift.
-- A Smokestack within 2 tiles of a Brick Factory doubles what the factory makes each night. Click the factory to see its nightly limit and what waits inside, or a smokestack to see whether it powers one.
+- A Smokestack within 2 tiles of a Brick Factory doubles the factory's nightly limit for each bar type, from 25 to 50 by default. Click the factory to see its nightly limit and what waits inside, or a smokestack to see whether it powers one.
 - The factory's windows glow and its chimney smokes while its input chest holds anything, its windows light the ground after dark, and a crate of bars sits by the output door while bars wait.
 - `FactoryDailyLimit` and `TankHayCapacity` settings, in the config menu and in `config.json`, synced to farmhands in multiplayer.
 

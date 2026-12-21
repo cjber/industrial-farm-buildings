@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "a225172e7008368b4a3d76618e18878ace996621d99d41da1b47029a2b7cac92",
+  "input_digest": "eb61d4b9b9e9d304de9ade85e3465882ec133d57d624635899244381c69f002f",
   "digest_scheme": 3,
-  "source_commit": "912adaf9ca62ea6e9dda791d6020fa9f7857a512",
+  "source_commit": "ef6764f2b405808b05ff90f75ffbe1b7e9e36e0c",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T15:18:16Z"
+    "finished_at": "2026-12-21T18:38:27Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-21T15:18:30Z",
+    "reviewed_at": "2026-12-21T18:42:02Z",
     "coverage": {
       "verdict": "pass",
       "note": "The gallery shows the factory controls and output, warehouse, tank, smokestack, winter art and construction menu."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/factory-dusk.png",
       "kind": "capture",
-      "sha256": "52b5799dc6ec84b2fdf49708543edaf804a79b549ce4bd1f768576d45be202e3",
+      "sha256": "ba60c838b65ea0c9087cc08298638bb3f3705bfa0e94cf5442a824ebe219af52",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/factory-info.png",
       "kind": "capture",
-      "sha256": "79fd4281c78684f2c2d16eda7f2a02678e754bb51623bbe5d0b01b096788cebb",
+      "sha256": "ed903aeb098bd15a4700d94b61f14f9d4b495ccaaf8d88bb21979652394c2733",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The dialogue explains the linked chimney and input stock"
+      "note": "The powered factory shows its limit of 50 for each bar and lists the materials in the chest."
     },
     {
       "path": "docs/screenshots/factory-output.png",
       "kind": "capture",
-      "sha256": "c4799eb024b17d142c1885fcdc6a708efed66495c62c1de5720620405a703eb0",
+      "sha256": "0de92bc5f00a7abab2d1592957d382a557370ada6d355140d8882acbda15137f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/farm-buildings.png",
       "kind": "capture",
-      "sha256": "38b6d32c0aaa0c4513ea64c4086eec2db1c62a59195914b44dd50c42bf41cc86",
+      "sha256": "318c00107e94a5fa402b3c0c61bf6e48cc91ca5496022a41a178feda91f8baf2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "0fb21bceb410b7bfd23ba89e8cd5523c134fca30f23a747be5e94ca7fdef3314",
+      "sha256": "b34ab2483d6be6ab72da3a1163fa48a683ce985b9936c7d6a04040caabe4f9e5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/robin-build-menu-factory.png",
       "kind": "capture",
-      "sha256": "e86bfc75063c17de9affa96aced09474189173acc3111441222b9bfe85fbca6b",
+      "sha256": "cf5f013139e02c64be688a07091b711f83b7057f2b0d7312427c54e3b0f6963f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/storage-tank.png",
       "kind": "capture",
-      "sha256": "96b30ce7a0ada231cd2ab86c10f08fc05c820b1eb1268dddf8d378485a060465",
+      "sha256": "a83738db92633a726fc84ab42695defa3d2da04a197b54d187c31efb2da1c396",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/warehouse-interior.png",
       "kind": "capture",
-      "sha256": "5277c7056c5a77e2de6cb38ad2f7aeafe5d79d13a2bc725b399eee90b27a543c",
+      "sha256": "fe9a3d3e7810daaa9bf81a9e83d93970c19bea27278786e9970c5502a95f0275",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -149,7 +149,7 @@
     {
       "path": "docs/screenshots/winter.png",
       "kind": "capture",
-      "sha256": "159b87e26a02a88ca000bcb2f3196a8b151857ed0f54bc3a0dfd74940b7b66f9",
+      "sha256": "dc56f98370cc15e476d69ae7fbe757e329340294a972951e6f605e4117f67674",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
