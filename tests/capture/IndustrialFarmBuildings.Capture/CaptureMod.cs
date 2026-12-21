@@ -42,8 +42,10 @@ public sealed class CaptureMod : Mod
     {
         helper.Events.GameLoop.SaveLoaded += (_, _) =>
         {
-            // Screenshots grab the whole 1600x900 screen; capture.sh can resize the window before the game is ready.
+            // A fresh profile starts fullscreen, which ignores window resizes and keeps a 1280px back buffer.
+            Game1.options.setWindowedOption("Windowed");
             Game1.game1.SetWindowSize(1600, 900);
+            Game1.game1.Window.Position = Microsoft.Xna.Framework.Point.Zero;
             this.saveLoaded = true;
             this.step = 0;
             this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(5);
