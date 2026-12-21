@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "eb61d4b9b9e9d304de9ade85e3465882ec133d57d624635899244381c69f002f",
+  "input_digest": "2cdff96e4190f99d0d069e1f62a135d63f1cceaeb919876306275b04c859156f",
   "digest_scheme": 3,
-  "source_commit": "ef6764f2b405808b05ff90f75ffbe1b7e9e36e0c",
+  "source_commit": "1f30878253014d84eeb09cb3a331e0bc46c69c5c",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T18:38:27Z"
+    "finished_at": "2026-12-21T21:57:55Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-21T18:42:02Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-21T21:58:09Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery shows the factory controls and output, warehouse, tank, smokestack, winter art and construction menu."
+      "note": "The gallery shows the factory controls and output, warehouse, tank, smokestack, winter art, settings and construction menu."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/factory-dusk.png",
       "kind": "capture",
-      "sha256": "ba60c838b65ea0c9087cc08298638bb3f3705bfa0e94cf5442a824ebe219af52",
+      "sha256": "cbfbc9b63a25a71b32ca2c7432ddc37f9c311275d87fae492e51a0b1320e594f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -30,14 +30,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The lit furnace windows and smoke stand out at dusk"
+      "note": "Lead: lit factory and smokestacks at dusk fill the middle, one of two dusk candidates"
     },
     {
       "path": "docs/screenshots/factory-info.png",
       "kind": "capture",
-      "sha256": "ed903aeb098bd15a4700d94b61f14f9d4b495ccaaf8d88bb21979652394c2733",
+      "sha256": "4ae7dad1db77bf1599c009ab3dfb05b301b074f38cf758f7b1ad1e1d9828169e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -46,14 +47,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The powered factory shows its limit of 50 for each bar and lists the materials in the chest."
+      "note": "Full dialogue with the 50 bar limit and the input chest contents"
     },
     {
       "path": "docs/screenshots/factory-output.png",
       "kind": "capture",
-      "sha256": "0de92bc5f00a7abab2d1592957d382a557370ada6d355140d8882acbda15137f",
+      "sha256": "f4b2043beb20ffe8518287415b4f13e9f69214cbf7385163de462f6e897a397a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -62,14 +64,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The open chest shows the finished metal bars"
+      "note": "Open output chest with the finished bars"
     },
     {
       "path": "docs/screenshots/farm-buildings.png",
       "kind": "capture",
-      "sha256": "318c00107e94a5fa402b3c0c61bf6e48cc91ca5496022a41a178feda91f8baf2",
+      "sha256": "e846b1173e32b5ce656969e8c19482e20cb23a01ba2d6ced13e9781c339418db",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -78,14 +81,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The four buildings line up with the farmer for scale"
+      "note": "Warehouse, factory, smokestack and tank with the farmer for scale"
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "b34ab2483d6be6ab72da3a1163fa48a683ce985b9936c7d6a04040caabe4f9e5",
+      "sha256": "2f0ace257985ecb02b21c7be0b342af9808eedd8f9260c99274b18ceba76724d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -94,14 +98,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The settings fit the panel and the sliders are legible"
+      "note": "Settings aligned and fully legible inside the panel"
     },
     {
       "path": "docs/screenshots/robin-build-menu-factory.png",
       "kind": "capture",
-      "sha256": "cf5f013139e02c64be688a07091b711f83b7057f2b0d7312427c54e3b0f6963f",
+      "sha256": "c55aabccab5649424e4d3db321c37f06ba03865f0373c0bb32da7ac7aea4b4ea",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -110,14 +115,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The menu shows both doors, materials and cost"
+      "note": "Build menu shows door use, cost and materials"
     },
     {
       "path": "docs/screenshots/storage-tank.png",
       "kind": "capture",
-      "sha256": "a83738db92633a726fc84ab42695defa3d2da04a197b54d187c31efb2da1c396",
+      "sha256": "74cde65cca3f35a9d93b7a1ab9e7dd467d5c9d9087a35e6296824a1283d6305c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -126,14 +132,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The hay count is clear beside the tank"
+      "note": "Hay count 300/480 readable below the tank"
     },
     {
       "path": "docs/screenshots/warehouse-interior.png",
       "kind": "capture",
-      "sha256": "fe9a3d3e7810daaa9bf81a9e83d93970c19bea27278786e9970c5502a95f0275",
+      "sha256": "1d569178e677cec6d6ff4de3f0878311010f0bd7a040da755eda2422a6c20e0e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -142,14 +149,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The shed floor shows working kegs and chests"
+      "note": "Shed floor with working kegs, furnaces, preserve jars and chests"
     },
     {
       "path": "docs/screenshots/winter.png",
       "kind": "capture",
-      "sha256": "dc56f98370cc15e476d69ae7fbe757e329340294a972951e6f605e4117f67674",
+      "sha256": "67621b060d3f575719fb02d75bb176357022e3c7b1c30fe0443760023235f6e0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -158,9 +166,10 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The seasonal roofs are visible against the snow"
+      "note": "Snow on the roofs and smokestack against winter ground"
     },
     {
       "path": "media/icon-400.png",
@@ -169,7 +178,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The pixel art silhouette reads clearly at thumbnail size"
+      "note": "Clean pixel factory silhouette on a plain background"
     }
   ]
 }

@@ -143,7 +143,6 @@ from PIL import Image, ImageStat
 shots = Path(sys.argv[1])
 names = [
     "factory-dusk",
-    "factory-dusk-wide",
     "factory-output",
     "factory-info",
     "farm-buildings",
