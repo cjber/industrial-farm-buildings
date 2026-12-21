@@ -8,3 +8,9 @@ Build and runtime dependencies (not redistributed):
 - [Pathoschild.Stardew.ModBuildConfig](https://github.com/Pathoschild/SMAPI.ModBuildConfig), MIT licence, build only.
 
 No peon.gg request link was recorded for this mod.
+
+## Player requests
+
+Built from the following peon.gg player requests:
+
+- [Add industrial style farm buildings](https://peon.gg/requests/174) (peon.gg #174)
