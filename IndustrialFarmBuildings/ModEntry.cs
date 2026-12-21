@@ -6,6 +6,7 @@ using IndustrialFarmBuildings.Core;
 using IndustrialFarmBuildings.Integrations;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
@@ -73,29 +74,46 @@ public sealed class ModEntry : Mod
     private ModConfig LoadConfig()
     {
         // SMAPI ReadConfig rewrites every file, including valid and read-only settings.
-        JObject? file = Helper.Data.ReadJsonFile<JObject>("config.json");
-        ModConfig raw = file?.ToObject<ModConfig>() ?? new ModConfig();
-        foreach (ConfigWarning warning in ConfigRules.Warnings(raw))
-            Monitor.Log($"Config {warning.Field}: {warning.Problem}", LogLevel.Warn);
-        ModConfig normalized = ConfigRules.Normalize(raw);
-        if (file is null || raw.PriceMultiplier != normalized.PriceMultiplier)
+        JObject? file;
+        ModConfig? raw;
+        try
         {
-            try
+            file = Helper.Data.ReadJsonFile<JObject>("config.json");
+            raw = file?.ToObject<ModConfig>(new JsonSerializer { ObjectCreationHandling = ObjectCreationHandling.Replace });
+        }
+        catch (Exception ex) when (ex is JsonException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            Monitor.Log($"Could not read building settings. Keeping current values. {ex.Message}", LogLevel.Warn);
+            return config;
+        }
+
+        ModConfig normalized = ConfigRules.Normalize(raw);
+        var warnings = ConfigRules.Warnings(raw);
+        foreach (ConfigWarning warning in warnings)
+            Monitor.Log($"Config {warning.Field}: {warning.Problem}", LogLevel.Warn);
+
+        // Unknown building keys may belong to another version. Only repair invalid scalar fields.
+        var corrections = warnings.Where(w => w.Field != nameof(ModConfig.Buildings)).ToArray();
+        try
+        {
+            if (file is null)
+                Helper.WriteConfig(normalized);
+            else if (corrections.Length > 0)
             {
-                if (file is null)
-                    Helper.WriteConfig(raw);
-                else
+                var values = JObject.FromObject(normalized);
+                foreach (var correction in corrections)
                 {
-                    // Leave unrelated keys intact, including fields from newer versions.
-                    file.Property(nameof(ModConfig.PriceMultiplier), StringComparison.OrdinalIgnoreCase)!.Value =
-                        normalized.PriceMultiplier;
-                    Helper.WriteConfig(file);
+                    // JSON settings bind case-insensitively, with the last occurrence taking effect.
+                    var field = file.Properties().LastOrDefault(p =>
+                        p.Name.Equals(correction.Field, StringComparison.OrdinalIgnoreCase));
+                    file[field?.Name ?? correction.Field] = values[correction.Field];
                 }
+                Helper.WriteConfig(file);
             }
-            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
-            {
-                Monitor.Log($"Could not save building settings: {ex.Message}", LogLevel.Warn);
-            }
+        }
+        catch (Exception ex) when (ex is JsonException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            Monitor.Log($"Could not save building settings: {ex.Message}", LogLevel.Warn);
         }
         return normalized;
     }
