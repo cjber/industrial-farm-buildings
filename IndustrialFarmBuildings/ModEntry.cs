@@ -38,7 +38,7 @@ public sealed class ModEntry : Mod
 
     public override void Entry(IModHelper helper)
     {
-        config = LoadConfig();
+        config = LoadConfig() ?? config;
         plans = BuildingCatalog.Plan(config);
         helper.Events.Content.AssetRequested += OnAssetRequested;
         helper.Events.Content.LocaleChanged += (_, _) =>
@@ -71,7 +71,7 @@ public sealed class ModEntry : Mod
     private string GetText(string key, object? tokens = null) =>
         tokens is null ? Helper.Translation.Get(key) : Helper.Translation.Get(key, tokens);
 
-    private ModConfig LoadConfig()
+    private ModConfig? LoadConfig()
     {
         // SMAPI ReadConfig rewrites every file, including valid and read-only settings.
         JObject? file;
@@ -83,8 +83,8 @@ public sealed class ModEntry : Mod
         }
         catch (Exception ex) when (ex is JsonException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            Monitor.Log($"Could not read building settings. Keeping current values. {ex.Message}", LogLevel.Warn);
-            return config;
+            Monitor.Log(GetText("command.read_failed", new { error = ex.Message }), LogLevel.Warn);
+            return null;
         }
 
         ModConfig normalized = ConfigRules.Normalize(raw);
@@ -113,7 +113,7 @@ public sealed class ModEntry : Mod
         }
         catch (Exception ex) when (ex is JsonException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            Monitor.Log($"Could not save building settings: {ex.Message}", LogLevel.Warn);
+            Monitor.Log(GetText("command.write_failed", new { error = ex.Message }), LogLevel.Warn);
         }
         return normalized;
     }
@@ -191,8 +191,9 @@ public sealed class ModEntry : Mod
                 LogPlans();
                 break;
             case "reload":
-                config = LoadConfig();
-                ApplyConfig(config, write: false);
+                if (LoadConfig() is not ModConfig loaded)
+                    break;
+                ApplyConfig(loaded, write: false);
                 Monitor.Log(GetText("command.reloaded", new { count = plans.Count }), LogLevel.Info);
                 break;
             default:
