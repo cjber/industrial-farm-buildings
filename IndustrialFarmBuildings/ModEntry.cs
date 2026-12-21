@@ -74,7 +74,21 @@ public sealed class ModEntry : Mod
         ModConfig raw = Helper.ReadConfig<ModConfig>();
         foreach (ConfigWarning warning in ConfigRules.Warnings(raw))
             Monitor.Log($"Config {warning.Field}: {warning.Problem}", LogLevel.Warn);
-        return ConfigRules.Normalize(raw);
+        ModConfig normalized = ConfigRules.Normalize(raw);
+        if (raw.PriceMultiplier != normalized.PriceMultiplier)
+        {
+            // Persist only this correction. Normalisation also drops unknown building keys.
+            raw.PriceMultiplier = normalized.PriceMultiplier;
+            try
+            {
+                Helper.WriteConfig(raw);
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+            {
+                Monitor.Log($"Could not save the corrected PriceMultiplier: {ex.Message}", LogLevel.Warn);
+            }
+        }
+        return normalized;
     }
 
     private void ApplyConfig(ModConfig newConfig, bool write)

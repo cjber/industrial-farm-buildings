@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrected building price multipliers now stay fixed after reloading the settings or restarting the game.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added
