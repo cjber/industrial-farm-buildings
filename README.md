@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/industrial-farm-buildings/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/cjber/industrial-farm-buildings)](https://github.com/cjber/industrial-farm-buildings/releases) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-Four industrial buildings for your farm. The Brick Factory turns ore into bars and iron bars and coal into steel overnight, a smokestack beside it doubles its output, the Storage Tank holds hay and the Industrial Warehouse gives you a shed floor for machines.
+The Brick Factory turns ore into bars and iron bars and coal into steel overnight. A nearby Smokestack doubles the nightly limit for each bar type. The Storage Tank holds hay and the Industrial Warehouse gives you a shed floor for machines.
 
 ![The Brick Factory at dusk with lit windows, chimney smoke and a smokestack beside it](docs/screenshots/factory-dusk.png)
 
@@ -23,7 +23,9 @@ The factory makes up to 25 of each bar a night, and whatever it cannot use waits
 
 ## Power it with a smokestack
 
-Build a Smokestack within 2 tiles of a Brick Factory and the factory makes twice as many bars each night. Click the factory wall to see its nightly limit and what waits in its input chest, and click a smokestack to see whether it is powering a factory.
+A Smokestack within 2 tiles of a Brick Factory doubles the nightly limit for each bar type, from 25 to 50 by default. You only get more bars if you supply enough materials to exceed the original limit. For example, 10 copper ore still makes 2 bars. With 150 copper ore, the factory makes 30 bars in one night instead of 25.
+
+Click the factory wall to see its nightly limit and what waits in its input chest, and click a smokestack to see whether it is powering a factory.
 
 ![The factory's status dialogue explaining the smokestack's boost](docs/screenshots/factory-info.png)
 
@@ -89,7 +91,7 @@ Change these in game with Generic Mod Config Menu, or edit `Mods/IndustrialFarmB
 | `WinterSnow` | `true` | Snow on the roofs in winter. |
 | `AnimatedSmoke` | `true` | Smoke from the factory chimney and smokestack. |
 | `TankHayCapacity` | `480` | Hay the storage tank holds, 0 to 9999. `0` makes it decorative. |
-| `FactoryDailyLimit` | `25` | Bars of each kind the factory makes per night, 1 to 999. A smokestack within 2 tiles doubles it. |
+| `FactoryDailyLimit` | `25` | Maximum bars of each kind per night, 1 to 999. A smokestack within 2 tiles doubles it. |
 | `Buildings` | all `true` | Set a building to `false` to hide it from the menu. Buildings already on the farm stay. |
 
 Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials.
