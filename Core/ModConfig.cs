@@ -23,7 +23,7 @@ public sealed class ModConfig
     public bool AnimatedSmoke { get; set; } = true;
 
     /// <summary>Hay the storage tank holds, like a silo. 0 makes the tank decorative.</summary>
-    public int TankHayCapacity { get; set; } = 480;
+    public int TankHayCapacity { get; set; } = 960;
 
     /// <summary>How many bars of each metal the factory refines per night.</summary>
     public int FactoryDailyLimit { get; set; } = 25;

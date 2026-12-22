@@ -1,6 +1,6 @@
 [![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/industrial-farm-buildings) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-The Brick Factory turns ore into bars and iron bars and coal into steel overnight. A nearby Smokestack doubles the nightly limit for each bar type. The Storage Tank holds hay and the Industrial Warehouse gives you a shed floor for machines.
+The Brick Factory turns ore into bars and iron bars and coal into steel overnight. A nearby Smokestack doubles the nightly limit for each bar type. The Storage Tank holds hay and the Warehouse gives you a shed floor for machines.
 
 ![The Brick Factory at dusk with lit windows, chimney smoke and a smokestack beside it](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/factory-dusk.png)
 
@@ -35,14 +35,14 @@ Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings**, or 
 
 | Building | Footprint | Cost | Materials |
 | --- | --- | --- | --- |
-| Industrial Warehouse | 7x4 | 15,000g | 350 Wood, 150 Stone, 10 Iron Bar |
+| Warehouse | 7x4 | 15,000g | 350 Wood, 150 Stone, 10 Iron Bar |
 | Brick Factory | 6x4 | 20,000g | 400 Stone, 50 Clay, 20 Iron Bar |
 | Storage Tank | 3x3 | 6,000g | 15 Iron Bar, 100 Stone |
 | Smokestack | 2x2 | 4,000g | 200 Stone, 40 Clay, 10 Hardwood |
 
 ![The four industrial buildings on a spring farm in the early evening](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/farm-buildings.png)
 
-*The Industrial Warehouse, Brick Factory, Smokestack and Storage Tank on a spring farm in the early evening, among crops, trees and a stone road.*
+*The Warehouse, Brick Factory, Smokestack and Storage Tank on a spring farm in the early evening, among crops, trees and a stone road.*
 
 ![Robin's construction menu showing the Brick Factory](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/robin-build-menu-factory.png)
 
@@ -50,19 +50,19 @@ Visit Robin at the Carpenter's Shop and choose **Construct Farm Buildings**, or 
 
 ## Store hay in the tank
 
-The Storage Tank holds 480 hay, twice what a silo holds, on top of what your silos hold. Grass you cut fills it, and your feed hoppers draw from it like a silo. Click the tank to see how much hay your farm has stored, or click it while holding hay to add it by hand.
+The Storage Tank holds 960 hay, four times what a silo holds, on top of what your silos hold. Grass you cut fills it, and your feed hoppers draw from it like a silo. Click the tank to see how much hay your farm has stored, or click it while holding hay to add it by hand.
 
-![The Storage Tank's hay dialogue showing 300 of 480](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/storage-tank.png)
+![The Storage Tank's hay dialogue showing 300 of 960](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/storage-tank.png)
 
-*Click the Storage Tank to see how much hay your farm has stored, here 300 of 480.*
+*Click the Storage Tank to see how much hay your farm has stored, here 300 of 960.*
 
 ## Work inside the warehouse
 
 The warehouse's roller door opens into a Big Shed floor for chests, kegs, furnaces and other machines.
 
-![Inside the Industrial Warehouse with kegs, furnaces, preserves jars and chests](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/warehouse-interior.png)
+![Inside the Warehouse with kegs, furnaces, preserves jars and chests](https://raw.githubusercontent.com/cjber/industrial-farm-buildings/main/docs/screenshots/warehouse-interior.png)
 
-*Inside the Industrial Warehouse: kegs, furnaces, preserves jars and chests on the Big Shed floor.*
+*Inside the Warehouse: kegs, furnaces, preserves jars and chests on the Big Shed floor.*
 
 ## Snow in winter
 
@@ -88,7 +88,7 @@ Change these in game with Generic Mod Config Menu, or edit `Mods/IndustrialFarmB
 | `RequireMaterials` | `true` | Set `false` to build with gold only. |
 | `WinterSnow` | `true` | Snow on the roofs in winter. |
 | `AnimatedSmoke` | `true` | Smoke from the factory chimney and smokestack. |
-| `TankHayCapacity` | `480` | Hay the storage tank holds, 0 to 9999. `0` makes it decorative. |
+| `TankHayCapacity` | `960` | Hay the storage tank holds, 0 to 9999. `0` makes it decorative. |
 | `FactoryDailyLimit` | `25` | Maximum bars of each kind per night, 1 to 999. A smokestack within 2 tiles doubles it. |
 | `Buildings` | all `true` | Set a building to `false` to hide it from the menu. Buildings already on the farm stay. |
 

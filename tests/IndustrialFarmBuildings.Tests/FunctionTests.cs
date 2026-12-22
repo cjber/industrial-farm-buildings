@@ -97,7 +97,7 @@ public class FunctionTests
         var plans = BuildingCatalog.Plan(new ModConfig());
         Assert.Equal(new[] { "StorageTank" }, plans.Where(p => p.HayCapacity > 0).Select(p => p.Spec.Key));
         Assert.Equal(new[] { "Factory" }, plans.Where(p => p.DailyConversions > 0).Select(p => p.Spec.Key));
-        Assert.Equal(480, plans.Single(p => p.Spec.Key == "StorageTank").HayCapacity);
+        Assert.Equal(960, plans.Single(p => p.Spec.Key == "StorageTank").HayCapacity);
         Assert.Equal(25, plans.Single(p => p.Spec.Key == "Factory").DailyConversions);
     }
 
