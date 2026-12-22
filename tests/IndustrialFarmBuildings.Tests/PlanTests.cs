@@ -36,7 +36,7 @@ public class PlanTests
         Assert.True(config.RequireMaterials);
         Assert.True(config.WinterSnow);
         Assert.True(config.AnimatedSmoke);
-        Assert.Equal(480, config.TankHayCapacity);
+        Assert.Equal(960, config.TankHayCapacity);
         Assert.Equal(25, config.FactoryDailyLimit);
         Assert.Equal(new[] { "Warehouse", "Factory", "StorageTank", "Smokestack" }, config.Buildings.Keys);
         Assert.All(config.Buildings.Values, Assert.True);
@@ -141,7 +141,7 @@ public class PlanTests
         var plans = BuildingCatalog.Plan(new ModConfig());
         BuildingPlan warehouse = plans.Single(p => p.Spec.Key == "Warehouse");
         Assert.Equal(
-            "Industrial Warehouse (7x4): built by Robin, 15000g, 350 Wood, 150 Stone, 10 Iron Bar.",
+            "Warehouse (7x4): built by Robin, 15000g, 350 Wood, 150 Stone, 10 Iron Bar.",
             ModText.Describe(warehouse, TestTranslations.Default.Get));
 
         BuildingPlan factory = plans.Single(p => p.Spec.Key == "Factory");

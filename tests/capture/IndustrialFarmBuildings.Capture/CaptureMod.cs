@@ -629,8 +629,8 @@ public sealed class CaptureMod : Mod
         int capacity = farm.GetHayCapacity();
         int overflow = farm.tryToAddHay(1000);
         this.Monitor.Log($"hay: capacity={capacity} overflow={overflow} piecesOfHay={farm.piecesOfHay.Value}", LogLevel.Info);
-        if (capacity != 480 || farm.piecesOfHay.Value != 480 || overflow != 520)
-            throw new InvalidOperationException("storage tank did not raise the hay capacity to 480");
+        if (capacity != 960 || farm.piecesOfHay.Value != 960 || overflow != 40)
+            throw new InvalidOperationException("storage tank did not raise the hay capacity to 960");
         farm.piecesOfHay.Value = 0;
     }
 

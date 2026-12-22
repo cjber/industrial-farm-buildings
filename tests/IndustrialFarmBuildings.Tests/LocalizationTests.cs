@@ -41,7 +41,7 @@ public class LocalizationTests
         TestTranslations translations = TestTranslations.Default;
         BuildingPlan warehouse = BuildingCatalog.Plan(new ModConfig()).Single(p => p.Spec.Key == "Warehouse");
         Assert.Equal(
-            "Industrial Warehouse (7x4): built by Robin, 15000g, 350 Wood, 150 Stone, 10 Iron Bar.",
+            "Warehouse (7x4): built by Robin, 15000g, 350 Wood, 150 Stone, 10 Iron Bar.",
             ModText.Describe(warehouse, translations.Get));
     }
 
