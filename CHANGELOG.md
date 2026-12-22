@@ -9,7 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - The Industrial Warehouse is now called "Warehouse", so its title leaves the construction menu's close button visible.
-- The Storage Tank's default hay capacity is now 960, four times what a silo holds. An existing `config.json` keeps its saved `TankHayCapacity`, so set it to 960 there or in the config menu to get the new capacity.
+- The Storage Tank's default hay capacity is now 960, four times what a silo holds. An existing `config.json` keeps its saved `TankHayCapacity`, so set it to 960 there or in the config menu, then reload the save, to get the new capacity.
 
 ## [1.2.1] - 2026-12-21
 
