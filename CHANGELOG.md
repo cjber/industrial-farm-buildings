@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-23
+
 ### Changed
 
 - The Industrial Warehouse is now called "Warehouse", so its title leaves the construction menu's close button visible.
