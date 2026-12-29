@@ -54,5 +54,13 @@
   "smokestack.info.powering": "This smokestack doubles the Brick Factory's nightly limit for each bar type. Extra bars need extra materials.",
   "smokestack.info.idle": "No Brick Factory within 2 tiles. Build one nearby to double its nightly limit for each bar type.",
   "item.steel_bar.name": "Steel Bar",
-  "item.steel_bar.description": "Iron refined with coal at the Brick Factory. Hard, bright and worth a good price."
+  "item.steel_bar.description": "Iron refined with coal at the Brick Factory. Hard, bright and worth a good price.",
+
+  "command.description": "Lists each industrial building, or use 'reload' to reload config.json.",
+  "builder.Robin": "Robin",
+  "builder.Wizard": "Wizard",
+  "command.warning": "Config {{field}}: {{problem}}",
+  "warning.builder": "'{{value}}' is not one of {{builders}}; using Robin.",
+  "warning.range": "{{value}} is outside {{min}} to {{max}}; using {{adjusted}}.",
+  "warning.building": "Unknown building '{{key}}' is ignored."
 }

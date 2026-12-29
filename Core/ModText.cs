@@ -26,7 +26,7 @@ public static class ModText
         string name = getText(BuildingNameKey(plan.Spec), null);
         string size = $"{plan.Spec.TilesWide}x{plan.Spec.TilesHigh}";
         string state = plan.Buildable
-            ? getText("command.state.built_by", new { builder = plan.Builder })
+            ? getText("command.state.built_by", new { builder = getText("builder." + plan.Builder, null) })
             : getText("command.state.switched_off", null);
         string materials = plan.Materials.Count == 0
             ? getText("command.materials.none", null)

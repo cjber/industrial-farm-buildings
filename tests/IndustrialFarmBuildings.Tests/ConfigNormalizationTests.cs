@@ -142,7 +142,7 @@ public class ConfigNormalizationTests
         Assert.Contains(nameof(ModConfig.BuildDays), fields);
         Assert.Contains(nameof(ModConfig.PriceMultiplier), fields);
         Assert.Contains(nameof(ModConfig.Buildings), fields);
-        Assert.All(ConfigRules.Warnings(config), w => Assert.False(string.IsNullOrWhiteSpace(w.Problem)));
+        Assert.All(ConfigRules.Warnings(config), w => Assert.True(TestTranslations.Default.Has(w.ProblemKey)));
     }
 
     [Fact]
