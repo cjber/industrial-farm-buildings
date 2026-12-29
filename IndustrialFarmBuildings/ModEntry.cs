@@ -64,7 +64,7 @@ public sealed class ModEntry : Mod
         GameLocation.RegisterTileAction(FactoryInfoAction, OnFactoryInfo);
         GameLocation.RegisterTileAction(SmokestackInfoAction, OnSmokestackInfo);
         helper.Events.Multiplayer.ModMessageReceived += OnModMessageReceived;
-        helper.ConsoleCommands.Add("industrial_buildings", "Lists each industrial building, or use 'reload' to reload config.json.", OnCommand);
+        helper.ConsoleCommands.Add("industrial_buildings", GetText("command.description"), OnCommand);
         LogPlans();
     }
 
@@ -88,7 +88,7 @@ public sealed class ModEntry : Mod
         ModConfig normalized = ConfigRules.Normalize(raw);
         var warnings = ConfigRules.Warnings(raw);
         foreach (ConfigWarning warning in warnings)
-            Monitor.Log($"Config {warning.Field}: {warning.Problem}", LogLevel.Warn);
+            Monitor.Log(GetText("command.warning", new { field = warning.Field, problem = GetText(warning.ProblemKey, warning.Tokens) }), LogLevel.Warn);
 
         // Unknown building keys may belong to another version. Only repair invalid scalar fields.
         var corrections = warnings.Where(w => w.Field != nameof(ModConfig.Buildings)).ToArray();
@@ -239,6 +239,7 @@ public sealed class ModEntry : Mod
             name: () => GetText("gmcm.builder.name"),
             tooltip: () => GetText("gmcm.builder.tooltip"),
             allowedValues: BuildingCatalog.Builders.ToArray(),
+            formatAllowedValue: builder => GetText("builder." + builder),
             fieldId: nameof(ModConfig.Builder));
         api.AddNumberOption(
             mod: ModManifest,

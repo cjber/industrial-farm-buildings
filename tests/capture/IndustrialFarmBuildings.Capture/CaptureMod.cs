@@ -617,8 +617,9 @@ public sealed class CaptureMod : Mod
         box?.finishTyping();
         string text = box?.getCurrentString() ?? "";
         this.Monitor.Log($"factory info: handled={handled} text={text}", LogLevel.Info);
-        if (!text.Contains("50") || !text.Contains("Iron Ore"))
-            throw new InvalidOperationException($"factory info dialogue wrong: '{text}'");
+        string ironOreName = ItemRegistry.GetDataOrErrorItem("(O)380").DisplayName;
+        if (!handled || !text.Contains("50") || !text.Contains(ironOreName))
+            throw new InvalidOperationException($"factory info dialogue wrong (handled={handled}, expected '{ironOreName}'): '{text}'");
     }
 
     /// <summary>Grass cut by the scythe reaches the farm's silos through Farm.tryToAddHay, so the tank must raise that cap.</summary>

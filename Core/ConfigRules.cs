@@ -6,8 +6,9 @@ namespace IndustrialFarmBuildings.Core;
 
 /// <summary>A config value that was corrected or ignored on load.</summary>
 /// <param name="Field">The config field name.</param>
-/// <param name="Problem">What was wrong and what value is used instead.</param>
-public sealed record ConfigWarning(string Field, string Problem);
+/// <param name="ProblemKey">Translation key for the correction.</param>
+/// <param name="Tokens">Values used in the message.</param>
+public sealed record ConfigWarning(string Field, string ProblemKey, object Tokens);
 
 /// <summary>Validates and normalises raw config values before they reach the game data.</summary>
 public static class ConfigRules
@@ -82,34 +83,39 @@ public static class ConfigRules
         if (!BuildingCatalog.Builders.Any(b => string.Equals(b, builder, StringComparison.OrdinalIgnoreCase)))
             warnings.Add(new ConfigWarning(
                 nameof(ModConfig.Builder),
-                $"'{config.Builder}' is not one of {string.Join(", ", BuildingCatalog.Builders)}; using Robin."));
+                "warning.builder",
+                new { value = config.Builder, builders = string.Join(", ", BuildingCatalog.Builders) }));
 
         if (config.BuildDays != NormalizeBuildDays(config.BuildDays))
             warnings.Add(new ConfigWarning(
                 nameof(ModConfig.BuildDays),
-                $"{config.BuildDays} is outside {MinBuildDays} to {MaxBuildDays}; using {NormalizeBuildDays(config.BuildDays)}."));
+                "warning.range",
+                new { value = config.BuildDays, min = MinBuildDays, max = MaxBuildDays, adjusted = NormalizeBuildDays(config.BuildDays) }));
 
         if (config.PriceMultiplier != NormalizePriceMultiplier(config.PriceMultiplier))
             warnings.Add(new ConfigWarning(
                 nameof(ModConfig.PriceMultiplier),
-                $"{config.PriceMultiplier} is outside {MinPriceMultiplier} to {MaxPriceMultiplier}; using {NormalizePriceMultiplier(config.PriceMultiplier)}."));
+                "warning.range",
+                new { value = config.PriceMultiplier, min = MinPriceMultiplier, max = MaxPriceMultiplier, adjusted = NormalizePriceMultiplier(config.PriceMultiplier) }));
 
         if (config.TankHayCapacity != NormalizeTankHayCapacity(config.TankHayCapacity))
             warnings.Add(new ConfigWarning(
                 nameof(ModConfig.TankHayCapacity),
-                $"{config.TankHayCapacity} is outside {MinTankHayCapacity} to {MaxTankHayCapacity}; using {NormalizeTankHayCapacity(config.TankHayCapacity)}."));
+                "warning.range",
+                new { value = config.TankHayCapacity, min = MinTankHayCapacity, max = MaxTankHayCapacity, adjusted = NormalizeTankHayCapacity(config.TankHayCapacity) }));
 
         if (config.FactoryDailyLimit != NormalizeFactoryDailyLimit(config.FactoryDailyLimit))
             warnings.Add(new ConfigWarning(
                 nameof(ModConfig.FactoryDailyLimit),
-                $"{config.FactoryDailyLimit} is outside {MinFactoryDailyLimit} to {MaxFactoryDailyLimit}; using {NormalizeFactoryDailyLimit(config.FactoryDailyLimit)}."));
+                "warning.range",
+                new { value = config.FactoryDailyLimit, min = MinFactoryDailyLimit, max = MaxFactoryDailyLimit, adjusted = NormalizeFactoryDailyLimit(config.FactoryDailyLimit) }));
 
         if (config.Buildings is not null)
         {
             foreach (string key in config.Buildings.Keys)
             {
                 if (!BuildingCatalog.All.Any(s => string.Equals(s.Key, key?.Trim(), StringComparison.OrdinalIgnoreCase)))
-                    warnings.Add(new ConfigWarning(nameof(ModConfig.Buildings), $"Unknown building '{key}' is ignored."));
+                    warnings.Add(new ConfigWarning(nameof(ModConfig.Buildings), "warning.building", new { key }));
             }
         }
 

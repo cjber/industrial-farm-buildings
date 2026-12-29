@@ -94,6 +94,10 @@ Change these in game with Generic Mod Config Menu, or edit `Mods/IndustrialFarmB
 
 Run `industrial_buildings` in the SMAPI console to list each building with its builder, cost and materials.
 
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Requires Stardew Valley 1.6.15 and SMAPI 4.5.2 or later. Works in single-player and multiplayer; install it on every player's game. The host runs the factories each night, and the host's settings apply to everyone. It adds new buildings and replaces no vanilla ones, so it works alongside building reskins and other building mods. Safe to add to an existing save; demolish the industrial buildings before uninstalling.
