@@ -7,6 +7,13 @@ namespace IndustrialFarmBuildings.Tests;
 public class LocalizationTests
 {
     [Fact]
+    public void RussianFactoryCountFollowsTheUninflectedItemName()
+    {
+        var translations = TestTranslations.Load("ru.json");
+        Assert.Equal("Уголь: 28", translations.Get("factory.info.item", new { count = 28, name = "Уголь" }));
+    }
+
+    [Fact]
     public void EveryBuildingHasNameAndDescriptionText()
     {
         TestTranslations translations = TestTranslations.Default;
