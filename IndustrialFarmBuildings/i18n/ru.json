@@ -17,7 +17,7 @@
   "command.state.built_by": "строит {{builder}}",
   "command.state.switched_off": "отключено",
   "command.materials.none": "материалы не нужны",
-  "command.material": "{{amount}} {{name}}",
+  "command.material": "{{name}}: {{amount}}",
   "command.read_failed": "Не удалось прочитать настройки построек. Текущие значения сохранены. {{error}}",
   "command.write_failed": "Не удалось сохранить настройки построек. {{error}}",
   "command.reloaded": "Файл config.json загружен заново. Доступно построек: {{count}}.",
