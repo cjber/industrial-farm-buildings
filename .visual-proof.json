@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "f40a9f5cfbdb1aa90212bdfeb85fb263399324ebf7e1a33c3163bd4bab4433e5",
+  "input_digest": "05a9a5d8d2dbfef251f87a549180501ba6bdeb05151e44ee0b06d949db3e39b9",
   "digest_scheme": 4,
-  "source_commit": "24b6f93aeefc55f92f48a4c43aede9920438a4d6",
+  "source_commit": "46accc565c3dbb4e00b0bcee6b833898389bfa60",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-29T22:20:21Z"
+    "finished_at": "2026-12-29T22:55:16Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-29T22:21:00Z",
+    "reviewed_at": "2026-12-29T22:55:48Z",
     "coverage": {
       "verdict": "pass",
       "note": "Construction, factory inputs and output, smokestack throughput, hay storage, warehouse equipment, winter art and settings appear across nine distinct client scenes."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/factory-dusk.png",
       "kind": "capture",
-      "sha256": "ed63670e3df1c0b2c84950eefb7888f32c52999684a8910424b4fd0e62541806",
+      "sha256": "9ccb023cda0a640a27327b4e600f7eb65ac0574017fa412b3afc16c4f1e63ec6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/factory-info.png",
       "kind": "capture",
-      "sha256": "be1aa3f627da8129c5e81ff10e54eb6ff2e321a9dbf2ea8749481b90e0eaca9d",
+      "sha256": "5e0514fd42a825823a3f6f7b5fcaf905e1e57886647403dd40df3132cb10fb6a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/factory-output.png",
       "kind": "capture",
-      "sha256": "17ee67076601cc6936f53c3a532b5fd319600e7807548201f2357b57eae37857",
+      "sha256": "e50c55eb9bfdb83171dda2085fa384680d11c4698dd9d9e59bee543e6eae742f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/farm-buildings.png",
       "kind": "capture",
-      "sha256": "c9ad823a960fef889f5f371f0b4542f6ebd6ee97fc9792b71e7bdbd3c3e88294",
+      "sha256": "5542f70486b1dc01f606dfd375f2bd9fddcedf70b93a87b662220f5d3edfcb65",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "871815336e3a4c0abc3781aa2bb924ec47bd2c88a7f4fa9f6b389e7580e4e939",
+      "sha256": "c3c4084ce1048e682d735709cb0a6d1a1c677c144b7df9cadb1a0a433f2436b1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/robin-build-menu-factory.png",
       "kind": "capture",
-      "sha256": "9246622237d5c7d118dc81da8b512563c300e0507f713b2d997002e14fadc478",
+      "sha256": "902ab04d3e14f982aa214021d2fcf0c375e19dfbf3279ae07bacda5aec95ecd9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/warehouse-interior.png",
       "kind": "capture",
-      "sha256": "6cdbd3de5288c667b1e70e3b9b1e307ca79bddd5fe2136391a76b00f54a77414",
+      "sha256": "ddd52520d0933061fcae55df9c13ad7e4d3fd80097c748d129c798bcd0427819",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -149,7 +149,7 @@
     {
       "path": "docs/screenshots/winter.png",
       "kind": "capture",
-      "sha256": "4a84daf829f7d388072875503e55241729fcbf16e7946b9a610befc3ddbe2a30",
+      "sha256": "2100a446749a0b0a8ef2388c4fed1214f982de24b92f491245902a2f91a8492e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
