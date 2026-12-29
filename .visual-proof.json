@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "f6cd8fd7909b61cb1ed68432dbcfbba90ead2beb66ff4295d944248e964f83c2",
+  "input_digest": "f40a9f5cfbdb1aa90212bdfeb85fb263399324ebf7e1a33c3163bd4bab4433e5",
   "digest_scheme": 4,
-  "source_commit": "a34ca677e88b59daa702d30873f532cf35196edb",
+  "source_commit": "24b6f93aeefc55f92f48a4c43aede9920438a4d6",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T22:47:21Z"
+    "finished_at": "2026-12-29T22:20:21Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T22:47:33Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-29T22:21:00Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery shows all four buildings, factory use, tank hay, interior, winter and settings."
+      "note": "Construction, factory inputs and output, smokestack throughput, hay storage, warehouse equipment, winter art and settings appear across nine distinct client scenes."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/factory-dusk.png",
       "kind": "capture",
-      "sha256": "f128570c18bf74c3ccf0a48610f1deacd02f63744619b565f7f7accc95c43308",
+      "sha256": "ed63670e3df1c0b2c84950eefb7888f32c52999684a8910424b4fd0e62541806",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lit factory and smokestack read clearly at dusk."
+      "note": "The tighter lead keeps the lit windows and output crate larger than the wide overview."
     },
     {
       "path": "docs/screenshots/factory-info.png",
       "kind": "capture",
-      "sha256": "13b0b81b7f291a89c4df3246f4b19504cc57b898e7ee31294053c198b61c62df",
+      "sha256": "be1aa3f627da8129c5e81ff10e54eb6ff2e321a9dbf2ea8749481b90e0eaca9d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Status line with limit and input contents is readable."
+      "note": "The status panel shows the 50-bar limit and materials waiting."
     },
     {
       "path": "docs/screenshots/factory-output.png",
       "kind": "capture",
-      "sha256": "a5a29fb26080c3c0303570507ba6e74b06576e9f8dfc0def4eea800ce134e2c0",
+      "sha256": "17ee67076601cc6936f53c3a532b5fd319600e7807548201f2357b57eae37857",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Output chest shows five bar types."
+      "note": "The output menu shows the five stacks described in the caption."
     },
     {
       "path": "docs/screenshots/farm-buildings.png",
       "kind": "capture",
-      "sha256": "72b4ecbfb4e5c021b6a4e4f0835a3b3d131ca4dc197fd92c85d2c331e26de2bb",
+      "sha256": "c9ad823a960fef889f5f371f0b4542f6ebd6ee97fc9792b71e7bdbd3c3e88294",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All four buildings on a working spring farm."
+      "note": "Four separate building silhouettes are visible between the crops and trees."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "7788feffc5daa7d59f9072b142b97debaa61c1159d15ae6af07a45f62d31b10b",
+      "sha256": "871815336e3a4c0abc3781aa2bb924ec47bd2c88a7f4fa9f6b389e7580e4e939",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Settings with tank hay capacity 960 are readable."
+      "note": "All seven settings fit the menu."
     },
     {
       "path": "docs/screenshots/robin-build-menu-factory.png",
       "kind": "capture",
-      "sha256": "e25fe2068e0677a81ef99351f05a47f886967b2f6e57eebfbb49bcaf48fc2e5e",
+      "sha256": "9246622237d5c7d118dc81da8b512563c300e0507f713b2d997002e14fadc478",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Factory page with cost, materials and close button visible."
+      "note": "Robin's build menu shows the price, materials and two days of construction."
     },
     {
       "path": "docs/screenshots/storage-tank.png",
       "kind": "capture",
-      "sha256": "1a9c5a91cf85bbdb1fbf818ddf809b8e2daa0546cfe130c9a0f2a2a9e49cc394",
+      "sha256": "04be8e0b38c9f78229d18fd01136c3726da5f556ab4b2ceeadc773b6bcea35fe",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Hay count 300/960 readable below the tank."
+      "note": "The dialogue reads 300/960 hay."
     },
     {
       "path": "docs/screenshots/warehouse-interior.png",
       "kind": "capture",
-      "sha256": "7049927ef6e0216ed17091409dfc4e3e75f002914adbb42e4aae36c3696ae77b",
+      "sha256": "6cdbd3de5288c667b1e70e3b9b1e307ca79bddd5fe2136391a76b00f54a77414",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Kegs, furnaces, jars and chests on the shed floor."
+      "note": "Four equipment types and their finished goods are visible."
     },
     {
       "path": "docs/screenshots/winter.png",
       "kind": "capture",
-      "sha256": "bf3eac9194823aa656067f54c66dde8299fff0d6442ce9c26d21c994dddbe308",
+      "sha256": "4a84daf829f7d388072875503e55241729fcbf16e7946b9a610befc3ddbe2a30",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,7 +160,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Snow on every roof."
+      "note": "The matching spring view makes the roof snow easy to compare."
     },
     {
       "path": "media/icon-400.png",
@@ -169,7 +169,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Pixel art factory reads at thumbnail size."
+      "note": "The sawtooth roof and chimney stand out against the background."
     }
   ]
 }
