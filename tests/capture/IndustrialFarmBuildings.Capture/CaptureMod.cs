@@ -161,6 +161,7 @@ public sealed class CaptureMod : Mod
                 this.SetTime(1000);
                 this.SetSeason("spring");
                 GiveBuildMaterials();
+                ClearHudMessages();
                 this.OpenRobinMenu(FactoryId);
                 this.Next(2);
                 break;
@@ -524,12 +525,7 @@ public sealed class CaptureMod : Mod
         Game1.viewportFreeze = true;
         bool opened = this.ClickBuildingTile(factory, 3, 3);
         Game1.viewportFreeze = true;
-        Game1.viewport.Location = new xTile.Dimensions.Location(factory.tileX.Value * 64 - 1000, (this.bottomY + 1) * 64 - (int)(11.2 * 64));
-        if (Game1.activeClickableMenu is ItemGrabMenu menu)
-        {
-            // The chest menu is centred; slide it left so the factory stays in view beside it.
-            menu.gameWindowSizeChanged(new Rectangle(0, 0, 1600, 900), new Rectangle(0, 0, 1000, 900));
-        }
+        Game1.viewport.Location = new xTile.Dimensions.Location(factory.tileX.Value * 64 - 1170, (this.bottomY + 1) * 64 - (int)(11.2 * 64));
         Game1.player.CurrentToolIndex = 0;
         Game1.player.showNotCarrying();
         ClearHudMessages();
