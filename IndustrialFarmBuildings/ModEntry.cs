@@ -188,13 +188,16 @@ public sealed class ModEntry : Mod
         }
         else if (e.Type == ConfigSync.PushType)
         {
-            // Split-screen players on the host computer already share Own, so syncing a host copy would hide later edits.
-            if (Context.IsOnHostComputer)
-                return;
-
             if (ConfigSync.TryRead(e.ReadAs<ConfigSyncMessage>(), out ModConfig synced))
             {
-                config.JoinHost(synced);
+                // Screens on the host's computer share Own, but each caches its own building data, so they only refresh.
+                if (!Context.IsOnHostComputer)
+                {
+                    // A join abandoned before loading never returns to the title. SaveLoaded requests the settings anyway.
+                    if (!Context.IsWorldReady)
+                        return;
+                    config.JoinHost(synced);
+                }
                 ApplyEffectiveConfig();
                 Monitor.Log(GetText("multiplayer.config_synced"), LogLevel.Debug);
             }
