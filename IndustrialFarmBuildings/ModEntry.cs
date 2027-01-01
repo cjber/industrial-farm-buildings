@@ -153,7 +153,7 @@ public sealed class ModEntry : Mod
 
         if (Context.IsMainPlayer)
             BroadcastConfig();
-        else if (!Context.IsOnHostComputer)
+        else
             Helper.Multiplayer.SendMessage(
                 ConfigSync.Request(),
                 ConfigSync.RequestType,
