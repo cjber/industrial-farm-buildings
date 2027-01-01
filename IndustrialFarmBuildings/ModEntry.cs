@@ -32,14 +32,15 @@ public sealed class ModEntry : Mod
     private static readonly string FactoryId = BuildingCatalog.IdFor(FactorySpec);
     private static readonly string SmokestackId = BuildingCatalog.IdFor(BuildingCatalog.All.Single(s => s.Key == BuildingCatalog.SmokestackKey));
 
-    private ModConfig config = new();
+    private readonly ConfigState config = new();
     private IReadOnlyList<BuildingPlan> plans = new List<BuildingPlan>();
     private readonly List<string> litWindows = new();
 
     public override void Entry(IModHelper helper)
     {
-        config = LoadConfig() ?? config;
-        plans = BuildingCatalog.Plan(config);
+        if (LoadConfig() is ModConfig loaded)
+            config.SetOwn(loaded);
+        plans = BuildingCatalog.Plan(config.Effective);
         helper.Events.Content.AssetRequested += OnAssetRequested;
         helper.Events.Content.LocaleChanged += (_, _) =>
         {
@@ -49,6 +50,7 @@ public sealed class ModEntry : Mod
         };
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
+        helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
         helper.Events.GameLoop.DayStarted += OnDayStarted;
         helper.Events.GameLoop.TimeChanged += (_, _) => RefreshFactoryLights();
         helper.Events.Display.MenuChanged += (_, e) =>
@@ -119,22 +121,26 @@ public sealed class ModEntry : Mod
         return normalized;
     }
 
-    private void ApplyConfig(ModConfig newConfig, bool write)
+    private void ApplyEffectiveConfig()
     {
-        config = ConfigRules.Normalize(newConfig);
-        if (write)
-            Helper.WriteConfig(config);
-        plans = BuildingCatalog.Plan(config);
+        plans = BuildingCatalog.Plan(config.Effective);
         Helper.GameContent.InvalidateCache("Data/Buildings");
+    }
+
+    private void SaveOwnConfig()
+    {
+        config.SetOwn(config.Own);
+        Helper.WriteConfig(config.Own);
+        ApplyEffectiveConfig();
         BroadcastConfig();
     }
 
     private void BroadcastConfig()
     {
-        if (Context.IsMainPlayer && Context.IsMultiplayer)
+        if (Context.IsOnHostComputer && Context.IsMultiplayer)
         {
             Helper.Multiplayer.SendMessage(
-                ConfigSync.Prepare(config),
+                ConfigSync.Prepare(config.Own),
                 ConfigSync.PushType,
                 modIDs: new[] { ModManifest.UniqueID });
         }
@@ -147,11 +153,21 @@ public sealed class ModEntry : Mod
 
         if (Context.IsMainPlayer)
             BroadcastConfig();
-        else
+        else if (!Context.IsOnHostComputer)
             Helper.Multiplayer.SendMessage(
                 ConfigSync.Request(),
                 ConfigSync.RequestType,
                 modIDs: new[] { ModManifest.UniqueID });
+    }
+
+    private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
+    {
+        // A split-screen player dropping out leaves the session running for the main screen.
+        if (Context.ScreenId != 0)
+            return;
+
+        config.LeaveHost();
+        ApplyEffectiveConfig();
     }
 
     private void OnModMessageReceived(object? sender, ModMessageReceivedEventArgs e)
@@ -165,19 +181,21 @@ public sealed class ModEntry : Mod
                 return;
 
             Helper.Multiplayer.SendMessage(
-                ConfigSync.Prepare(config),
+                ConfigSync.Prepare(config.Own),
                 ConfigSync.PushType,
                 modIDs: new[] { ModManifest.UniqueID },
                 playerIDs: new[] { e.FromPlayerID });
         }
         else if (e.Type == ConfigSync.PushType)
         {
-            if (Context.IsMainPlayer)
+            // Split-screen players on the host computer already share Own, so syncing a host copy would hide later edits.
+            if (Context.IsOnHostComputer)
                 return;
 
             if (ConfigSync.TryRead(e.ReadAs<ConfigSyncMessage>(), out ModConfig synced))
             {
-                ApplyConfig(synced, write: false);
+                config.JoinHost(synced);
+                ApplyEffectiveConfig();
                 Monitor.Log(GetText("multiplayer.config_synced"), LogLevel.Debug);
             }
         }
@@ -194,7 +212,9 @@ public sealed class ModEntry : Mod
             case "reload":
                 if (LoadConfig() is not ModConfig loaded)
                     break;
-                ApplyConfig(loaded, write: false);
+                config.SetOwn(loaded);
+                ApplyEffectiveConfig();
+                BroadcastConfig();
                 Monitor.Log(GetText("command.reloaded", new { count = plans.Count }), LogLevel.Info);
                 break;
             default:
@@ -217,8 +237,8 @@ public sealed class ModEntry : Mod
 
         api.Register(
             mod: ModManifest,
-            reset: () => config = new ModConfig(),
-            save: () => ApplyConfig(config, write: true));
+            reset: () => config.SetOwn(new ModConfig()),
+            save: SaveOwnConfig);
 
         void AddBoolOption(string nameKey, string tooltipKey, System.Func<bool> getValue, System.Action<bool> setValue, string fieldId)
         {
@@ -234,8 +254,8 @@ public sealed class ModEntry : Mod
         api.AddSectionTitle(ModManifest, () => GetText("gmcm.section.construction"));
         api.AddTextOption(
             mod: ModManifest,
-            getValue: () => config.Builder,
-            setValue: value => config.Builder = value,
+            getValue: () => config.Own.Builder,
+            setValue: value => config.Own.Builder = value,
             name: () => GetText("gmcm.builder.name"),
             tooltip: () => GetText("gmcm.builder.tooltip"),
             allowedValues: BuildingCatalog.Builders.ToArray(),
@@ -243,8 +263,8 @@ public sealed class ModEntry : Mod
             fieldId: nameof(ModConfig.Builder));
         api.AddNumberOption(
             mod: ModManifest,
-            getValue: () => config.BuildDays,
-            setValue: value => config.BuildDays = value,
+            getValue: () => config.Own.BuildDays,
+            setValue: value => config.Own.BuildDays = value,
             name: () => GetText("gmcm.build_days.name"),
             tooltip: () => GetText("gmcm.build_days.tooltip"),
             min: ConfigRules.MinBuildDays,
@@ -253,8 +273,8 @@ public sealed class ModEntry : Mod
             fieldId: nameof(ModConfig.BuildDays));
         api.AddNumberOption(
             mod: ModManifest,
-            getValue: () => (float)config.PriceMultiplier,
-            setValue: value => config.PriceMultiplier = value,
+            getValue: () => (float)config.Own.PriceMultiplier,
+            setValue: value => config.Own.PriceMultiplier = value,
             name: () => GetText("gmcm.price_multiplier.name"),
             tooltip: () => GetText("gmcm.price_multiplier.tooltip"),
             min: (float)ConfigRules.MinPriceMultiplier,
@@ -265,27 +285,27 @@ public sealed class ModEntry : Mod
         AddBoolOption(
             "gmcm.require_materials.name",
             "gmcm.require_materials.tooltip",
-            () => config.RequireMaterials,
-            value => config.RequireMaterials = value,
+            () => config.Own.RequireMaterials,
+            value => config.Own.RequireMaterials = value,
             nameof(ModConfig.RequireMaterials));
         AddBoolOption(
             "gmcm.winter_snow.name",
             "gmcm.winter_snow.tooltip",
-            () => config.WinterSnow,
-            value => config.WinterSnow = value,
+            () => config.Own.WinterSnow,
+            value => config.Own.WinterSnow = value,
             nameof(ModConfig.WinterSnow));
         AddBoolOption(
             "gmcm.animated_smoke.name",
             "gmcm.animated_smoke.tooltip",
-            () => config.AnimatedSmoke,
-            value => config.AnimatedSmoke = value,
+            () => config.Own.AnimatedSmoke,
+            value => config.Own.AnimatedSmoke = value,
             nameof(ModConfig.AnimatedSmoke));
 
         api.AddSectionTitle(ModManifest, () => GetText("gmcm.section.function"));
         api.AddNumberOption(
             mod: ModManifest,
-            getValue: () => config.TankHayCapacity,
-            setValue: value => config.TankHayCapacity = value,
+            getValue: () => config.Own.TankHayCapacity,
+            setValue: value => config.Own.TankHayCapacity = value,
             name: () => GetText("gmcm.tank_hay.name"),
             tooltip: () => GetText("gmcm.tank_hay.tooltip"),
             min: ConfigRules.MinTankHayCapacity,
@@ -294,8 +314,8 @@ public sealed class ModEntry : Mod
             fieldId: nameof(ModConfig.TankHayCapacity));
         api.AddNumberOption(
             mod: ModManifest,
-            getValue: () => config.FactoryDailyLimit,
-            setValue: value => config.FactoryDailyLimit = value,
+            getValue: () => config.Own.FactoryDailyLimit,
+            setValue: value => config.Own.FactoryDailyLimit = value,
             name: () => GetText("gmcm.factory_limit.name"),
             tooltip: () => GetText("gmcm.factory_limit.tooltip"),
             min: ConfigRules.MinFactoryDailyLimit,
@@ -309,11 +329,11 @@ public sealed class ModEntry : Mod
             BuildingSpec captured = spec;
             api.AddBoolOption(
                 mod: ModManifest,
-                getValue: () => BuildingCatalog.IsEnabled(config, captured),
+                getValue: () => BuildingCatalog.IsEnabled(config.Own, captured),
                 setValue: value =>
                 {
-                    config.Buildings ??= new Dictionary<string, bool>();
-                    config.Buildings[captured.Key] = value;
+                    config.Own.Buildings ??= new Dictionary<string, bool>();
+                    config.Own.Buildings[captured.Key] = value;
                 },
                 name: () => GetText(ModText.BuildingNameKey(captured)),
                 tooltip: () => GetText("gmcm.building.tooltip", new { name = GetText(ModText.BuildingNameKey(captured)) }),

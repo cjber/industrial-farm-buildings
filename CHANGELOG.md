@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Saving the config menu as a farmhand keeps the host's prices and materials in force and keeps your own settings in `config.json`.
+- Leaving a host's game returns your own settings.
+
 ## [1.3.0] - 2026-12-30
 
 ### Added
