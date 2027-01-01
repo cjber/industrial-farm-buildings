@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "05a9a5d8d2dbfef251f87a549180501ba6bdeb05151e44ee0b06d949db3e39b9",
+  "input_digest": "e52c2903b8d7a78abbb0176675e8c3a74757fc5e6c77fa5fdcfbdc1033b429e5",
   "digest_scheme": 4,
-  "source_commit": "46accc565c3dbb4e00b0bcee6b833898389bfa60",
+  "source_commit": "1244ddf2d0a2eb7ce2ec8b52950c486a2c09655d",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-29T22:55:16Z"
+    "finished_at": "2027-01-01T20:35:36Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-29T22:55:48Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2027-01-01T20:36:46Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Construction, factory inputs and output, smokestack throughput, hay storage, warehouse equipment, winter art and settings appear across nine distinct client scenes."
+      "note": "Refining and steel output, smokestack boost, all four buildings, Robin's menu, hay storage, warehouse interior, winter art and settings each have an image. farm-buildings, winter and factory-info share a layout but show different features."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/factory-dusk.png",
       "kind": "capture",
-      "sha256": "9ccb023cda0a640a27327b4e600f7eb65ac0574017fa412b3afc16c4f1e63ec6",
+      "sha256": "421e72b2e718118b91ee8a586ca52dfbdc4d0026d4fbed06f70605f06a56a6ac",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The tighter lead keeps the lit windows and output crate larger than the wide overview."
+      "note": "Lead. Lit factory windows and their glow are the focal point, both stacks smoke, the smokestack stands beside it and a bar crate sits by the door. Reads at 300 px; chosen over factory-dusk-wide, where the factory is smaller and the warehouse competes."
     },
     {
       "path": "docs/screenshots/factory-info.png",
       "kind": "capture",
-      "sha256": "5e0514fd42a825823a3f6f7b5fcaf905e1e57886647403dd40df3132cb10fb6a",
+      "sha256": "f15da62e44ce1d8fa1dcddcea0dc6c31511b99ae245542c8e2e511fe916440ac",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The status panel shows the 50-bar limit and materials waiting."
+      "note": "Dialogue is readable inside its box: up to 50 of each bar a night, with 28 Coal, 25 Iron Ore and 8 Iron Bar waiting. Smokestack visible beside the factory."
     },
     {
       "path": "docs/screenshots/factory-output.png",
       "kind": "capture",
-      "sha256": "e50c55eb9bfdb83171dda2085fa384680d11c4698dd9d9e59bee543e6eae742f",
+      "sha256": "16c2d20907925f15bcf054b4b6b6b7861d331c9d4c3de76f32e3615c46633ad5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The output menu shows the five stacks described in the caption."
+      "note": "Chest and backpack panels now line up. Output reads 30 copper, 6 iron, 4 gold, 2 iridium and 10 steel bars as captioned, with the factory and its bar crate in view at the right."
     },
     {
       "path": "docs/screenshots/farm-buildings.png",
       "kind": "capture",
-      "sha256": "5542f70486b1dc01f606dfd375f2bd9fddcedf70b93a87b662220f5d3edfcb65",
+      "sha256": "269f3c816eca7e452e0f0a3d918e53fac59a3f78ee3b9b25eec725bff8451fcf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Four separate building silhouettes are visible between the crops and trees."
+      "note": "Warehouse, factory, smokestack and tank all whole and separate among crops, trees and a stone road in warm evening light. The farmer overlaps part of the output crate, which is not the subject."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "c3c4084ce1048e682d735709cb0a6d1a1c677c144b7df9cadb1a0a433f2436b1",
+      "sha256": "fa3c4b9381bf40d8d3e4340e35baf91d7497280efe64b1cc3684255bc8d55ff3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All seven settings fit the menu."
+      "note": "All seven settings named in the caption are readable with their values; rows, sliders and buttons are aligned with no overlap."
     },
     {
       "path": "docs/screenshots/robin-build-menu-factory.png",
       "kind": "capture",
-      "sha256": "902ab04d3e14f982aa214021d2fcf0c375e19dfbf3279ae07bacda5aec95ecd9",
+      "sha256": "1fd954839f41c91d2f2daf03e47624e6c56e488976bd939e634a5fced9be07dc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,7 +112,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Robin's build menu shows the price, materials and two days of construction."
+      "note": "Pickup popups are gone. Brick Factory preview with 20,000g, 2 Days, 400 Stone, 50 Clay and 20 Iron Bar, all inside the panels."
     },
     {
       "path": "docs/screenshots/storage-tank.png",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The dialogue reads 300/960 hay."
+      "note": "Tank fills the centre of the frame and the dialogue reads Pieces of Hay: 300/960 as captioned."
     },
     {
       "path": "docs/screenshots/warehouse-interior.png",
       "kind": "capture",
-      "sha256": "ddd52520d0933061fcae55df9c13ad7e4d3fd80097c748d129c798bcd0427819",
+      "sha256": "a81d53e3f8ad9e3307116f7d0829f20ecc99b686b6691e19ef2266fcf7956e0a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Four equipment types and their finished goods are visible."
+      "note": "Kegs, two furnaces, preserves jars and three chests on the plank floor, with finished wine, copper bar and jars shown in bubbles."
     },
     {
       "path": "docs/screenshots/winter.png",
       "kind": "capture",
-      "sha256": "2100a446749a0b0a8ef2388c4fed1214f982de24b92f491245902a2f91a8492e",
+      "sha256": "41f1199b1b7427d13f76299d961aae0d57bb913c8473564fea6b7e3f551cbf5c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,7 +160,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The matching spring view makes the roof snow easy to compare."
+      "note": "Snow on the warehouse, factory and tank roofs and the smokestack ledges, in the same framing as the spring view."
     },
     {
       "path": "media/icon-400.png",
@@ -169,7 +169,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The sawtooth roof and chimney stand out against the background."
+      "note": "Hand-placed pixel factory with sawtooth roof, chimney and smoke on a plain green ground; silhouette stays clear at 64 px on light and dark."
     }
   ]
 }
